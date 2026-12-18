@@ -190,7 +190,7 @@ async function pages(O, ME, X){
       [1, 2, 3].forEach((n, i) => clipImg(ctx, ims[n], M + i * (tw + 20), 780, tw, 200, 12));
       let y = 1046;
       text(ctx, (p.name + ' · ' + p.place).toUpperCase(), M, y, {s:15, w:600, c:C.goldd, ls:3, max:640});
-      text(ctx, t.name, M, y + 64, {f:SERIF, s:50, c:C.navy, max:660});
+      {let fs = 50; font(ctx, 600, fs, SERIF); while (ctx.measureText(t.name).width > 660 && fs > 36) {fs -= 2; font(ctx, 600, fs, SERIF)} text(ctx, t.name, M, y + 64, {f:SERIF, s:fs, c:C.navy, max:660})}
       text(ctx, X.ulabel(u) + ' · ' + [X.kindOf(u), u.rooms].filter(Boolean).join(' · '), M, y + 104, {s:21, c:C.mut, max:660});
       /* price box */
       const bx = W - M - 380; box(ctx, bx, y - 40, 380, 170, 18, C.deep);
