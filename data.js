@@ -2,7 +2,7 @@
 window.EVO = {
   updated: '2026-12-18',
   /* Google Apps Script web-app URL (see backend/SETUP.md). Empty = accounts and offers are kept in this browser only. */
-  api: '',
+  api: 'https://script.google.com/macros/s/AKfycbxz4_mNnkw1Fcpih43kRn4DQ5-HQqbeMM7gw9EAM6kMBerznAVZ3S8Y5nuosz6CFjIr/exec',
   company: {
     name: 'EVO Construction',
     tag: 'Бутиковые жилые комплексы в Искеле, Северный Кипр',
