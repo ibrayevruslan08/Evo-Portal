@@ -1,0 +1,750 @@
+@ Свободен
+en Available
+tr Müsait
+pl Dostępny
+de Verfügbar
+@ Резерв
+en Reserved
+tr Rezerve
+pl Rezerwacja
+de Reserviert
+@ Продан
+en Sold
+tr Satıldı
+pl Sprzedany
+de Verkauft
+@ Скоро в продаже
+en Coming soon
+tr Yakında satışta
+pl Wkrótce w sprzedaży
+de Bald im Verkauf
+@ Все
+en All
+tr Tümü
+pl Wszystkie
+de Alle
+@ Студия
+en Studio
+tr Stüdyo
+pl Studio
+de Studio
+@ Студии
+en Studios
+tr Stüdyolar
+pl Studia
+de Studios
+@ от {sum}
+en from {sum}
+tr en düşük {sum}
+pl od {sum}
+de ab {sum}
+@ Распродан
+en Sold out
+tr Tükendi
+pl Wyprzedane
+de Ausverkauft
+@ Депозит (бронирование)
+en Reservation deposit
+tr Rezervasyon kaporası
+pl Depozyt rezerwacyjny
+de Reservierungsanzahlung
+@ Первый взнос, часть {i} из {n}
+en Down payment, part {i} of {n}
+tr Peşinat, {i}/{n}. taksit
+pl Wpłata początkowa, część {i} z {n}
+de Anzahlung, Teil {i} von {n}
+@ Оплата остатка
+en Balance payment
+tr Kalan tutarın ödenmesi
+pl Dopłata reszty
+de Restzahlung
+@ Первый взнос до {p}%
+en Down payment up to {p}%
+tr Peşinat (toplam %{p})
+pl Wpłata początkowa do {p}%
+de Anzahlung bis {p} %
+@ Взнос {i} из {n} до ключей
+en Instalment {i} of {n} before handover
+tr Teslim öncesi taksit {i}/{n}
+pl Rata {i} z {n} przed odbiorem kluczy
+de Rate {i} von {n} vor der Übergabe
+@ Взнос {i} из {n} после ключей
+en Instalment {i} of {n} after handover
+tr Teslim sonrası taksit {i}/{n}
+pl Rata {i} z {n} po odbiorze kluczy
+de Rate {i} von {n} nach der Übergabe
+@ Взнос {i} из {n}
+en Instalment {i} of {n}
+tr Taksit {i}/{n}
+pl Rata {i} z {n}
+de Rate {i} von {n}
+@ ежемесячно
+en monthly
+tr her ay
+pl co miesiąc
+de monatlich
+@ раз в 2 месяца
+en every 2 months
+tr 2 ayda bir
+pl co 2 miesiące
+de alle 2 Monate
+@ раз в квартал
+en quarterly
+tr 3 ayda bir
+pl co kwartał
+de vierteljährlich
+@ раз в полгода
+en every 6 months
+tr 6 ayda bir
+pl co pół roku
+de halbjährlich
+@ раз в год
+en yearly
+tr yılda bir
+pl raz w roku
+de jährlich
+@ раз в {n} мес.
+en every {n} months
+tr {n} ayda bir
+pl co {n} mies.
+de alle {n} Monate
+@ Полная оплата: {sum}
+en Full payment: {sum}
+tr Peşin ödeme: {sum}
+pl Płatność w całości: {sum}
+de Vollzahlung: {sum}
+@ , {n} частями помесячно
+en , in {n} monthly parts
+tr , {n} aylık taksitte
+pl , w {n} miesięcznych częściach
+de , in {n} Monatsraten
+@ Первый взнос {sum} ({p}%{parts}), затем {n} {payments} {every}
+en Down payment {sum} ({p}%{parts}), then {n} {payments} {every}
+tr Peşinat {sum} (%{p}{parts}), ardından {every} {n} {payments}
+pl Wpłata początkowa {sum} ({p}%{parts}), następnie {n} {payments} {every}
+de Anzahlung {sum} ({p} %{parts}), danach {n} {payments} {every}
+@ без процентов
+en interest-free
+tr faizsiz
+pl bez odsetek
+de zinsfrei
+@ Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.
+en No connection to the server. Check your internet and try again.
+tr Sunucuya bağlanılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.
+pl Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie.
+de Keine Verbindung zum Server. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.
+@ Сервер временно недоступен. Попробуйте через минуту.
+en The server is temporarily unavailable. Please try again in a minute.
+tr Sunucu geçici olarak kullanılamıyor. Bir dakika sonra tekrar deneyin.
+pl Serwer jest chwilowo niedostępny. Spróbuj ponownie za minutę.
+de Der Server ist vorübergehend nicht erreichbar. Bitte versuchen Sie es in einer Minute erneut.
+@ Этот номер уже зарегистрирован. Нажмите «Войти» и введите пароль.
+en This number is already registered. Click “Log in” and enter your password.
+tr Bu numara zaten kayıtlı. “Giriş yap” düğmesine basıp şifrenizi girin.
+pl Ten numer jest już zarejestrowany. Kliknij „Zaloguj się” i wpisz hasło.
+de Diese Nummer ist bereits registriert. Klicken Sie auf „Anmelden“ und geben Sie Ihr Passwort ein.
+@ Агент с таким номером не найден. Проверьте номер или зарегистрируйтесь.
+en No agent with this number was found. Check the number or sign up.
+tr Bu numarayla kayıtlı danışman bulunamadı. Numarayı kontrol edin veya kayıt olun.
+pl Nie znaleziono agenta z tym numerem. Sprawdź numer lub zarejestruj się.
+de Kein Makler mit dieser Nummer gefunden. Prüfen Sie die Nummer oder registrieren Sie sich.
+@ Неверный пароль. Если забыли его, напишите администратору — он сбросит пароль.
+en Wrong password. If you forgot it, message the administrator, who will reset it.
+tr Şifre hatalı. Unuttuysanız yöneticiye yazın, şifrenizi sıfırlayacaktır.
+pl Nieprawidłowe hasło. Jeśli go nie pamiętasz, napisz do administratora — zresetuje hasło.
+de Falsches Passwort. Wenn Sie es vergessen haben, schreiben Sie dem Administrator – er setzt es zurück.
+@ Доступ к порталу приостановлен. Свяжитесь с администратором.
+en Your access to the portal is suspended. Please contact the administrator.
+tr Portala erişiminiz askıya alındı. Yöneticiyle iletişime geçin.
+pl Dostęp do portalu został zawieszony. Skontaktuj się z administratorem.
+de Ihr Zugang zum Portal ist gesperrt. Wenden Sie sich an den Administrator.
+@ Укажите телефон полностью, с кодом страны.
+en Enter your full phone number with the country code.
+tr Telefon numaranızı ülke koduyla birlikte eksiksiz girin.
+pl Podaj pełny numer telefonu z kodem kraju.
+de Geben Sie die vollständige Telefonnummer mit Ländervorwahl ein.
+@ Заполните имя и агентство.
+en Enter your name and agency.
+tr Adınızı ve acentenizi girin.
+pl Podaj imię i nazwę agencji.
+de Geben Sie Ihren Namen und Ihre Agentur ein.
+@ Сессия устарела. Войдите ещё раз.
+en Your session has expired. Please log in again.
+tr Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.
+pl Sesja wygasła. Zaloguj się ponownie.
+de Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.
+@ Неверный пароль.
+en Wrong password.
+tr Şifre hatalı.
+pl Nieprawidłowe hasło.
+de Falsches Passwort.
+@ {name} добавлен в КП
+en {name} added to the proposal
+tr {name} teklife eklendi
+pl Dodano do oferty: {name}
+de {name} zum Angebot hinzugefügt
+@ Без названия
+en Untitled
+tr Adsız
+pl Bez nazwy
+de Ohne Titel
+@ Добавьте в КП хотя бы один юнит
+en Add at least one unit to the proposal
+tr Teklife en az bir daire ekleyin
+pl Dodaj do oferty co najmniej jeden lokal
+de Fügen Sie dem Angebot mindestens eine Einheit hinzu
+@ Портал <br>агента
+en Agent <br>portal
+tr Acente <br>portalı
+pl Portal <br>agenta
+de Portal <br>für Makler
+@ Проекты
+en Projects
+tr Projeler
+pl Projekty
+de Projekte
+@ Как это работает
+en How it works
+tr Nasıl çalışır
+pl Jak to działa
+de So funktioniert es
+@ Контакты
+en Contacts
+tr İletişim
+pl Kontakt
+de Kontakt
+@ Мой кабинет
+en My account
+tr Hesabım
+pl Moje konto
+de Mein Bereich
+@ Войти
+en Log in
+tr Giriş yap
+pl Zaloguj się
+de Anmelden
+@ Регистрация
+en Sign up
+tr Kayıt ol
+pl Rejestracja
+de Registrieren
+@ EVO Construction · Искеле, Северный Кипр
+en EVO Construction · Iskele, North Cyprus
+tr EVO Construction · İskele, Kuzey Kıbrıs
+pl EVO Construction · Iskele, Cypr Północny
+de EVO Construction · Iskele, Nordzypern
+@ Продавайте
+en Sell
+tr Satışta öne çıkın
+pl Sprzedawaj
+de Verkaufen Sie
+@ проекты EVO
+en EVO projects
+tr EVO projeleriyle
+pl projekty EVO
+de EVO-Projekte
+@ Портал для агентов: свободные квартиры по свежим прайс-листам, калькулятор рассрочки до ключей и коммерческое предложение в PDF за минуту — с логотипом EVO или под брендом вашего агентства.
+en The agent portal: available apartments from the latest price lists, a payment plan calculator up to handover and a PDF proposal in a minute, with the EVO logo or under your agency’s brand.
+tr Danışmanlar için portal: güncel fiyat listelerine göre müsait daireler, anahtar teslimine kadar taksit hesaplayıcı ve bir dakikada PDF teklif. EVO logosuyla ya da kendi acentenizin markasıyla.
+pl Portal dla agentów: wolne mieszkania według aktualnych cenników, kalkulator rat do odbioru kluczy i oferta w PDF w minutę — z logo EVO lub pod marką Twojej agencji.
+de Das Portal für Makler: verfügbare Wohnungen nach aktuellen Preislisten, Ratenrechner bis zur Schlüsselübergabe und ein PDF-Angebot in einer Minute – mit EVO-Logo oder unter der Marke Ihrer Agentur.
+@ Открыть подбор
+en Browse units
+tr Daireleri görüntüle
+pl Przeglądaj lokale
+de Objekte ansehen
+@ Стать агентом
+en Become an agent
+tr Danışman olun
+pl Zostań agentem
+de Makler werden
+@ У меня есть аккаунт
+en I have an account
+tr Hesabım var
+pl Mam już konto
+de Ich habe ein Konto
+@ свободных квартир
+en available apartments
+tr müsait daire
+pl wolnych mieszkań
+de verfügbare Wohnungen
+@ минимальная цена
+en lowest price
+tr en düşük fiyat
+pl najniższa cena
+de niedrigster Preis
+@ рассрочка 0% до ключей
+en 0% payment plan to handover
+tr teslime kadar %0 faizli taksit
+pl raty 0% do odbioru kluczy
+de 0 % Ratenzahlung bis zur Übergabe
+@ 650 м
+en 650 m
+tr 650 m
+pl 650 m
+de 650 m
+@ от E-Volve до моря
+en from E-Volve to the sea
+tr E-Volve'den denize
+pl z E-Volve do morza
+de von E-Volve zum Meer
+@ Три адреса EVO
+en Three EVO addresses
+tr EVO'nun üç adresi
+pl Trzy adresy EVO
+de Drei EVO-Adressen
+@ Новый smart-курорт E-Volve, готовый Evo Garden в стиле Алачаты и распроданный Evo Park как пример качества. Цены и наличие — по прайс-листам застройщика.
+en The new smart resort E-Volve, the completed Alaçatı-style Evo Garden and the sold-out Evo Park as a showcase of quality. Prices and availability follow the developer’s price lists.
+tr Yeni akıllı tatil kompleksi E-Volve, Alaçatı tarzında tamamlanmış Evo Garden ve kalitenin örneği olarak tamamen satılmış Evo Park. Fiyatlar ve müsaitlik müteahhidin fiyat listelerine göredir.
+pl Nowy smart-resort E-Volve, gotowy Evo Garden w stylu Alaçatı i wyprzedany Evo Park jako przykład jakości. Ceny i dostępność według cenników dewelopera.
+de Das neue Smart-Resort E-Volve, das fertige Evo Garden im Alaçatı-Stil und das ausverkaufte Evo Park als Qualitätsbeispiel. Preise und Verfügbarkeit laut Preislisten des Bauträgers.
+@ все квартиры проданы
+en all apartments sold
+tr tüm daireler satıldı
+pl wszystkie mieszkania sprzedane
+de alle Wohnungen verkauft
+@ Главный проект продаж
+en Main sales project
+tr Satıştaki ana proje
+pl Główny projekt w sprzedaży
+de Hauptprojekt im Verkauf
+@ E-Volve: умный дом у моря
+en E-Volve: a smart home by the sea
+tr E-Volve: denize yakın akıllı ev
+pl E-Volve: inteligentny dom nad morzem
+de E-Volve: Smart Home am Meer
+@ Открыть проект
+en Open project
+tr Projeyi aç
+pl Otwórz projekt
+de Projekt öffnen
+@ Получить доступ к ценам
+en Get access to prices
+tr Fiyatlara erişin
+pl Uzyskaj dostęp do cen
+de Zugang zu den Preisen
+@ КП в два клика
+en A proposal in two clicks
+tr İki tıklamada teklif
+pl Oferta w dwa kliknięcia
+de Angebot mit zwei Klicks
+@ Имя, агентство и WhatsApp. Вход по номеру и паролю с любого устройства.
+en Name, agency and WhatsApp. Log in with your number and password from any device.
+tr Ad, acente ve WhatsApp. Numara ve şifreyle her cihazdan giriş.
+pl Imię, agencja i WhatsApp. Logowanie numerem i hasłem z każdego urządzenia.
+de Name, Agentur und WhatsApp. Anmeldung mit Nummer und Passwort von jedem Gerät.
+@ Подбор квартиры
+en Choose a unit
+tr Daire seçimi
+pl Wybór mieszkania
+de Wohnungsauswahl
+@ Фильтры по проекту, типу и бюджету. У каждой квартиры площади, вид, терраса, рендеры и планировки.
+en Filter by project, type and budget. Every unit shows areas, view, terrace, renders and floor plans.
+tr Proje, tip ve bütçeye göre filtreler. Her dairede alanlar, manzara, teras, görseller ve kat planları.
+pl Filtry według projektu, typu i budżetu. Każdy lokal ma powierzchnie, widok, taras, wizualizacje i rzuty.
+de Filter nach Projekt, Typ und Budget. Zu jeder Wohnung: Flächen, Ausblick, Terrasse, Renderings und Grundrisse.
+@ Рассрочка
+en Payment plan
+tr Taksit planı
+pl Raty
+de Ratenzahlung
+@ Планы EVO (40/60 до ключей, 30 месяцев после сдачи) или свой график с датой ключей.
+en EVO plans (40/60 to handover, 30 months after completion) or your own schedule with a handover date.
+tr EVO planları (teslime kadar 40/60, teslimden sonra 30 ay) veya teslim tarihli kendi planınız.
+pl Plany EVO (40/60 do odbioru kluczy, 30 miesięcy po oddaniu) lub własny harmonogram z datą odbioru.
+de EVO-Pläne (40/60 bis zur Übergabe, 30 Monate nach Fertigstellung) oder ein eigener Plan mit Übergabedatum.
+@ КП в PDF
+en PDF proposal
+tr PDF teklif
+pl Oferta w PDF
+de PDF-Angebot
+@ С логотипом EVO или без него, под брендом вашего агентства. Без персональных данных клиента.
+en With or without the EVO logo, under your agency’s brand. No client personal data.
+tr EVO logosuyla veya logosuz, acentenizin markasıyla. Müşterinin kişisel verileri olmadan.
+pl Z logo EVO lub bez, pod marką Twojej agencji. Bez danych osobowych klienta.
+de Mit oder ohne EVO-Logo, unter der Marke Ihrer Agentur. Ohne persönliche Daten des Kunden.
+@ Отдел продаж EVO
+en EVO sales office
+tr EVO satış ofisi
+pl Dział sprzedaży EVO
+de EVO-Vertrieb
+@ Почта и офис
+en Email and office
+tr E-posta ve ofis
+pl E-mail i biuro
+de E-Mail und Büro
+@ Данные
+en Data
+tr Veriler
+pl Dane
+de Daten
+@ Вход для администратора
+en Administrator login
+tr Yönetici girişi
+pl Logowanie administratora
+de Admin-Anmeldung
+@ Цены и статусы — прайс-листы застройщика: {list}.
+en Prices and statuses come from the developer’s price lists: {list}.
+tr Fiyatlar ve durumlar müteahhidin fiyat listelerinden alınır: {list}.
+pl Ceny i statusy według cenników dewelopera: {list}.
+de Preise und Status laut Preislisten des Bauträgers: {list}.
+@ Актуальные цены и наличие
+en Up-to-date prices and availability
+tr Güncel fiyatlar ve müsaitlik
+pl Aktualne ceny i dostępność
+de Aktuelle Preise und Verfügbarkeit
+@ Калькулятор рассрочки 0%
+en 0% payment plan calculator
+tr %0 taksit hesaplayıcı
+pl Kalkulator rat 0%
+de Ratenrechner 0 %
+@ КП с логотипом и без
+en Proposals with or without a logo
+tr Logolu ve logosuz teklifler
+pl Oferty z logo i bez
+de Angebote mit und ohne Logo
+@ Регистрация агента
+en Agent registration
+tr Danışman kaydı
+pl Rejestracja agenta
+de Makler-Registrierung
+@ Вход для агентов
+en Agent login
+tr Danışman girişi
+pl Logowanie dla agentów
+de Makler-Login
+@ Создайте кабинет
+en Create your account
+tr Hesabınızı oluşturun
+pl Załóż konto
+de Konto erstellen
+@ С возвращением
+en Welcome back
+tr Tekrar hoş geldiniz
+pl Witaj ponownie
+de Willkommen zurück
+@ Имя
+en First name
+tr Ad
+pl Imię
+de Vorname
+@ Фамилия
+en Last name
+tr Soyad
+pl Nazwisko
+de Nachname
+@ Агентство
+en Agency
+tr Acente
+pl Agencja
+de Agentur
+@ Город / страна
+en City / country
+tr Şehir / ülke
+pl Miasto / kraj
+de Stadt / Land
+@ Телефон / WhatsApp
+en Phone / WhatsApp
+tr Telefon / WhatsApp
+pl Telefon / WhatsApp
+de Telefon / WhatsApp
+@ Пароль (минимум 6 символов)
+en Password (at least 6 characters)
+tr Şifre (en az 6 karakter)
+pl Hasło (minimum 6 znaków)
+de Passwort (mindestens 6 Zeichen)
+@ Пароль
+en Password
+tr Şifre
+pl Hasło
+de Passwort
+@ Показать пароль
+en Show password
+tr Şifreyi göster
+pl Pokaż hasło
+de Passwort anzeigen
+@ Согласен на передачу моих контактов застройщику EVO Construction
+en I agree to share my contact details with the developer EVO Construction
+tr İletişim bilgilerimin müteahhit EVO Construction ile paylaşılmasını kabul ediyorum
+pl Zgadzam się na przekazanie moich danych kontaktowych deweloperowi EVO Construction
+de Ich bin mit der Weitergabe meiner Kontaktdaten an den Bauträger EVO Construction einverstanden
+@ Создать кабинет
+en Create account
+tr Hesap oluştur
+pl Załóż konto
+de Konto erstellen
+@ Забыли пароль? Напишите администратору портала — он сбросит пароль, и вы войдёте с новым.
+en Forgot your password? Message the portal administrator, who will reset it so you can log in with a new one.
+tr Şifrenizi mi unuttunuz? Portal yöneticisine yazın; şifrenizi sıfırlar ve yenisiyle giriş yaparsınız.
+pl Nie pamiętasz hasła? Napisz do administratora portalu — zresetuje hasło i zalogujesz się nowym.
+de Passwort vergessen? Schreiben Sie dem Portal-Administrator – er setzt es zurück und Sie melden sich mit dem neuen an.
+@ Уже есть аккаунт?
+en Already have an account?
+tr Zaten hesabınız var mı?
+pl Masz już konto?
+de Bereits ein Konto?
+@ Нет аккаунта?
+en No account yet?
+tr Hesabınız yok mu?
+pl Nie masz konta?
+de Noch kein Konto?
+@ Зарегистрироваться
+en Sign up
+tr Kayıt olun
+pl Zarejestruj się
+de Registrieren
+@ Укажите телефон полностью, с кодом страны, например {ex}.
+en Enter your full phone number with the country code, e.g. {ex}.
+tr Telefon numarasını ülke koduyla eksiksiz girin, örneğin {ex}.
+pl Podaj pełny numer z kodem kraju, np. {ex}.
+de Geben Sie die vollständige Nummer mit Ländervorwahl ein, z. B. {ex}.
+@ Пароль — минимум 6 символов.
+en The password must be at least 6 characters.
+tr Şifre en az 6 karakter olmalı.
+pl Hasło musi mieć co najmniej 6 znaków.
+de Das Passwort muss mindestens 6 Zeichen haben.
+@ Проверьте email.
+en Check the email address.
+tr E-posta adresini kontrol edin.
+pl Sprawdź adres e-mail.
+de Prüfen Sie die E-Mail-Adresse.
+@ Нужно согласие на передачу контактов.
+en Please agree to share your contact details.
+tr İletişim bilgilerinin paylaşılmasını onaylamanız gerekiyor.
+pl Wymagana jest zgoda na przekazanie danych kontaktowych.
+de Bitte stimmen Sie der Weitergabe Ihrer Kontaktdaten zu.
+@ Подождите…
+en Please wait…
+tr Lütfen bekleyin…
+pl Proszę czekać…
+de Bitte warten…
+@ Кабинет создан. Добро пожаловать!
+en Account created. Welcome!
+tr Hesabınız oluşturuldu. Hoş geldiniz!
+pl Konto utworzone. Witamy!
+de Konto erstellt. Willkommen!
+@ Здравствуйте, {name}!
+en Hello, {name}!
+tr Merhaba {name}!
+pl Dzień dobry, {name}!
+de Hallo, {name}!
+@ Подбор
+en Units
+tr Daireler
+pl Lokale
+de Objekte
+@ Конструктор КП
+en Proposal builder
+tr Teklif hazırla
+pl Kreator oferty
+de Angebot erstellen
+@ Мои КП
+en My proposals
+tr Tekliflerim
+pl Moje oferty
+de Meine Angebote
+@ Материалы
+en Materials
+tr Materyaller
+pl Materiały
+de Unterlagen
+@ Профиль
+en Profile
+tr Profil
+pl Profil
+de Profil
+@ Выйти
+en Log out
+tr Çıkış yap
+pl Wyloguj się
+de Abmelden
+@ Меню
+en Menu
+tr Menü
+pl Menu
+de Menü
+@ Реальные фото
+en Real photos
+tr Gerçek fotoğraflar
+pl Prawdziwe zdjęcia
+de Echte Fotos
+@ участок {a}
+en plot {a}
+tr bahçe {a}
+pl działka {a}
+de Grundstück {a}
+@ В КП
+en Proposal
+tr Teklif
+pl Oferta
+de Angebot
+@ Подбор юнитов
+en Find units
+tr Daire seçimi
+pl Wybór lokali
+de Objektauswahl
+@ {a} свободных из {n} · цены по прайс-листам застройщика
+en {a} of {n} available · prices from the developer’s price lists
+tr {n} daireden {a} tanesi müsait · fiyatlar müteahhidin fiyat listelerine göre
+pl {a} wolnych z {n} · ceny według cenników dewelopera
+de {a} von {n} verfügbar · Preise laut Preislisten des Bauträgers
+@ Все проекты
+en All projects
+tr Tüm projeler
+pl Wszystkie projekty
+de Alle Projekte
+@ Бюджет до
+en Budget up to
+tr Bütçe (en fazla)
+pl Budżet do
+de Budget bis
+@ любой
+en any
+tr tümü
+pl dowolny
+de beliebig
+@ Статус
+en Status
+tr Durum
+pl Status
+de Status
+@ Свободные
+en Available
+tr Müsait
+pl Dostępne
+de Verfügbar
+@ Проданные
+en Sold
+tr Satılanlar
+pl Sprzedane
+de Verkauft
+@ Сортировка
+en Sort
+tr Sıralama
+pl Sortowanie
+de Sortierung
+@ Сначала дешевле
+en Price: low to high
+tr Önce en ucuz
+pl Od najtańszych
+de Preis aufsteigend
+@ Сначала дороже
+en Price: high to low
+tr Önce en pahalı
+pl Od najdroższych
+de Preis absteigend
+@ По площади
+en By area
+tr Alana göre
+pl Według powierzchni
+de Nach Fläche
+@ Поиск: L5, P3, Lavender, крыша…
+en Search: L5, P3, Lavender, roof…
+tr Ara: L5, P3, Lavender, çatı…
+pl Szukaj: L5, P3, Lavender, dach…
+de Suche: L5, P3, Lavender, Dach…
+@ Ничего не найдено. Измените фильтры.
+en Nothing found. Change the filters.
+tr Sonuç bulunamadı. Filtreleri değiştirin.
+pl Nic nie znaleziono. Zmień filtry.
+de Nichts gefunden. Ändern Sie die Filter.
+@ Проект
+en Project
+tr Proje
+pl Projekt
+de Projekt
+@ Тип
+en Type
+tr Tip
+pl Typ
+de Typ
+@ Номер
+en Number
+tr Numara
+pl Numer
+de Nummer
+@ (старый № {n})
+en (old No. {n})
+tr (eski No. {n})
+pl (dawny nr {n})
+de (alte Nr. {n})
+@ Блок
+en Block
+tr Blok
+pl Blok
+de Block
+@ Комнат
+en Rooms
+tr Oda
+pl Pokoje
+de Zimmer
+@ Этаж
+en Floor
+tr Kat
+pl Piętro
+de Etage
+@ Закрытая площадь
+en Indoor area
+tr Kapalı alan
+pl Powierzchnia zamknięta
+de Wohnfläche innen
+@ Общая площадь
+en Total area
+tr Toplam alan
+pl Powierzchnia całkowita
+de Gesamtfläche
+@ Участок / сад
+en Plot / garden
+tr Arsa / bahçe
+pl Działka / ogród
+de Grundstück / Garten
+@ Терраса
+en Terrace
+tr Teras
+pl Taras
+de Terrasse
+@ Терраса на крыше
+en Roof terrace
+tr Çatı terası
+pl Taras na dachu
+de Dachterrasse
+@ Балкон
+en Balcony
+tr Balkon
+pl Balkon
+de Balkon
+@ Сторона света
+en Orientation
+tr Cephe
+pl Strona świata
+de Ausrichtung
+@ Бассейн
+en Pool
+tr Havuz
+pl Basen
+de Pool
+@ Особенности
+en Features
+tr Özellikler
+pl Cechy
+de Besonderheiten
+@ Сдача
+en Completion
+tr Teslim
+pl Oddanie
+de Fertigstellung
+@ Фото {n}
+en Photo {n}
+tr Fotoğraf {n}
+pl Zdjęcie {n}
+de Foto {n}
+@ Юнит не найден
+en Unit not found
+tr Daire bulunamadı
+pl Nie znaleziono lokalu
+de Einheit nicht gefunden
+@ Вернуться к подбору
+en Back to units
+tr Daire listesine dön
+pl Wróć do wyszukiwania
+de Zurück zur Auswahl

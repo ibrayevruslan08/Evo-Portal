@@ -1,0 +1,750 @@
+@ Характеристики
+en Specifications
+tr Özellikler
+pl Parametry
+de Eckdaten
+@ Ожидаемая аренда по оценке застройщика ≈ {r}% в год — около {sum}.
+en Expected rental yield (developer’s estimate) ≈ {r}% a year, about {sum}.
+tr Müteahhidin tahminine göre beklenen kira getirisi ≈ yıllık %{r}, yaklaşık {sum}.
+pl Oczekiwany zwrot z najmu według dewelopera ≈ {r}% rocznie, około {sum}.
+de Erwartete Mietrendite laut Bauträger ≈ {r} % pro Jahr, etwa {sum}.
+@ О доме
+en About the home
+tr Daire hakkında
+pl O mieszkaniu
+de Über die Wohnung
+@ Планировки
+en Floor plans
+tr Kat planları
+pl Rzuty
+de Grundrisse
+@ Интерьеры
+en Interiors
+tr İç mekânlar
+pl Wnętrza
+de Innenräume
+@ 3D-визуализация застройщика. Мебель в стоимость не входит, если не оговорено отдельно.
+en Developer’s 3D renders. Furniture is not included in the price unless agreed separately.
+tr Müteahhidin 3D görselleri. Aksi belirtilmedikçe mobilya fiyata dahil değildir.
+pl Wizualizacje 3D dewelopera. Meble nie są wliczone w cenę, chyba że uzgodniono inaczej.
+de 3D-Visualisierungen des Bauträgers. Möbel sind nicht im Preis enthalten, sofern nicht gesondert vereinbart.
+@ Калькулятор рассрочки
+en Payment plan calculator
+tr Taksit hesaplayıcı
+pl Kalkulator rat
+de Ratenrechner
+@ Цена по прайсу, £
+en List price, £
+tr Liste fiyatı, £
+pl Cena z cennika, £
+de Listenpreis, £
+@ Скидка, £
+en Discount, £
+tr İndirim, £
+pl Rabat, £
+de Rabatt, £
+@ Депозит, £
+en Reservation deposit, £
+tr Kapora, £
+pl Depozyt, £
+de Reservierung, £
+@ Первый взнос:
+en Down payment:
+tr Peşinat:
+pl Wpłata początkowa:
+de Anzahlung:
+@ Первый взнос частями, мес.
+en Down payment spread over, months
+tr Peşinat taksit sayısı, ay
+pl Wpłata początkowa w częściach, mies.
+de Anzahlung in Raten, Monate
+@ Дата ключей
+en Handover date
+tr Teslim tarihi
+pl Data odbioru kluczy
+de Übergabedatum
+@ До ключей, % цены
+en Before handover, % of price
+tr Teslim öncesi, fiyatın %'si
+pl Przed odbiorem, % ceny
+de Bis zur Übergabe, % des Preises
+@ Платежей после ключей
+en Payments after handover
+tr Teslim sonrası ödeme sayısı
+pl Rat po odbiorze kluczy
+de Zahlungen nach Übergabe
+@ Количество платежей
+en Number of payments
+tr Ödeme sayısı
+pl Liczba rat
+de Anzahl der Zahlungen
+@ Периодичность
+en Frequency
+tr Sıklık
+pl Częstotliwość
+de Intervall
+@ Наценка за рассрочку, %
+en Instalment surcharge, %
+tr Taksit farkı, %
+pl Dopłata za raty, %
+de Ratenzuschlag, %
+@ Дата бронирования
+en Reservation date
+tr Rezervasyon tarihi
+pl Data rezerwacji
+de Reservierungsdatum
+@ Итого к оплате
+en Total to pay
+tr Ödenecek toplam
+pl Razem do zapłaty
+de Gesamtbetrag
+@ скидка {sum}
+en discount {sum}
+tr indirim {sum}
+pl rabat {sum}
+de Rabatt {sum}
+@ с наценкой {sum}
+en incl. surcharge {sum}
+tr taksit farkı {sum}
+pl z dopłatą {sum}
+de inkl. Zuschlag {sum}
+@ Первый взнос {p}%
+en Down payment {p}%
+tr Peşinat %{p}
+pl Wpłata początkowa {p}%
+de Anzahlung {p} %
+@ Последний платёж
+en Last payment
+tr Son ödeme
+pl Ostatnia rata
+de Letzte Zahlung
+@ График платежей
+en Payment schedule
+tr Ödeme planı
+pl Harmonogram płatności
+de Zahlungsplan
+@ Обновить в КП
+en Update in proposal
+tr Teklifte güncelle
+pl Zaktualizuj w ofercie
+de Im Angebot aktualisieren
+@ Добавить в КП с этим планом
+en Add to proposal with this plan
+tr Bu planla teklife ekle
+pl Dodaj do oferty z tym planem
+de Mit diesem Plan ins Angebot
+@ Юнит не в продаже
+en This unit is not for sale
+tr Bu daire satışta değil
+pl Lokal nie jest w sprzedaży
+de Diese Einheit steht nicht zum Verkauf
+@ Открыть конструктор КП
+en Open proposal builder
+tr Teklifi aç
+pl Otwórz kreator oferty
+de Angebot öffnen
+@ Депозит
+en Deposit
+tr Kapora
+pl Depozyt
+de Reservierung
+@ Первый взнос
+en Down payment
+tr Peşinat
+pl Wpłata początkowa
+de Anzahlung
+@ До ключей
+en Before handover
+tr Teslim öncesi
+pl Przed odbiorem
+de Vor Übergabe
+@ После ключей
+en After handover
+tr Teslim sonrası
+pl Po odbiorze
+de Nach Übergabe
+@ Дата
+en Date
+tr Tarih
+pl Data
+de Datum
+@ Платёж
+en Payment
+tr Ödeme
+pl Płatność
+de Zahlung
+@ Сумма
+en Amount
+tr Tutar
+pl Kwota
+de Betrag
+@ Остаток
+en Balance
+tr Kalan
+pl Pozostało
+de Restbetrag
+@ Итого
+en Total
+tr Toplam
+pl Razem
+de Gesamt
+@ Описание, генплан, локация и материалы застройщика
+en Description, site plan, location and developer materials
+tr Açıklama, vaziyet planı, konum ve müteahhit materyalleri
+pl Opis, plan osiedla, lokalizacja i materiały dewelopera
+de Beschreibung, Lageplan, Standort und Unterlagen des Bauträgers
+@ свободно
+en available
+tr müsait
+pl wolnych
+de verfügbar
+@ Проект не найден
+en Project not found
+tr Proje bulunamadı
+pl Nie znaleziono projektu
+de Projekt nicht gefunden
+@ 3D-тур 360°
+en 360° 3D tour
+tr 360° 3D tur
+pl Wycieczka 3D 360°
+de 360°-3D-Tour
+@ Видео
+en Video
+tr Video
+pl Wideo
+de Video
+@ Папка на Drive
+en Drive folder
+tr Drive klasörü
+pl Folder na Drive
+de Drive-Ordner
+@ О проекте
+en About the project
+tr Proje hakkında
+pl O projekcie
+de Über das Projekt
+@ Почему клиенту стоит купить
+en Why your client should buy
+tr Müşteriniz neden almalı
+pl Dlaczego klient powinien kupić
+de Warum Ihr Kunde kaufen sollte
+@ Свободные юниты
+en Available units
+tr Müsait daireler
+pl Wolne lokale
+de Verfügbare Einheiten
+@ Открыть в подборе
+en Open in unit search
+tr Daire listesinde aç
+pl Otwórz w wyszukiwarce
+de In der Auswahl öffnen
+@ Площадь
+en Area
+tr Alan
+pl Metraż
+de Fläche
+@ Участок / терраса
+en Plot / terrace
+tr Bahçe / teras
+pl Działka / taras
+de Grundstück / Terrasse
+@ Цена
+en Price
+tr Fiyat
+pl Cena
+de Preis
+@ тер. {a}
+en terrace {a}
+tr teras {a}
+pl taras {a}
+de Terr. {a}
+@ крыша {a}
+en roof {a}
+tr çatı {a}
+pl dach {a}
+de Dach {a}
+@ Свободных квартир сейчас нет. Покажите проект клиенту как пример качества EVO.
+en No apartments are available right now. Show the project to your client as an example of EVO quality.
+tr Şu anda müsait daire yok. Projeyi müşterinize EVO kalitesinin bir örneği olarak gösterin.
+pl Obecnie nie ma wolnych mieszkań. Pokaż projekt klientowi jako przykład jakości EVO.
+de Derzeit sind keine Wohnungen verfügbar. Zeigen Sie das Projekt Ihrem Kunden als Beispiel für die EVO-Qualität.
+@ Прайс-лист застройщика от {d}. Продано: {s} из {n}
+en Developer price list of {d}. Sold: {s} of {n}
+tr Müteahhit fiyat listesi: {d}. Satılan: {s}/{n}
+pl Cennik dewelopera z dnia {d}. Sprzedano: {s} z {n}
+de Preisliste des Bauträgers vom {d}. Verkauft: {s} von {n}
+@ , ещё не в продаже: {n}
+en , not yet on sale: {n}
+tr , henüz satışta olmayan: {n}
+pl , jeszcze nie w sprzedaży: {n}
+de , noch nicht im Verkauf: {n}
+@ Инфраструктура комплекса
+en Complex amenities
+tr Site olanakları
+pl Infrastruktura osiedla
+de Ausstattung der Anlage
+@ Генплан
+en Site plan
+tr Vaziyet planı
+pl Plan osiedla
+de Lageplan
+@ Генплан {name}
+en {name} site plan
+tr {name} vaziyet planı
+pl Plan osiedla {name}
+de Lageplan {name}
+@ Локация
+en Location
+tr Konum
+pl Lokalizacja
+de Lage
+@ Галерея
+en Gallery
+tr Galeri
+pl Galeria
+de Galerie
+@ Соберите коммерческое предложение для клиента
+en Put together a proposal for your client
+tr Müşteriniz için bir teklif hazırlayın
+pl Przygotuj ofertę dla klienta
+de Stellen Sie ein Angebot für Ihren Kunden zusammen
+@ В КП пока нет юнитов
+en The proposal has no units yet
+tr Teklifte henüz daire yok
+pl W ofercie nie ma jeszcze lokali
+de Das Angebot enthält noch keine Einheiten
+@ Откройте подбор, выберите юнит и настройте рассрочку — он появится здесь.
+en Open the unit search, pick a unit and set up the payment plan. It will appear here.
+tr Daire listesini açın, bir daire seçin ve taksit planını ayarlayın. Burada görünecektir.
+pl Otwórz wyszukiwarkę, wybierz lokal i ustaw raty — pojawi się tutaj.
+de Öffnen Sie die Auswahl, wählen Sie eine Einheit und legen Sie den Zahlungsplan fest – sie erscheint dann hier.
+@ Перейти к подбору
+en Go to unit search
+tr Daire listesine git
+pl Przejdź do wyszukiwarki
+de Zur Auswahl
+@ Без персональных данных клиента: в КП только объекты, цены и график оплаты
+en No client personal data: the proposal only contains properties, prices and the payment schedule
+tr Müşterinin kişisel verileri yok: teklifte yalnızca daireler, fiyatlar ve ödeme planı yer alır
+pl Bez danych osobowych klienta: w ofercie tylko nieruchomości, ceny i harmonogram płatności
+de Ohne persönliche Kundendaten: Das Angebot enthält nur Objekte, Preise und den Zahlungsplan
+@ Новое КП
+en New proposal
+tr Yeni teklif
+pl Nowa oferta
+de Neues Angebot
+@ Оформление
+en Design
+tr Tasarım
+pl Wygląd
+de Gestaltung
+@ С логотипом EVO
+en With the EVO logo
+tr EVO logolu
+pl Z logo EVO
+de Mit EVO-Logo
+@ Логотип и контакты отдела продаж застройщика + ваши контакты
+en Developer logo and sales office contacts plus your own contacts
+tr Müteahhidin logosu ve satış ofisi iletişim bilgileri ile sizin iletişim bilgileriniz
+pl Logo i kontakty działu sprzedaży dewelopera oraz Twoje dane kontaktowe
+de Logo und Vertriebskontakte des Bauträgers plus Ihre Kontaktdaten
+@ Ваше агентство
+en Your agency
+tr Acenteniz
+pl Twoja agencja
+de Ihre Agentur
+@ Без логотипа застройщика
+en Without the developer logo
+tr Müteahhit logosu olmadan
+pl Bez logo dewelopera
+de Ohne Logo des Bauträgers
+@ Под брендом вашего агентства, без контактов EVO
+en Under your agency’s brand, without EVO contacts
+tr Acentenizin markasıyla, EVO iletişim bilgileri olmadan
+pl Pod marką Twojej agencji, bez kontaktów EVO
+de Unter der Marke Ihrer Agentur, ohne EVO-Kontakte
+@ профиле
+en profile
+tr profilinize
+pl profilu
+de Profil
+@ Загрузите логотип агентства в {link} — он появится на обложке. Без него на обложке будет название агентства.
+en Upload your agency logo in your {link} and it will appear on the cover. Without it, the cover shows your agency name.
+tr Acente logonuzu {link} yükleyin, kapakta görünecektir. Logo yoksa kapakta acente adı yer alır.
+pl Wgraj logo agencji w {link} — pojawi się na okładce. Bez logo na okładce będzie nazwa agencji.
+de Laden Sie Ihr Agenturlogo im {link} hoch – es erscheint auf dem Titelblatt. Ohne Logo steht dort der Name Ihrer Agentur.
+@ Язык КП и портала
+en Proposal and portal language
+tr Teklif ve portal dili
+pl Język oferty i portalu
+de Sprache von Angebot und Portal
+@ Название КП (видите только вы)
+en Proposal name (only you can see it)
+tr Teklif adı (yalnızca siz görürsünüz)
+pl Nazwa oferty (widzisz ją tylko Ty)
+de Name des Angebots (nur für Sie sichtbar)
+@ Например: лофты E-Volve до £170 000
+en E.g. E-Volve lofts under £170,000
+tr Örneğin: E-Volve loftları, en fazla £170.000
+pl Np. lofty E-Volve do 170 000 £
+de Z. B. E-Volve-Lofts bis 170.000 £
+@ Комментарий для клиента (необязательно)
+en Note for the client (optional)
+tr Müşteriye not (isteğe bağlı)
+pl Komentarz dla klienta (opcjonalnie)
+de Hinweis für den Kunden (optional)
+@ Например: умный дом и код доступа для Airbnb — удобно сдавать в аренду.
+en E.g. smart home and Airbnb access codes make it easy to rent out.
+tr Örneğin: akıllı ev ve Airbnb erişim kodu sayesinde kiraya vermek kolay.
+pl Np. inteligentny dom i kod dostępu dla Airbnb — łatwo wynająć.
+de Z. B. Smart Home und Airbnb-Zugangscode – einfach zu vermieten.
+@ Страница о проекте
+en Project page
+tr Proje sayfası
+pl Strona o projekcie
+de Projektseite
+@ Полный график платежей
+en Full payment schedule
+tr Tam ödeme planı
+pl Pełny harmonogram płatności
+de Vollständiger Zahlungsplan
+@ Дополнительные расходы (НДС, сборы)
+en Additional costs (VAT, fees)
+tr Ek masraflar (KDV, harçlar)
+pl Dodatkowe koszty (VAT, opłaty)
+de Nebenkosten (MwSt., Gebühren)
+@ Итого по КП
+en Proposal total
+tr Teklif toplamı
+pl Suma oferty
+de Angebotssumme
+@ Скачать PDF
+en Download PDF
+tr PDF indir
+pl Pobierz PDF
+de PDF herunterladen
+@ Предпросмотр
+en Preview
+tr Önizleme
+pl Podgląd
+de Vorschau
+@ Отправить в WhatsApp
+en Send via WhatsApp
+tr WhatsApp ile gönder
+pl Wyślij przez WhatsApp
+de Per WhatsApp senden
+@ Сохранить в «Мои КП»
+en Save to “My proposals”
+tr “Tekliflerim”e kaydet
+pl Zapisz w „Moje oferty”
+de In „Meine Angebote“ speichern
+@ с логотипом EVO Construction
+en with the EVO Construction logo
+tr EVO Construction logosuyla
+pl z logo EVO Construction
+de mit dem Logo von EVO Construction
+@ агентства
+en your agency
+tr acentenizin
+pl agencji
+de Ihrer Agentur
+@ под брендом {name}
+en under the brand of {name}
+tr {name} markasıyla
+pl pod marką {name}
+de unter der Marke {name}
+@ PDF собирается прямо в браузере: {how}.
+en The PDF is built right in your browser: {how}.
+tr PDF doğrudan tarayıcınızda hazırlanır: {how}.
+pl PDF powstaje bezpośrednio w przeglądarce: {how}.
+de Das PDF wird direkt im Browser erstellt: {how}.
+@ Убрать из КП
+en Remove from proposal
+tr Tekliften çıkar
+pl Usuń z oferty
+de Aus dem Angebot entfernen
+@ Скидка
+en Discount
+tr İndirim
+pl Rabat
+de Rabatt
+@ План
+en Plan
+tr Plan
+pl Plan
+de Plan
+@ Свой
+en Custom
+tr Özel
+pl Własny
+de Eigener
+@ Платежи
+en Payments
+tr Ödemeler
+pl Raty
+de Zahlungen
+@ , до {d}
+en , until {d}
+tr , {d} tarihine kadar
+pl , do {d}
+de , bis {d}
+@ Сохранённые предложения появятся здесь
+en Saved proposals will appear here
+tr Kaydedilen teklifler burada görünecek
+pl Zapisane oferty pojawią się tutaj
+de Gespeicherte Angebote erscheinen hier
+@ с логотипом
+en with logo
+tr logolu
+pl z logo
+de mit Logo
+@ без логотипа
+en without logo
+tr logosuz
+pl bez logo
+de ohne Logo
+@ отправлено
+en sent
+tr gönderildi
+pl wysłano
+de gesendet
+@ черновик
+en draft
+tr taslak
+pl szkic
+de Entwurf
+@ Открыть
+en Open
+tr Aç
+pl Otwórz
+de Öffnen
+@ Копия
+en Copy
+tr Kopya
+pl Kopia
+de Kopie
+@ Удалить
+en Delete
+tr Sil
+pl Usuń
+de Löschen
+@ Пока нет сохранённых КП
+en No saved proposals yet
+tr Henüz kaydedilmiş teklif yok
+pl Nie ma jeszcze zapisanych ofert
+de Noch keine gespeicherten Angebote
+@ Соберите первое предложение в конструкторе.
+en Create your first proposal in the builder.
+tr İlk teklifinizi hazırlayın.
+pl Przygotuj pierwszą ofertę w kreatorze.
+de Erstellen Sie Ihr erstes Angebot.
+@ Начать подбор
+en Start searching
+tr Daire seçmeye başla
+pl Zacznij wyszukiwanie
+de Auswahl starten
+@ Материалы застройщика
+en Developer materials
+tr Müteahhit materyalleri
+pl Materiały dewelopera
+de Unterlagen des Bauträgers
+@ Презентации, прайс-листы, рендеры, планировки и видео стройки на Google Drive EVO
+en Presentations, price lists, renders, floor plans and construction videos on EVO’s Google Drive
+tr EVO'nun Google Drive'ında sunumlar, fiyat listeleri, görseller, kat planları ve inşaat videoları
+pl Prezentacje, cenniki, wizualizacje, rzuty i filmy z budowy na Google Drive EVO
+de Präsentationen, Preislisten, Renderings, Grundrisse und Baustellenvideos auf dem Google Drive von EVO
+@ Папка проекта на Drive
+en Project folder on Drive
+tr Drive'daki proje klasörü
+pl Folder projektu na Drive
+de Projektordner auf Drive
+@ Видео на YouTube
+en Video on YouTube
+tr YouTube videosu
+pl Wideo na YouTube
+de Video auf YouTube
+@ Страница проекта
+en Project page
+tr Proje sayfası
+pl Strona projektu
+de Projektseite
+@ Весь диск EVO
+en All of EVO’s Drive
+tr EVO Drive'ın tamamı
+pl Cały dysk EVO
+de Gesamtes EVO-Drive
+@ Кампании, прайс-листы, видео хода стройки
+en Campaigns, price lists, construction progress videos
+tr Kampanyalar, fiyat listeleri, inşaat ilerleme videoları
+pl Kampanie, cenniki, filmy z postępu budowy
+de Kampagnen, Preislisten, Videos zum Baufortschritt
+@ Открыть Google Drive
+en Open Google Drive
+tr Google Drive'ı aç
+pl Otwórz Google Drive
+de Google Drive öffnen
+@ Сайт застройщика
+en Developer website
+tr Müteahhit web sitesi
+pl Strona dewelopera
+de Website des Bauträgers
+@ Дополнительные расходы покупателя
+en Additional buyer costs
+tr Alıcının ek masrafları
+pl Dodatkowe koszty kupującego
+de Nebenkosten für den Käufer
+@ Размер
+en Amount
+tr Tutar
+pl Wysokość
+de Höhe
+@ Когда
+en When
+tr Ne zaman
+pl Kiedy
+de Wann
+@ {p}% от цены
+en {p}% of the price
+tr fiyat üzerinden %{p}
+pl {p}% ceny
+de {p} % des Preises
+@ В документах EVO на диске размеры налогов и сборов не указаны: уточняйте у отдела продаж перед сделкой.
+en EVO’s documents on the Drive do not state the tax and fee amounts. Check them with the sales office before the deal.
+tr EVO'nun Drive'daki belgelerinde vergi ve harç tutarları belirtilmemiş. Satıştan önce satış ofisine danışın.
+pl W dokumentach EVO na dysku nie podano wysokości podatków i opłat: sprawdź je w dziale sprzedaży przed transakcją.
+de In den EVO-Unterlagen auf dem Drive sind Steuern und Gebühren nicht beziffert. Klären Sie sie vor dem Abschluss mit dem Vertrieb.
+@ Эти данные попадают в КП как ваши контакты
+en These details appear in proposals as your contacts
+tr Bu bilgiler tekliflerde iletişim bilgileriniz olarak yer alır
+pl Te dane pojawiają się w ofertach jako Twoje kontakty
+de Diese Angaben erscheinen im Angebot als Ihre Kontaktdaten
+@ Должность
+en Position
+tr Unvan
+pl Stanowisko
+de Position
+@ Эксперт по недвижимости
+en Real estate consultant
+tr Gayrimenkul danışmanı
+pl Ekspert ds. nieruchomości
+de Immobilienberater
+@ Телефон / WhatsApp (логин)
+en Phone / WhatsApp (login)
+tr Telefon / WhatsApp (giriş)
+pl Telefon / WhatsApp (login)
+de Telefon / WhatsApp (Login)
+@ Сайт или Instagram
+en Website or Instagram
+tr Web sitesi veya Instagram
+pl Strona lub Instagram
+de Website oder Instagram
+@ Логотип
+en Logo
+tr Logo
+pl Logo
+de Logo
+@ Логотип агентства
+en Agency logo
+tr Acente logosu
+pl Logo agencji
+de Agenturlogo
+@ Для КП без логотипа застройщика. PNG или JPG, лучше на прозрачном фоне.
+en For proposals without the developer logo. PNG or JPG, ideally on a transparent background.
+tr Müteahhit logosu olmayan teklifler için. PNG veya JPG, tercihen şeffaf arka planlı.
+pl Do ofert bez logo dewelopera. PNG lub JPG, najlepiej na przezroczystym tle.
+de Für Angebote ohne Logo des Bauträgers. PNG oder JPG, am besten mit transparentem Hintergrund.
+@ Загрузить
+en Upload
+tr Yükle
+pl Wgraj
+de Hochladen
+@ Убрать
+en Remove
+tr Kaldır
+pl Usuń
+de Entfernen
+@ Сохранить
+en Save
+tr Kaydet
+pl Zapisz
+de Speichern
+@ Собираю PDF…
+en Building the PDF…
+tr PDF hazırlanıyor…
+pl Tworzę PDF…
+de PDF wird erstellt…
+@ Не удалось собрать PDF: {e}
+en Could not build the PDF: {e}
+tr PDF oluşturulamadı: {e}
+pl Nie udało się utworzyć PDF: {e}
+de PDF konnte nicht erstellt werden: {e}
+@ Коммерческое предложение
+en Property proposal
+tr Satış teklifi
+pl Oferta handlowa
+de Kaufangebot
+@ Северный Кипр
+en North Cyprus
+tr Kuzey Kıbrıs
+pl Cypr Północny
+de Nordzypern
+@ терраса {a}
+en terrace {a}
+tr teras {a}
+pl taras {a}
+de Terrasse {a}
+@ Цена: {sum}
+en Price: {sum}
+tr Fiyat: {sum}
+pl Cena: {sum}
+de Preis: {sum}
+@ Оплата: 100% — бронь {dep}, остаток {rest} до {d}
+en Payment: 100% — reservation {dep}, balance {rest} by {d}
+tr Ödeme: %100 — kapora {dep}, kalan {rest} en geç {d}
+pl Płatność: 100% — rezerwacja {dep}, reszta {rest} do {d}
+de Zahlung: 100 % – Reservierung {dep}, Rest {rest} bis {d}
+@ Оплата: 100% — {sum} до {d}
+en Payment: 100% — {sum} by {d}
+tr Ödeme: %100 — {sum}, en geç {d}
+pl Płatność: 100% — {sum} do {d}
+de Zahlung: 100 % – {sum} bis {d}
+@ Рассрочка:
+en Payment plan:
+tr Taksit planı:
+pl Raty:
+de Ratenzahlung:
+@ Рассрочка 0%:
+en 0% payment plan:
+tr %0 faizli taksit:
+pl Raty 0%:
+de Ratenzahlung 0 %:
+@ бронь: {sum} — сразу
+en reservation: {sum} — now
+tr kapora: {sum} — hemen
+pl rezerwacja: {sum} — od razu
+de Reservierung: {sum} – sofort
+@ первый взнос {p}%: {n} × {sum} помесячно, {from}–{to}
+en down payment {p}%: {n} × {sum} monthly, {from}–{to}
+tr peşinat %{p}: aylık {n} × {sum}, {from}–{to}
+pl wpłata początkowa {p}%: {n} × {sum} co miesiąc, {from}–{to}
+de Anzahlung {p} %: {n} × {sum} monatlich, {from}–{to}
+@ первый взнос: {sum} — до {d}
+en down payment: {sum} by {d}
+tr peşinat: {sum}, en geç {d}
+pl wpłata początkowa: {sum} do {d}
+de Anzahlung: {sum} bis {d}
+@ вместе с бронью {p}%
+en {p}% including the reservation
+tr kapora dahil %{p}
+pl {p}% łącznie z rezerwacją
+de {p} % inkl. Reservierung
+@ {n} {payments} по {sum} {every}
+en {n} {payments} of {sum} {every}
+tr {every} {sum} tutarında {n} {payments}
+pl {n} {payments} po {sum} {every}
+de {n} {payments} à {sum} {every}
+@ до ключей
+en before handover
+tr teslimden önce
+pl do odbioru kluczy
+de bis zur Übergabe

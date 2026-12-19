@@ -4,19 +4,21 @@
 const W = 1240, HH = 1754, M = 90;
 const C = {navy:'#423112', deep:'#2A1F0B', gold:'#C09644', goldd:'#8F6B26', goldl:'#E0C185', cream:'#F5EDDF', paper:'#FBF8F2', line:'#EDE4D3', ink:'#1D1A16', mut:'#776D5F', green:'#5B6B3A',
   dep:'#E8D3A6', down:'#C09644', pre:'#8A6A3A', post:'#B9A37A'};
+const LOC = I18N.locale, UP = s => L(s).toLocaleUpperCase(LOC);
 const SERIF = '"Cormorant Garamond", Georgia, serif', SANS = 'Poppins, "Segoe UI", Arial, sans-serif';
 const IMG = {};
 const load = src => !src ? Promise.resolve(null) : IMG[src] || (IMG[src] = new Promise(res => {const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src}));
 let fontsReady = null;
 const fonts = () => fontsReady || (fontsReady = (async () => {
   if (!document.fonts || !document.fonts.load) return;
-  const probe = 'Аа Яя Жж £0';
+  const probe = 'Аа Яя Жж £0 ĞğŞşİıÇçÖöÜü ĄąĘęŁłŚśŹźŻżŃńÓó ÄäÖöÜüß';
   try {await Promise.race([Promise.all(['600 40px "Cormorant Garamond"', '500 40px "Cormorant Garamond"', 'italic 500 40px "Cormorant Garamond"', '300 20px Poppins', '400 20px Poppins', '500 20px Poppins', '600 20px Poppins', '700 20px Poppins'].map(f => document.fonts.load(f, probe))), new Promise(r => setTimeout(r, 4000))])} catch (e) {}
 })());
 const font = (ctx, w, s, fam, it) => ctx.font = (it ? 'italic ' : '') + w + ' ' + s + 'px ' + fam;
 function text(ctx, s, x, y, o = {}){
   const fam = o.f || SANS; font(ctx, o.w || (fam === SERIF ? 600 : 400), o.s || 22, fam, o.i); ctx.fillStyle = o.c || C.ink; ctx.textAlign = o.a || 'left'; ctx.textBaseline = 'alphabetic';
   s = String(s ?? ''); if (o.ls) {try {ctx.letterSpacing = o.ls + 'px'} catch (e) {}}
+  if (o.max && o.fit) {let fs = o.s || 22; while (ctx.measureText(s).width > o.max && fs > o.fit) {fs -= 1; font(ctx, o.w || (fam === SERIF ? 600 : 400), fs, fam, o.i)}}
   if (o.max) while (ctx.measureText(s).width > o.max && s.length > 2) s = s.slice(0, -2).trimEnd() + '…';
   ctx.fillText(s, x, y); const w = ctx.measureText(s).width; try {ctx.letterSpacing = '0px'} catch (e) {} return w;
 }
@@ -27,9 +29,13 @@ function lines(ctx, s, maxW, o = {}){
   if (line) out.push(line); return out;
 }
 function wrap(ctx, s, x, y, maxW, lh, o = {}){
-  let L = lines(ctx, s, maxW, o);
-  if (o.lines && L.length > o.lines) {L = L.slice(0, o.lines); L[L.length - 1] = L[L.length - 1].replace(/[,.;:]?$/, '…')}
-  L.forEach((l, i) => text(ctx, l, x, y + i * lh, o)); return L.length * lh;
+  let LN = lines(ctx, s, maxW, o);
+  if (o.lines && LN.length > o.lines) {
+    LN = LN.slice(0, o.lines); const kept = LN.join(' '), cut = Math.max(...['. ', '! ', '? '].map(e => kept.lastIndexOf(e)));
+    if (o.sent && cut > kept.length * .4) LN = lines(ctx, kept.slice(0, cut + 1), maxW, o);
+    else LN[LN.length - 1] = LN[LN.length - 1].replace(/[,.;:]?$/, '…');
+  }
+  LN.forEach((l, i) => text(ctx, l, x, y + i * lh, o)); return LN.length * lh;
 }
 function cover(ctx, im, x, y, w, h, fy = .5){
   if (!im) {ctx.fillStyle = C.cream; ctx.fillRect(x, y, w, h); return}
@@ -45,21 +51,23 @@ function box(ctx, x, y, w, h, r, fill, stroke){rr(ctx, x, y, w, h, r); if (fill)
 function clipImg(ctx, im, x, y, w, h, r, fy){ctx.save(); rr(ctx, x, y, w, h, r); ctx.clip(); cover(ctx, im, x, y, w, h, fy); ctx.restore()}
 function grad(ctx, y0, y1, a0, a1, rgb = '42,31,11'){const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, 'rgba(' + rgb + ',' + a0 + ')'); g.addColorStop(1, 'rgba(' + rgb + ',' + a1 + ')'); ctx.fillStyle = g; ctx.fillRect(0, y0, W, y1 - y0)}
 function check(ctx, x, y, c){ctx.strokeStyle = c || C.gold; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 7, y + 7); ctx.lineTo(x + 19, y - 6); ctx.stroke()}
+const roomsOf = (X, u) => {const t = X.typeOf(u); return (t.name + ' ' + X.kindOf(u)).includes(u.rooms) ? '' : u.rooms};
 const instText = (s, X) => {if (!s.n) return ''; if (s.n1 && s.n2) {const a = s.inst[0].a, b = s.inst[s.inst.length - 1].a; if (Math.abs(a - b) > 1) return s.n1 + ' × ' + X.money(a) + ' + ' + s.n2 + ' × ' + X.money(b)} return s.n + ' × ' + X.money(s.perInst)};
-const scrub = s => String(s || '').replace(/EVO( Construction)?/g, 'застройщика');
+const scrub = s => I18N.scrub(String(s || ''));
 
+const TYRE = new RegExp('^(' + [L('Студия-пентхаус'), L('Пентхаус'), L('Лофт')].map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\s+(?=\\d)');
 async function pages(O, ME, X){
   await fonts();
   const ig = O.brand !== 'agent', S = O.show || {};
   const items = (O.items || []).filter(i => X.UK[i.key]);
-  if (!items.length) throw new Error('В КП нет юнитов');
+  if (!items.length) throw new Error(L('В КП нет юнитов'));
   const T = ig ? (s => s) : scrub;
   const [logoC, logoW, agLogo] = await Promise.all([load('img/evo-logo.png'), load('img/evo-logo-w.png'), load(ME && ME.logo)]);
   const out = [], links = [];
   const page = (bg = '#fff') => {const c = document.createElement('canvas'); c.width = W; c.height = HH; const ctx = c.getContext('2d'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, HH); out.push(c); return ctx};
   const link = (x, y, w, h, url) => links.push({pg:out.length - 1, x, y, w, h, url});
   const today = X.dmy(new Date());
-  const agencyName = (ME && ME.agency) || 'Коммерческое предложение';
+  const agencyName = (ME && ME.agency) || L('Коммерческое предложение');
   const coverOf = u => {const t = X.typeOf(u); return (X.realFor(u) && t.real && t.real.length && u.st === 'a') ? t.real[0] : (t.ext[0] || X.PJ[u.pid].hero)};
   const extOf = u => {const t = X.typeOf(u); return [...(X.realFor(u) && t.real ? t.real : []), ...t.ext, ...t.int].filter((v, i, a) => a.indexOf(v) === i)};
   const preload = names => Promise.all(names.filter(Boolean).map(n => load(X.img(n))));
@@ -75,11 +83,11 @@ async function pages(O, ME, X){
   }
   function header(ctx){
     mark(ctx, M, 40, 40, false);
-    text(ctx, 'КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ', W - M, 60, {a:'right', s:14, w:600, c:C.goldd, ls:3});
+    text(ctx, UP(L('Коммерческое предложение')), W - M, 60, {a:'right', s:14, w:600, c:C.goldd, ls:3});
     text(ctx, today, W - M, 86, {a:'right', s:16, c:C.mut});
   }
   function title(ctx, eb, h, y){
-    text(ctx, eb.toUpperCase(), M, y, {s:15, w:600, c:C.goldd, ls:3});
+    text(ctx, eb.toLocaleUpperCase(LOC), M, y, {s:15, w:600, c:C.goldd, ls:3});
     return y + 18 + wrap(ctx, h, M, y + 62, W - 2 * M, 62, {f:SERIF, s:52, c:C.navy, lines:2});
   }
 
@@ -91,31 +99,31 @@ async function pages(O, ME, X){
     cover(ctx, hero, 0, 0, W, HH, .5);
     grad(ctx, 0, 420, .78, 0); grad(ctx, 760, HH, 0, .94); ctx.fillStyle = 'rgba(42,31,11,.28)'; ctx.fillRect(0, HH - 520, W, 520);
     mark(ctx, M, 84, ig ? 64 : 84, true);
-    if (ig) text(ctx, 'Искеле · Северный Кипр', W - M, 128, {a:'right', s:17, c:'rgba(255,255,255,.8)', ls:1});
+    if (ig) text(ctx, L('Искеле · Северный Кипр'), W - M, 128, {a:'right', s:17, c:'rgba(255,255,255,.8)', ls:1});
     let y = HH - 700;
-    text(ctx, 'КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ', M, y, {s:18, w:600, c:C.goldl, ls:5});
+    text(ctx, UP(L('Коммерческое предложение')), M, y, {s:18, w:600, c:C.goldl, ls:5});
     ctx.fillStyle = C.gold; ctx.fillRect(M, y + 26, 90, 3);
     if (items.length === 1) {
       y += 110; y += wrap(ctx, t0.name, M, y, W - 2 * M, 92, {f:SERIF, s:84, c:'#fff', lines:2});
       text(ctx, X.ulabel(u0) + ' · ' + p0.name + ', ' + p0.place, M, y + 4, {s:30, c:'rgba(255,255,255,.9)', max:W - 2 * M});
-      text(ctx, [X.kindOf(u0), u0.rooms, X.m2(u0.net)].filter(Boolean).join(' · '), M, y + 50, {s:24, c:'rgba(255,255,255,.7)', max:W - 2 * M});
+      text(ctx, [X.kindOf(u0), roomsOf(X, u0), X.m2(u0.net)].filter(Boolean).join(' · '), M, y + 50, {s:24, c:'rgba(255,255,255,.7)', max:W - 2 * M, fit:19});
     } else {
       const projs = [...new Set(items.map(i => X.PJ[X.UK[i.key].pid].name))];
-      y += 110; text(ctx, 'Подборка из ' + items.length + ' ' + X.plural(items.length, 'объекта', 'объектов', 'объектов'), M, y, {f:SERIF, s:76, c:'#fff', max:W - 2 * M});
-      text(ctx, projs.join(' · ') + ' · Северный Кипр', M, y + 64, {s:28, c:'rgba(255,255,255,.88)', max:W - 2 * M});
-      text(ctx, items.slice(0, 4).map(i => {const u = X.UK[i.key]; return X.typeOf(u).name.replace(/^(Лофт|Пентхаус|Студия-пентхаус)\s+(?=[A-ZА-Я0-9])/, '') + ' ' + X.ulabel(u)}).join(', ') + (items.length > 4 ? '…' : ''), M, y + 108, {s:22, c:'rgba(255,255,255,.66)', max:W - 2 * M});
+      y += 110; text(ctx, L('Подборка из {n} {objs}', {n:items.length, objs:P(items.length, 'объекта')}), M, y, {f:SERIF, s:76, c:'#fff', max:W - 2 * M});
+      text(ctx, projs.join(' · ') + ' · ' + L('Северный Кипр'), M, y + 64, {s:28, c:'rgba(255,255,255,.88)', max:W - 2 * M});
+      text(ctx, items.slice(0, 4).map(i => {const u = X.UK[i.key]; return X.typeOf(u).name.replace(TYRE, '') + ' ' + X.ulabel(u)}).join(', ') + (items.length > 4 ? '…' : ''), M, y + 108, {s:22, c:'rgba(255,255,255,.66)', max:W - 2 * M});
     }
     /* key figures */
     const s0 = X.schedule(items[0].price, items[0].plan);
     const figs = items.length === 1
-      ? [['Стоимость', X.money(s0.total)], ['Первый взнос', X.money(s0.downTotal)], s0.n ? ['Рассрочка 0%', instText(s0, X)] : ['Оплата', '100%'], ['Площадь', X.m2(u0.net) || '—']]
-      : [['Объектов', String(items.length)], ['Цены от', X.money(Math.min(...items.map(i => X.schedule(i.price, i.plan).total)))], ['Первый взнос от', X.money(Math.min(...items.map(i => X.schedule(i.price, i.plan).downTotal)))], ['Рассрочка', 'до ' + Math.max(...items.map(i => X.schedule(i.price, i.plan).months)) + ' мес.']];
+      ? [[L('Стоимость'), X.money(s0.total)], [L('Первый взнос'), X.money(s0.downTotal)], s0.n ? [L('Рассрочка 0%'), instText(s0, X)] : [L('Оплата'), '100%'], [L('Площадь'), X.m2(u0.net) || '—']]
+      : [[L('Объектов'), String(items.length)], [L('Цены от'), X.money(Math.min(...items.map(i => X.schedule(i.price, i.plan).total)))], [L('Первый взнос от'), X.money(Math.min(...items.map(i => X.schedule(i.price, i.plan).downTotal)))], [L('Рассрочка'), L('до {n} мес.', {n:Math.max(...items.map(i => X.schedule(i.price, i.plan).months))})]];
     const fy = HH - 330, fw = (W - 2 * M) / 4;
     ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(M, fy - 30, W - 2 * M, 1);
-    figs.forEach(([l, v], i) => {const x = M + i * fw; if (i) {ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(x - 18, fy, 1, 96)} text(ctx, l.toUpperCase(), x, fy + 22, {s:14, w:600, c:'rgba(255,255,255,.6)', ls:2}); text(ctx, v, x, fy + 78, {f:SERIF, s:38, c:C.goldl, max:fw - 30})});
+    figs.forEach(([l, v], i) => {const x = M + i * fw; if (i) {ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(x - 18, fy, 1, 96)} text(ctx, l.toLocaleUpperCase(LOC), x, fy + 22, {s:14, w:600, c:'rgba(255,255,255,.6)', ls:2}); text(ctx, v, x, fy + 78, {f:SERIF, s:38, c:C.goldl, max:fw - 30, fit:24})});
     ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(M, HH - 170, W - 2 * M, 1);
     const who = ME ? [ME.fn + ' ' + (ME.ln || ''), ME.role || '', ME.agency || ''].filter(Boolean).join(' · ') : '';
-    text(ctx, 'Подготовил' + (who ? ': ' + who : ''), M, HH - 116, {s:20, w:500, c:'#fff', max:W - 2 * M - 220});
+    text(ctx, who ? L('Подготовил: {who}', {who}) : L('Подготовил'), M, HH - 116, {s:20, w:500, c:'#fff', max:W - 2 * M - 220});
     text(ctx, [ME && ME.phone, ME && ME.email].filter(Boolean).join(' · '), M, HH - 84, {s:18, c:'rgba(255,255,255,.7)', max:W - 2 * M - 220});
     text(ctx, today, W - M, HH - 116, {a:'right', s:20, w:500, c:'#fff'});
     if (ME && ME.phone) link(M, HH - 106, 520, 30, 'https://wa.me/' + String(ME.phone).replace(/\D/g, ''));
@@ -126,26 +134,26 @@ async function pages(O, ME, X){
     const per = 6;
     for (let k = 0; k < items.length; k += per) {
       const ctx = page(); header(ctx);
-      let y = title(ctx, 'Подборка', k ? 'Подборка объектов (продолжение)' : 'Объекты в предложении', 190) + 30;
+      let y = title(ctx, L('Подборка'), k ? L('Подборка объектов (продолжение)') : L('Объекты в предложении'), 190) + 30;
       const chunk = items.slice(k, k + per), ims = await preload(chunk.map(i => coverOf(X.UK[i.key])));
       chunk.forEach((it, j) => {
         const u = X.UK[it.key], t = X.typeOf(u), p = X.PJ[u.pid], s = X.schedule(it.price, it.plan), h = 200;
         box(ctx, M, y, W - 2 * M, h, 18, C.paper, C.line);
         clipImg(ctx, ims[j], M, y, 300, h, 18);
         const x = M + 330;
-        text(ctx, (p.name + ' · ' + p.place).toUpperCase(), x, y + 40, {s:13, w:600, c:C.goldd, ls:2, max:440});
+        text(ctx, (p.name + ' · ' + p.place).toLocaleUpperCase(LOC), x, y + 40, {s:13, w:600, c:C.goldd, ls:2, max:440});
         text(ctx, t.name + ' ' + X.ulabel(u), x, y + 84, {f:SERIF, s:32, c:C.navy, max:430});
-        text(ctx, [X.kindOf(u), u.rooms, X.m2(u.net), u.land ? 'участок ' + X.m2(u.land) : ''].filter(Boolean).join(' · '), x, y + 120, {s:18, c:C.mut, max:440});
+        text(ctx, [X.kindOf(u), roomsOf(X, u), X.m2(u.net), u.land ? L('участок {a}', {a:X.m2(u.land)}) : ''].filter(Boolean).join(' · '), x, y + 120, {s:18, c:C.mut, max:440, fit:14});
         wrap(ctx, X.planSummary(s), x, y + 156, 430, 24, {s:16, c:C.ink, lines:2});
         text(ctx, X.money(s.total), W - M - 30, y + 84, {a:'right', f:SERIF, s:34, c:C.navy});
-        text(ctx, 'взнос ' + X.money(s.downTotal), W - M - 30, y + 120, {a:'right', s:17, c:C.mut});
+        text(ctx, L('взнос {sum}', {sum:X.money(s.downTotal)}), W - M - 30, y + 120, {a:'right', s:17, c:C.mut});
         if (s.n) text(ctx, instText(s, X), W - M - 30, y + 148, {a:'right', s:17, w:600, c:C.green});
         y += h + 22;
       });
       if (k + per >= items.length) {
         const tot = items.reduce((a, i) => a + X.schedule(i.price, i.plan).total, 0);
         ctx.fillStyle = C.navy; ctx.fillRect(M, y + 4, W - 2 * M, 2);
-        text(ctx, 'Итого по предложению', M, y + 54, {s:22, w:600, c:C.navy}); text(ctx, X.money(tot), W - M - 30, y + 56, {a:'right', f:SERIF, s:38, c:C.navy});
+        text(ctx, L('Итого по предложению'), M, y + 54, {s:22, w:600, c:C.navy}); text(ctx, X.money(tot), W - M - 30, y + 56, {a:'right', f:SERIF, s:38, c:C.navy});
       }
     }
   }
@@ -157,21 +165,21 @@ async function pages(O, ME, X){
       const [h1, g1, g2] = await preload([p.hero, p.gallery[1], p.gallery[2]]);
       cover(ctx, h1, 0, 120, W, 600, .55);
       let y = 800;
-      text(ctx, (p.place + ' · ' + p.status).toUpperCase(), M, y, {s:15, w:600, c:C.goldd, ls:3, max:W - 2 * M});
+      text(ctx, (p.place + ' · ' + p.status).toLocaleUpperCase(LOC), M, y, {s:15, w:600, c:C.goldd, ls:3, max:W - 2 * M});
       text(ctx, p.name, M, y + 74, {f:SERIF, s:68, c:C.navy}); const nw = (() => {font(ctx, 600, 68, SERIF); return ctx.measureText(p.name).width})();
       text(ctx, p.sub, M + nw + 22, y + 74, {f:SERIF, s:40, w:500, i:1, c:C.gold});
       y += 126; y += wrap(ctx, T(p.lead), M, y, W - 2 * M, 38, {f:SERIF, s:27, w:500, i:1, c:C.ink, lines:3}) + 20;
       /* facts */
       const fw = (W - 2 * M) / p.facts.length;
       box(ctx, M, y, W - 2 * M, 120, 16, C.cream);
-      p.facts.forEach(([b, s], i) => {const x = M + i * fw + 28; text(ctx, b, x, y + 58, {f:SERIF, s:34, c:C.navy, max:fw - 40}); text(ctx, s, x, y + 92, {s:16, c:C.mut, max:fw - 40})});
+      p.facts.forEach(([b, s], i) => {const x = M + i * fw + 28; text(ctx, b, x, y + 54, {f:SERIF, s:34, c:C.navy, max:fw - 40, fit:24}); wrap(ctx, s, x, y + 84, fw - 40, 20, {s:15, c:C.mut, lines:2})});
       y += 170;
       /* about + distances */
       const lw = 640, rx = M + lw + 50, rw = W - M - rx; let ly = y;
-      for (const para of p.about) {if (ly > HH - 260) break; ly += wrap(ctx, T(para), M, ly, lw, 31, {s:19.5, c:C.ink, lines:Math.max(1, Math.floor((HH - 200 - ly) / 31))}) + 14}
-      text(ctx, 'РАССТОЯНИЯ', rx, y - 4, {s:14, w:600, c:C.goldd, ls:3});
+      for (const para of p.about) {if (ly > HH - 260) break; ly += wrap(ctx, T(para), M, ly, lw, 31, {s:19.5, c:C.ink, sent:1, lines:Math.max(1, Math.floor((HH - 200 - ly) / 31))}) + 14}
+      text(ctx, UP(L('Расстояния')), rx, y - 4, {s:14, w:600, c:C.goldd, ls:3});
       let ry = y + 34;
-      p.dist.slice(0, 8).forEach(([l, v]) => {text(ctx, l, rx, ry, {s:18, c:C.ink, max:rw - 110}); text(ctx, v, W - M, ry, {a:'right', s:18, w:600, c:C.navy}); ctx.fillStyle = C.line; ctx.fillRect(rx, ry + 14, rw, 1); ry += 44});
+      p.dist.slice(0, 8).forEach(([l, v]) => {text(ctx, l, rx, ry, {s:18, c:C.ink, max:rw - 110, fit:14}); text(ctx, v, W - M, ry, {a:'right', s:18, w:600, c:C.navy}); ctx.fillStyle = C.line; ctx.fillRect(rx, ry + 14, rw, 1); ry += 44});
       ry += 10;
       if (ry < HH - 330) {const gh = Math.min(240, HH - 150 - ry); clipImg(ctx, g1, rx, ry, (rw - 14) / 2, gh, 12); clipImg(ctx, g2, rx + (rw + 14) / 2, ry, (rw - 14) / 2, gh, 12)}
     }
@@ -185,36 +193,36 @@ async function pages(O, ME, X){
     {
       const ctx = page(); header(ctx);
       cover(ctx, ims[0], 0, 120, W, 640, .55);
-      if (X.realFor(u) && t.real && t.real.includes(coverOf(u))) {box(ctx, M, 690, 250, 44, 22, 'rgba(31,87,69,.92)'); text(ctx, 'Реальное фото дома', M + 125, 719, {a:'center', s:17, w:600, c:'#fff'})}
+      if (X.realFor(u) && t.real && t.real.includes(coverOf(u))) {box(ctx, M, 690, 250, 44, 22, 'rgba(31,87,69,.92)'); text(ctx, L('Реальное фото дома'), M + 125, 719, {a:'center', s:17, w:600, c:'#fff'})}
       const tw = (W - 2 * M - 40) / 3;
       [1, 2, 3].forEach((n, i) => clipImg(ctx, ims[n], M + i * (tw + 20), 780, tw, 200, 12));
       let y = 1046;
-      text(ctx, (p.name + ' · ' + p.place).toUpperCase(), M, y, {s:15, w:600, c:C.goldd, ls:3, max:640});
+      text(ctx, (p.name + ' · ' + p.place).toLocaleUpperCase(LOC), M, y, {s:15, w:600, c:C.goldd, ls:3, max:640});
       {let fs = 50; font(ctx, 600, fs, SERIF); while (ctx.measureText(t.name).width > 660 && fs > 36) {fs -= 2; font(ctx, 600, fs, SERIF)} text(ctx, t.name, M, y + 64, {f:SERIF, s:fs, c:C.navy, max:660})}
-      text(ctx, X.ulabel(u) + ' · ' + [X.kindOf(u), u.rooms].filter(Boolean).join(' · '), M, y + 104, {s:21, c:C.mut, max:660});
+      text(ctx, X.ulabel(u) + ' · ' + [X.kindOf(u), roomsOf(X, u)].filter(Boolean).join(' · '), M, y + 104, {s:21, c:C.mut, max:660, fit:16});
       /* price box */
       const bx = W - M - 380; box(ctx, bx, y - 40, 380, 170, 18, C.deep);
-      text(ctx, s.disc ? 'ЦЕНА СО СКИДКОЙ' : 'ЦЕНА', bx + 30, y, {s:14, w:600, c:'rgba(255,255,255,.6)', ls:2});
+      text(ctx, s.disc ? UP(L('Цена со скидкой')) : UP(L('Цена')), bx + 30, y, {s:14, w:600, c:'rgba(255,255,255,.6)', ls:2});
       text(ctx, X.money(s.net), bx + 30, y + 58, {f:SERIF, s:46, c:C.goldl, max:320});
-      text(ctx, s.disc ? 'по прайсу ' + X.money(s.price) + ', скидка ' + X.money(s.disc) : (s.n ? 'рассрочка 0%: ' + instText(s, X) : 'полная оплата'), bx + 30, y + 98, {s:16, c:'rgba(255,255,255,.75)', max:330});
+      text(ctx, s.disc ? L('по прайсу {p}, скидка {d}', {p:X.money(s.price), d:X.money(s.disc)}) : (s.n ? L('рассрочка 0%: {x}', {x:instText(s, X)}) : L('полная оплата')), bx + 30, y + 98, {s:16, c:'rgba(255,255,255,.75)', max:330});
       /* spec + features */
       y += 160;
-      const rows = X.specRows(u).filter(r => !['Проект', 'Тип', 'Статус'].includes(r[0])).map(r => [r[0], T(r[1])]);
+      const rows = X.specRows(u).filter(r => ![L('Проект'), L('Тип'), L('Статус')].includes(r[0])).map(r => [r[0], T(r[1])]);
       const lw = 540; let ly = y;
-      text(ctx, 'ХАРАКТЕРИСТИКИ', M, ly, {s:14, w:600, c:C.goldd, ls:3}); ly += 22;
-      for (const [k, v] of rows) {if (ly > HH - 150) break; const L = lines(ctx, v, lw - 230, {s:18}).slice(0, 2); ctx.fillStyle = C.line; ctx.fillRect(M, ly + 10 + L.length * 26 + 4, lw, 1); text(ctx, k, M, ly + 34, {s:17, c:C.mut}); L.forEach((l, i) => text(ctx, l, M + 230, ly + 34 + i * 26, {s:18, w:500, c:C.ink})); ly += 18 + L.length * 26}
+      text(ctx, UP(L('Характеристики')), M, ly, {s:14, w:600, c:C.goldd, ls:3}); ly += 22;
+      for (const [k, v] of rows) {if (ly > HH - 150) break; const LN = lines(ctx, v, lw - 230, {s:18}).slice(0, 2); ctx.fillStyle = C.line; ctx.fillRect(M, ly + 10 + LN.length * 26 + 4, lw, 1); text(ctx, k, M, ly + 34, {s:17, c:C.mut, max:220}); LN.forEach((l, i) => text(ctx, l, M + 230, ly + 34 + i * 26, {s:18, w:500, c:C.ink})); ly += 18 + LN.length * 26}
       const rx = M + lw + 50, rw = W - M - rx; let ry = y;
-      text(ctx, 'ОСОБЕННОСТИ', rx, ry, {s:14, w:600, c:C.goldd, ls:3}); ry += 50;
-      for (const f of t.feat) {const L = lines(ctx, T(f), rw - 40, {s:18}); if (ry + L.length * 26 > HH - (u.rent || (O.note && it === items[0]) ? 260 : 130)) break; check(ctx, rx, ry - 8); L.forEach((l, i) => text(ctx, l, rx + 36, ry + i * 26, {s:18, c:C.ink})); ry += L.length * 26 + 14}
-      if (u.rent && u.price) {ry += 6; box(ctx, rx, ry - 4, rw, 74, 12, '#EEF5EF'); wrap(ctx, 'Ожидаемая аренда ≈ ' + u.rent + '% в год — около ' + X.money(u.price * u.rent / 100) + ' (оценка застройщика)', rx + 20, ry + 28, rw - 40, 25, {s:17, w:500, c:C.green, lines:2}); ry += 90}
-      if (O.note && it === items[0] && ry < HH - 200) {box(ctx, rx, ry, rw, HH - 130 - ry, 12, C.cream); text(ctx, 'КОММЕНТАРИЙ АГЕНТА', rx + 20, ry + 34, {s:13, w:600, c:C.goldd, ls:2}); wrap(ctx, O.note, rx + 20, ry + 66, rw - 40, 26, {s:18, i:1, c:C.ink, lines:Math.max(1, Math.floor((HH - 170 - ry - 66) / 26))})}
+      text(ctx, UP(L('Особенности')), rx, ry, {s:14, w:600, c:C.goldd, ls:3}); ry += 50;
+      for (const f of t.feat) {const LN = lines(ctx, T(f), rw - 40, {s:18}); if (ry + LN.length * 26 > HH - (u.rent || (O.note && it === items[0]) ? 260 : 130)) break; check(ctx, rx, ry - 8); LN.forEach((l, i) => text(ctx, l, rx + 36, ry + i * 26, {s:18, c:C.ink})); ry += LN.length * 26 + 14}
+      if (u.rent && u.price) {ry += 6; box(ctx, rx, ry - 4, rw, 74, 12, '#EEF5EF'); wrap(ctx, L('Ожидаемая аренда ≈ {r}% в год — около {sum} (оценка застройщика)', {r:I18N.num(u.rent), sum:X.money(u.price * u.rent / 100)}), rx + 20, ry + 28, rw - 40, 25, {s:17, w:500, c:C.green, lines:2}); ry += 90}
+      if (O.note && it === items[0] && ry < HH - 200) {box(ctx, rx, ry, rw, HH - 130 - ry, 12, C.cream); text(ctx, UP(L('Комментарий агента')), rx + 20, ry + 34, {s:13, w:600, c:C.goldd, ls:2}); wrap(ctx, O.note, rx + 20, ry + 66, rw - 40, 26, {s:18, i:1, c:C.ink, lines:Math.max(1, Math.floor((HH - 170 - ry - 66) / 26))})}
     }
     /* plans */
     if (S.plans && t.plans.length && !doneType.has('pl' + tk)) {
       doneType.add('pl' + tk);
       const pl = t.plans.slice(0, 4), pi = await preload(pl.map(x => x[0]));
       const ctx = page(); header(ctx);
-      const y0 = title(ctx, p.name, 'Планировки · ' + t.name, 190) + 30, n = pl.length;
+      const y0 = title(ctx, p.name, L('Планировки') + ' · ' + t.name, 190) + 30, n = pl.length;
       const cols = n > 2 ? 2 : 1, rws = Math.ceil(n / cols), gw = (W - 2 * M - (cols - 1) * 30) / cols, gh = (HH - 140 - y0 - (rws - 1) * 30) / rws;
       pl.forEach(([, cap], i) => {const x = M + (i % cols) * (gw + 30), y = y0 + Math.floor(i / cols) * (gh + 30); box(ctx, x, y, gw, gh, 14, C.paper, C.line); contain(ctx, pi[i], x + 20, y + 20, gw - 40, gh - 80); text(ctx, cap, x + gw / 2, y + gh - 24, {a:'center', s:17, w:500, c:C.mut, max:gw - 40})});
     }
@@ -223,7 +231,7 @@ async function pages(O, ME, X){
       doneType.add('re' + tk);
       const rp = t.real.slice(0, 6), ri = await preload(rp);
       const ctx = page(); header(ctx);
-      const y0 = title(ctx, 'Реальные фото', T(t.realNote || 'Готовый дом сегодня'), 190) + 30;
+      const y0 = title(ctx, L('Реальные фото'), T(t.realNote || L('Готовый дом сегодня')), 190) + 30;
       const h1 = 620; clipImg(ctx, ri[0], M, y0, W - 2 * M, h1, 16);
       const rest = ri.slice(1), cw = (W - 2 * M - 30) / 2, ch = (HH - 140 - y0 - h1 - 30 - 30) / 2;
       rest.slice(0, 4).forEach((im, i) => clipImg(ctx, im, M + (i % 2) * (cw + 30), y0 + h1 + 30 + Math.floor(i / 2) * (ch + 30), cw, ch, 14));
@@ -234,35 +242,35 @@ async function pages(O, ME, X){
 
   function paymentPages(it, u, t, p, s){
     let ctx = page(); header(ctx);
-    let y = title(ctx, 'Условия оплаты', t.name + ' ' + X.ulabel(u), 190);
+    let y = title(ctx, L('Условия оплаты'), t.name + ' ' + X.ulabel(u), 190);
     const plan = X.PLANS[it.plan.id];
-    text(ctx, (plan ? plan.n : 'Индивидуальный план') + (s.markup ? '' : ' · без процентов'), M, y + 18, {s:21, w:600, c:C.green, max:W - 2 * M});
-    y += 20 + wrap(ctx, X.planSummary(s) + (s.n ? ', последний платёж ' + X.dmy(s.end) : '') + '.', M, y + 52, W - 2 * M, 30, {s:20, c:C.mut, lines:2}) + 40;
+    text(ctx, (plan ? plan.n : L('Индивидуальный план')) + (s.markup ? '' : ' · ' + L('без процентов')), M, y + 18, {s:21, w:600, c:C.green, max:W - 2 * M});
+    y += 20 + wrap(ctx, X.planSummary(s) + (s.n ? L(', последний платёж {d}', {d:X.dmy(s.end)}) : '') + '.', M, y + 52, W - 2 * M, 30, {s:20, c:C.mut, lines:3}) + 40;
     /* KPIs */
-    const k = [['Стоимость', X.money(s.total), s.disc ? 'скидка ' + X.money(s.disc) : s.markup ? 'вкл. наценку ' + X.money(s.markup) : 'цена по прайсу'],
-      ['Депозит', X.money(s.dep), 'при бронировании'],
-      ['Первый взнос', X.money(s.downTotal), s.downPct + '% вместе с депозитом'],
-      s.n ? ['Платежи', instText(s, X), X.everyName(s.every)] : ['Остаток', '—', 'оплачено полностью']];
+    const k = [[L('Стоимость'), X.money(s.total), s.disc ? L('скидка {sum}', {sum:X.money(s.disc)}) : s.markup ? L('вкл. наценку {sum}', {sum:X.money(s.markup)}) : L('цена по прайсу')],
+      [L('Депозит'), X.money(s.dep), L('при бронировании')],
+      [L('Первый взнос'), X.money(s.downTotal), L('{p}% вместе с депозитом', {p:s.downPct})],
+      s.n ? [L('Платежи'), instText(s, X), X.everyName(s.every)] : [L('Остаток'), '—', L('оплачено полностью')]];
     const kw = (W - 2 * M - 3 * 20) / 4;
-    k.forEach(([l, v, sub], i) => {const x = M + i * (kw + 20); box(ctx, x, y, kw, 150, 16, i === 0 ? C.deep : C.paper, i === 0 ? null : C.line); text(ctx, l.toUpperCase(), x + 24, y + 40, {s:13, w:600, c:i === 0 ? 'rgba(255,255,255,.6)' : C.goldd, ls:2}); if (v.includes(' + ')) v.split(' + ').forEach((part, j) => text(ctx, (j ? '+ ' : '') + part, x + 24, y + 76 + j * 30, {f:SERIF, s:24, c:C.navy, max:kw - 40})); else text(ctx, v, x + 24, y + 92, {f:SERIF, s:v.length > 14 ? 26 : 32, c:i === 0 ? C.goldl : C.navy, max:kw - 40}); text(ctx, sub, x + 24, y + 132, {s:15, c:i === 0 ? 'rgba(255,255,255,.65)' : C.mut, max:kw - 40})});
+    k.forEach(([l, v, sub], i) => {const x = M + i * (kw + 20); box(ctx, x, y, kw, 150, 16, i === 0 ? C.deep : C.paper, i === 0 ? null : C.line); text(ctx, l.toLocaleUpperCase(LOC), x + 24, y + 40, {s:13, w:600, c:i === 0 ? 'rgba(255,255,255,.6)' : C.goldd, ls:2}); if (v.includes(' + ')) v.split(' + ').forEach((part, j) => text(ctx, (j ? '+ ' : '') + part, x + 24, y + 76 + j * 30, {f:SERIF, s:24, c:C.navy, max:kw - 40})); else text(ctx, v, x + 24, y + 92, {f:SERIF, s:v.length > 14 ? 26 : 32, c:i === 0 ? C.goldl : C.navy, max:kw - 40, fit:20}); text(ctx, sub, x + 24, y + 132, {s:15, c:i === 0 ? 'rgba(255,255,255,.65)' : C.mut, max:kw - 40, fit:12})});
     y += 190;
     /* bar */
-    const seg = [['dep', 'Депозит', s.dep], ['down', 'Первый взнос', s.downTotal - s.dep], ['pre', s.keysD ? 'До ключей' : 'Рассрочка', s.rows.filter(r => r.k === 'pre' || r.k === 'inst').reduce((a, r) => a + r.a, 0)], ['post', 'После ключей', s.rows.filter(r => r.k === 'post').reduce((a, r) => a + r.a, 0)]].filter(x => x[2] > .5);
+    const seg = [['dep', L('Депозит'), s.dep], ['down', L('Первый взнос'), s.downTotal - s.dep], ['pre', s.keysD ? L('До ключей') : L('Рассрочка'), s.rows.filter(r => r.k === 'pre' || r.k === 'inst').reduce((a, r) => a + r.a, 0)], ['post', L('После ключей'), s.rows.filter(r => r.k === 'post').reduce((a, r) => a + r.a, 0)]].filter(x => x[2] > .5);
     let bx = M; const bw = W - 2 * M - (seg.length - 1) * 6;
     seg.forEach(([kk, , a]) => {const w = Math.max(8, bw * a / s.total); box(ctx, bx, y, w, 22, 11, C[kk]); bx += w + 6});
     let lx = M; seg.forEach(([kk, n, a]) => {ctx.fillStyle = C[kk]; ctx.beginPath(); ctx.arc(lx + 8, y + 58, 8, 0, 7); ctx.fill(); lx += 26 + text(ctx, n + ' ' + Math.round(a / s.total * 100) + '% · ' + X.money(a), lx + 24, y + 64, {s:16, c:C.ink}) + 30});
-    if (s.keysD) {text(ctx, 'Передача ключей (план): ' + X.dmy(s.keysD).slice(3), M, y + 100, {s:16, w:600, c:C.navy}); y += 36}
+    if (s.keysD) {text(ctx, L('Передача ключей (план): {d}', {d:X.dmy(s.keysD).slice(3)}), M, y + 100, {s:16, w:600, c:C.navy}); y += 36}
     y += 120;
     /* schedule */
     const ex = S.extras ? X.extrasFor(u.pid, s.net, u.t) : [];
     const exH = ex.length ? 110 + ex.length * 40 : 0;
     if (S.schedule) {
-      const cols = [[M, 'left', '№'], [M + 60, 'left', 'Дата'], [M + 220, 'left', 'Платёж'], [W - M - 340, 'right', 'Сумма'], [W - M - 170, 'right', 'Оплачено'], [W - M, 'right', 'Остаток']];
-      const head = yy => {box(ctx, M - 16, yy, W - 2 * M + 32, 48, 10, C.cream); cols.forEach(([x, a, n]) => text(ctx, n.toUpperCase(), x, yy + 31, {a, s:13, w:600, c:C.goldd, ls:2})); return yy + 48};
-      text(ctx, 'ГРАФИК ПЛАТЕЖЕЙ', M, y, {s:15, w:600, c:C.goldd, ls:3}); y = head(y + 22);
+      const cols = [[M, 'left', '№'], [M + 60, 'left', L('Дата')], [M + 220, 'left', L('Платёж')], [W - M - 340, 'right', L('Сумма')], [W - M - 170, 'right', L('Оплачено')], [W - M, 'right', L('Остаток')]];
+      const head = yy => {box(ctx, M - 16, yy, W - 2 * M + 32, 48, 10, C.cream); cols.forEach(([x, a, n]) => text(ctx, n.toLocaleUpperCase(LOC), x, yy + 31, {a, s:13, w:600, c:C.goldd, ls:2})); return yy + 48};
+      text(ctx, UP(L('График платежей')), M, y, {s:15, w:600, c:C.goldd, ls:3}); y = head(y + 22);
       const RH = 38;
       s.rows.forEach((r, i) => {
-        if (y + RH > HH - 140) {ctx = page(); header(ctx); text(ctx, ('График платежей · ' + t.name + ' ' + X.ulabel(u) + ' (продолжение)').toUpperCase(), M, 190, {s:15, w:600, c:C.goldd, ls:3, max:W - 2 * M}); y = head(220)}
+        if (y + RH > HH - 140) {ctx = page(); header(ctx); text(ctx, (L('График платежей') + ' · ' + t.name + ' ' + X.ulabel(u) + ' ' + L('(продолжение)')).toLocaleUpperCase(LOC), M, 190, {s:15, w:600, c:C.goldd, ls:3, max:W - 2 * M}); y = head(220)}
         const bold = r.k === 'dep' || r.k === 'down';
         if (i % 2) {ctx.fillStyle = '#FBF8F2'; ctx.fillRect(M - 16, y, W - 2 * M + 32, RH)}
         const o = {s:17, w:bold ? 600 : 400, c:C.ink};
@@ -271,24 +279,24 @@ async function pages(O, ME, X){
         y += RH;
       });
       ctx.fillStyle = C.navy; ctx.fillRect(M - 16, y + 4, W - 2 * M + 32, 2);
-      text(ctx, 'Итого', M + 60, y + 40, {s:19, w:700, c:C.navy}); text(ctx, X.money(s.total), W - M - 340, y + 40, {a:'right', s:19, w:700, c:C.navy});
+      text(ctx, L('Итого'), M + 60, y + 40, {s:19, w:700, c:C.navy}); text(ctx, X.money(s.total), W - M - 340, y + 40, {a:'right', s:19, w:700, c:C.navy});
       y += 80;
     } else {
       const first = s.rows.slice(0, 3);
-      text(ctx, 'КЛЮЧЕВЫЕ ПЛАТЕЖИ', M, y, {s:15, w:600, c:C.goldd, ls:3}); y += 40;
+      text(ctx, UP(L('Ключевые платежи')), M, y, {s:15, w:600, c:C.goldd, ls:3}); y += 40;
       first.forEach(r => {text(ctx, X.dmy(r.d), M, y, {s:19, c:C.mut}); text(ctx, r.l, M + 170, y, {s:19, c:C.ink}); text(ctx, X.money(r.a), W - M, y, {a:'right', s:19, w:600, c:C.navy}); y += 40});
-      if (s.inst.length) {text(ctx, 'Далее ' + s.inst.length + ' ' + X.plural(s.inst.length, 'платёж', 'платежа', 'платежей') + ' ' + X.everyName(s.every) + ' по ' + X.money(s.perInst) + ' до ' + X.dmy(s.end), M, y, {s:19, c:C.ink}); y += 40}
+      if (s.inst.length) {text(ctx, L('Далее {n} {payments} {every} по {sum} до {d}', {n:s.inst.length, payments:P(s.inst.length, 'платёж'), every:X.everyName(s.every), sum:X.money(s.perInst), d:X.dmy(s.end)}), M, y, {s:19, c:C.ink}); y += 40}
       y += 30;
     }
     if (ex.length) {
       if (y + exH > HH - 140) {ctx = page(); header(ctx); y = 200}
       box(ctx, M - 16, y, W - 2 * M + 32, exH - 20, 16, C.paper, C.line);
-      text(ctx, 'ДОПОЛНИТЕЛЬНЫЕ РАСХОДЫ ПОКУПАТЕЛЯ', M + 10, y + 46, {s:14, w:600, c:C.goldd, ls:3});
+      text(ctx, UP(L('Дополнительные расходы покупателя')), M + 10, y + 46, {s:14, w:600, c:C.goldd, ls:3});
       let ey = y + 92;
-      ex.forEach(e => {text(ctx, e.n, M + 10, ey, {s:17, c:C.ink, max:440}); text(ctx, e.pct ? e.pct + '% · ≈ ' + X.money(e.amt) : e.gbp ? X.money(e.gbp) : e.text, M + 470, ey, {s:17, w:600, c:C.navy, max:300}); text(ctx, e.when, W - M - 10, ey, {a:'right', s:15, c:C.mut, max:310}); ey += 40});
+      ex.forEach(e => {text(ctx, T(e.n), M + 10, ey, {s:17, c:C.ink, max:390, fit:14}); text(ctx, e.pct ? I18N.num(e.pct) + '% · ≈ ' + X.money(e.amt) : e.gbp ? X.money(e.gbp) : T(e.text), M + 420, ey, {s:17, w:600, c:C.navy, max:250, fit:14}); text(ctx, T(e.when), W - M - 10, ey, {a:'right', s:15, c:C.mut, max:370, fit:12}); ey += 40});
       y += exH;
     }
-    if (y < HH - 190) wrap(ctx, 'Расчёт предварительный. Цена, наличие и график оплаты фиксируются в договоре' + (ig ? ' с EVO Construction' : '') + ' на дату сделки.', M, Math.max(y + 10, HH - 200), W - 2 * M, 24, {s:15, c:C.mut, lines:2});
+    if (y < HH - 190) wrap(ctx, ig ? L('Расчёт предварительный. Цена, наличие и график оплаты фиксируются в договоре с EVO Construction на дату сделки.') : L('Расчёт предварительный. Цена, наличие и график оплаты фиксируются в договоре на дату сделки.'), M, Math.max(y + 10, HH - 200), W - 2 * M, 24, {s:15, c:C.mut, lines:2});
   }
 
   /* ---------- 5. contacts ---------- */
@@ -299,11 +307,11 @@ async function pages(O, ME, X){
     ctx.fillStyle = C.deep; ctx.fillRect(0, 760, W, HH - 760);
     mark(ctx, M, 90, ig ? 60 : 76, true);
     let y = 640;
-    text(ctx, 'СВЯЖИТЕСЬ СО МНОЙ', M, y, {s:16, w:600, c:C.goldl, ls:5});
-    text(ctx, 'Покажу объекты вживую или по видео', M, y + 76, {f:SERIF, s:52, c:'#fff', max:W - 2 * M});
+    text(ctx, UP(L('Свяжитесь со мной')), M, y, {s:16, w:600, c:C.goldl, ls:5});
+    text(ctx, L('Покажу объекты вживую или по видео'), M, y + 76, {f:SERIF, s:52, c:'#fff', max:W - 2 * M});
     y += 150;
     box(ctx, M, y, W - 2 * M, 290, 20, 'rgba(255,255,255,.06)', 'rgba(255,255,255,.14)');
-    const ini = ((ME && ME.fn || ' ')[0] + (ME && ME.ln || ' ')[0]).trim().toUpperCase();
+    const ini = ((ME && ME.fn || ' ')[0] + (ME && ME.ln || ' ')[0]).trim().toLocaleUpperCase(LOC);
     ctx.fillStyle = C.gold; ctx.beginPath(); ctx.arc(M + 100, y + 110, 62, 0, 7); ctx.fill();
     text(ctx, ini, M + 100, y + 128, {a:'center', f:SERIF, s:46, c:C.deep});
     const ax = M + 200;
@@ -313,7 +321,7 @@ async function pages(O, ME, X){
     const row = (lab, val, url) => {if (!val) return; text(ctx, lab, ax, cy, {s:16, w:600, c:C.goldl, ls:1}); const w = text(ctx, val, ax + 150, cy, {s:21, w:500, c:'#fff', max:W - 2 * M - 400}); if (url) link(ax + 150, cy - 26, w, 34, url); cy += 40};
     row('WhatsApp', ME && ME.phone, ME && ME.phone ? 'https://wa.me/' + String(ME.phone).replace(/\D/g, '') : '');
     row('Email', ME && ME.email, ME && ME.email ? 'mailto:' + ME.email : '');
-    if (ME && ME.web && cy < y + 290) row('Сайт', ME.web, /^https?:/.test(ME.web) ? ME.web : '');
+    if (ME && ME.web && cy < y + 290) row(L('Сайт'), ME.web, /^https?:/.test(ME.web) ? ME.web : '');
     y += 340;
     if (!ig) {
       const th = await preload(items.slice(0, 3).map(i => coverOf(X.UK[i.key]))); const n3 = th.length, tw = (W - 2 * M - (n3 - 1) * 24) / n3;
@@ -321,7 +329,7 @@ async function pages(O, ME, X){
     }
     if (ig) {
       const D = X.D.company;
-      text(ctx, 'ЗАСТРОЙЩИК', M, y, {s:14, w:600, c:C.goldl, ls:4});
+      text(ctx, UP(L('Застройщик')), M, y, {s:14, w:600, c:C.goldl, ls:4});
       text(ctx, D.name, M, y + 50, {f:SERIF, s:34, c:'#fff'});
       text(ctx, D.tag, M, y + 88, {s:18, c:'rgba(255,255,255,.65)', max:W - 2 * M});
       let py = y + 140;
@@ -331,13 +339,13 @@ async function pages(O, ME, X){
       const w2 = text(ctx, D.site.replace(/^https?:\/\//, ''), M + 520, py, {s:19, c:C.goldl}); link(M + 520, py - 24, w2, 32, D.site);
       text(ctx, D.address, M, py + 40, {s:17, c:'rgba(255,255,255,.6)', max:W - 2 * M});
       const tours = [...new Set(items.map(i => X.PJ[X.UK[i.key].pid]))].filter(p => p.tour);
-      if (tours.length) {let tx = M; tours.forEach(p => {const w = text(ctx, '3D-тур ' + p.name + ' →', tx, py + 92, {s:18, w:600, c:C.goldl}); link(tx, py + 66, w, 34, p.tour); tx += w + 40})}
+      if (tours.length) {let tx = M; tours.forEach(p => {const w = text(ctx, L('3D-тур {name}', {name:p.name}) + ' →', tx, py + 92, {s:18, w:600, c:C.goldl}); link(tx, py + 66, w, 34, p.tour); tx += w + 40})}
     }
-    wrap(ctx, 'Предложение носит информационный характер и не является офертой. Цены и наличие — по прайс-листу ' + (ig ? 'EVO Construction' : 'застройщика') + ' на ' + p0.priceDate + ', подтверждаются на дату сделки. Изображения — визуализации, кроме отмеченных как реальные фото.', M, HH - 110, W - 2 * M, 24, {s:15, c:'rgba(255,255,255,.5)', lines:3});
+    wrap(ctx, L(ig ? L('Предложение носит информационный характер и не является офертой. Цены и наличие — по прайс-листу EVO Construction на {d}, подтверждаются на дату сделки. Изображения — визуализации, кроме отмеченных как реальные фото.') : L('Предложение носит информационный характер и не является офертой. Цены и наличие — по прайс-листу застройщика на {d}, подтверждаются на дату сделки. Изображения — визуализации, кроме отмеченных как реальные фото.'), {d:p0.priceDate}), M, HH - 110, W - 2 * M, 24, {s:15, c:'rgba(255,255,255,.5)', lines:3});
   }
 
   /* footers */
-  const n = out.length, foot = ig ? 'EVO Construction · коммерческое предложение' : (ME && ME.agency ? ME.agency + ' · коммерческое предложение' : 'Коммерческое предложение');
+  const n = out.length, foot = ig ? 'EVO Construction · ' + L('коммерческое предложение') : (ME && ME.agency ? ME.agency + ' · ' + L('коммерческое предложение') : L('Коммерческое предложение'));
   out.forEach((cv, i) => {if (i === 0 || i === n - 1) return; const ctx = cv.getContext('2d'); ctx.fillStyle = C.line; ctx.fillRect(M, HH - 74, W - 2 * M, 1); text(ctx, foot + ' · ' + today, M, HH - 40, {s:15, w:500, c:C.mut, max:900}); text(ctx, (i + 1) + ' / ' + n, W - M, HH - 40, {a:'right', s:15, w:600, c:C.navy})});
   return {canvases:out, links};
 }

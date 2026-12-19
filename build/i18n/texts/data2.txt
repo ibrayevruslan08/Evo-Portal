@@ -1,0 +1,515 @@
+@ Зелёные дворы
+en Green courtyards
+tr Yeşil avlular
+pl Zielone dziedzińce
+de Grüne Innenhöfe
+@ Свой вход у каждой квартиры
+en Private entrance for every apartment
+tr Her dairenin kendi girişi
+pl Własne wejście do każdego mieszkania
+de Eigener Eingang für jede Wohnung
+@ Джакузи на крышах пентхаусов
+en Jacuzzis on penthouse roofs
+tr Penthouse çatılarında jakuzi
+pl Jacuzzi na dachach penthouse’ów
+de Whirlpools auf den Penthouse-Dächern
+@ Перголы и барбекю
+en Pergolas and barbecues
+tr Pergolalar ve barbekü
+pl Pergole i grille
+de Pergolen und Grills
+@ Готов к заселению
+en Ready to move in
+tr Oturuma hazır
+pl Gotowe do zamieszkania
+de Bezugsfertig
+@ сдача в декабре 2026, можно сдавать в аренду сразу
+en completion in December 2026, can be rented out straight away
+tr Aralık 2026'da teslim, hemen kiraya verilebilir
+pl oddanie w grudniu 2026, można od razu wynajmować
+de Fertigstellung Dezember 2026, sofort vermietbar
+@ Половина цены — арендатор
+en Tenants pay half the price
+tr Fiyatın yarısını kiracı öder
+pl Połowę ceny spłaca najemca
+de Die Hälfte zahlt der Mieter
+@ кампания EVO: 50% сейчас, остаток 30 месяцев после ключей
+en EVO campaign: 50% now, the balance over 30 months after handover
+tr EVO kampanyası: şimdi %50, kalan tutar teslimden sonra 30 ayda
+pl kampania EVO: 50% teraz, reszta przez 30 miesięcy po odbiorze kluczy
+de EVO-Aktion: 50 % jetzt, Rest über 30 Monate nach der Übergabe
+@ кампания застройщика: 50% сейчас, остаток 30 месяцев после ключей
+en developer campaign: 50% now, the balance over 30 months after handover
+tr müteahhit kampanyası: şimdi %50, kalan tutar teslimden sonra 30 ayda
+pl kampania dewelopera: 50% teraz, reszta przez 30 miesięcy po odbiorze kluczy
+de Aktion des Bauträgers: 50 % jetzt, Rest über 30 Monate nach der Übergabe
+@ Редкий стиль
+en A rare style
+tr Nadir bir tarz
+pl Rzadki styl
+de Seltener Stil
+@ концепция Алачаты: выделяется среди однотипных комплексов
+en the Alaçatı concept stands out among look-alike complexes
+tr Alaçatı konsepti: birbirine benzeyen projeler arasında öne çıkar
+pl koncepcja Alaçatı wyróżnia się na tle podobnych osiedli
+de Das Alaçatı-Konzept hebt sich von austauschbaren Anlagen ab
+@ Рядом казино-отели
+en Casino hotels nearby
+tr Yakında casino otelleri
+pl W pobliżu hotele z kasynem
+de Casinohotels in der Nähe
+@ высокий спрос на краткосрочную аренду
+en high demand for short-term rentals
+tr kısa dönem kiralamaya yüksek talep
+pl duży popyt na najem krótkoterminowy
+de hohe Nachfrage nach Kurzzeitvermietung
+@ Генплан Evo Garden: блоки Amber, Lavender, Lily, Lotus, Orchid
+en Evo Garden site plan: blocks Amber, Lavender, Lily, Lotus, Orchid
+tr Evo Garden vaziyet planı: Amber, Lavender, Lily, Lotus, Orchid blokları
+pl Plan osiedla Evo Garden: bloki Amber, Lavender, Lily, Lotus, Orchid
+de Lageplan Evo Garden: Blöcke Amber, Lavender, Lily, Lotus, Orchid
+@ Лофт 1+1, 75 м²
+en Loft 1+1, 75 m²
+tr Loft 1+1, 75 m²
+pl Loft 1+1, 75 m²
+de Loft 1+1, 75 m²
+@ Блок Lavender
+en Lavender block
+tr Lavender blok
+pl Blok Lavender
+de Block Lavender
+@ Двухуровневый лофт 1+1 со своим входом: 50 м² внизу и 25 м² на антресоли, душ и WC при спальне.
+en Two-level 1+1 loft with a private entrance: 50 m² downstairs and 25 m² on the mezzanine, en-suite shower and WC.
+tr Ayrı girişli iki katlı 1+1 loft: altta 50 m², asma katta 25 m², yatak odasında duş ve WC.
+pl Dwupoziomowy loft 1+1 z własnym wejściem: 50 m² na dole i 25 m² na antresoli, prysznic i WC przy sypialni.
+de Zweistöckiges Loft 1+1 mit eigenem Eingang: 50 m² unten und 25 m² auf der Galerie, Dusche und WC am Schlafzimmer.
+@ 50 + 25 м², 75 м² gross
+en 50 + 25 m², 75 m² gross
+tr 50 + 25 m², 75 m² brüt
+pl 50 + 25 m², 75 m² brutto
+de 50 + 25 m², 75 m² brutto
+@ Свой вход
+en Private entrance
+tr Ayrı giriş
+pl Własne wejście
+de Eigener Eingang
+@ Душ и WC при мастер-спальне
+en En-suite shower and WC in the master bedroom
+tr Ebeveyn yatak odasında duş ve WC
+pl Prysznic i WC przy sypialni głównej
+de Dusche und WC am Hauptschlafzimmer
+@ Выход к бассейну и садам
+en Access to the pool and gardens
+tr Havuza ve bahçelere çıkış
+pl Wyjście na basen i do ogrodów
+de Zugang zu Pool und Gärten
+@ Сдача декабрь 2026
+en Completion December 2026
+tr Teslim Aralık 2026
+pl Oddanie grudzień 2026
+de Fertigstellung Dezember 2026
+@ Lavender 1+1, первый уровень
+en Lavender 1+1, lower level
+tr Lavender 1+1, alt kat
+pl Lavender 1+1, dolny poziom
+de Lavender 1+1, untere Ebene
+@ Lavender 1+1, антресоль
+en Lavender 1+1, mezzanine
+tr Lavender 1+1, asma kat
+pl Lavender 1+1, antresola
+de Lavender 1+1, Galerie
+@ Лофт 1+1 с кабинетом
+en Loft 1+1 with study
+tr Çalışma odalı Loft 1+1
+pl Loft 1+1 z gabinetem
+de Loft 1+1 mit Arbeitszimmer
+@ Лофт 1+1 с кабинетом, 90 м²
+en Loft 1+1 with study, 90 m²
+tr Çalışma odalı Loft 1+1, 90 m²
+pl Loft 1+1 z gabinetem, 90 m²
+de Loft 1+1 mit Arbeitszimmer, 90 m²
+@ Блок Amber
+en Amber block
+tr Amber blok
+pl Blok Amber
+de Block Amber
+@ Лофт 1+1 60 + 30 м² со своим входом, кабинетом, душем и WC при спальне.
+en 60 + 30 m² 1+1 loft with a private entrance, a study and an en-suite shower and WC.
+tr Ayrı girişli, çalışma odalı, yatak odasında duş ve WC bulunan 60 + 30 m² 1+1 loft.
+pl Loft 1+1 60 + 30 m² z własnym wejściem, gabinetem, prysznicem i WC przy sypialni.
+de Loft 1+1 mit 60 + 30 m², eigenem Eingang, Arbeitszimmer sowie Dusche und WC am Schlafzimmer.
+@ 60 + 30 м², 90 м² gross
+en 60 + 30 m², 90 m² gross
+tr 60 + 30 m², 90 m² brüt
+pl 60 + 30 m², 90 m² brutto
+de 60 + 30 m², 90 m² brutto
+@ Отдельный кабинет
+en Separate study
+tr Ayrı çalışma odası
+pl Osobny gabinet
+de Separates Arbeitszimmer
+@ Amber 1+1, план
+en Amber 1+1, plan
+tr Amber 1+1, plan
+pl Amber 1+1, rzut
+de Amber 1+1, Grundriss
+@ Лофт 1+1 с ванной
+en Loft 1+1 with bathtub
+tr Küvetli Loft 1+1
+pl Loft 1+1 z wanną
+de Loft 1+1 mit Badewanne
+@ Лофт 1+1, 84 м²
+en Loft 1+1, 84 m²
+tr Loft 1+1, 84 m²
+pl Loft 1+1, 84 m²
+de Loft 1+1, 84 m²
+@ Блок Lily
+en Lily block
+tr Lily blok
+pl Blok Lily
+de Block Lily
+@ Лофт 1+1 50 + 34 м² с гардеробной зоной и открытой ванной в спальне.
+en 50 + 34 m² 1+1 loft with a walk-in wardrobe area and a freestanding bathtub in the bedroom.
+tr Giyinme alanı ve yatak odasında açık küveti olan 50 + 34 m² 1+1 loft.
+pl Loft 1+1 50 + 34 m² z garderobą i wolnostojącą wanną w sypialni.
+de Loft 1+1 mit 50 + 34 m², Ankleidebereich und frei stehender Badewanne im Schlafzimmer.
+@ 50 + 34 м², 84 м² gross
+en 50 + 34 m², 84 m² gross
+tr 50 + 34 m², 84 m² brüt
+pl 50 + 34 m², 84 m² brutto
+de 50 + 34 m², 84 m² brutto
+@ Открытая ванна в спальне
+en Freestanding bathtub in the bedroom
+tr Yatak odasında açık küvet
+pl Wolnostojąca wanna w sypialni
+de Frei stehende Badewanne im Schlafzimmer
+@ Lily, план
+en Lily, plan
+tr Lily, plan
+pl Lily, rzut
+de Lily, Grundriss
+@ Лофт 2+1
+en Loft 2+1
+tr Loft 2+1
+pl Loft 2+1
+de Loft 2+1
+@ Лофт 2+1, 109–127 м²
+en Loft 2+1, 109–127 m²
+tr Loft 2+1, 109–127 m²
+pl Loft 2+1, 109–127 m²
+de Loft 2+1, 109–127 m²
+@ Блоки Lotus, Orchid
+en Lotus and Orchid blocks
+tr Lotus ve Orchid blokları
+pl Bloki Lotus, Orchid
+de Blöcke Lotus, Orchid
+@ Лофт 2+1 со своим входом, гардеробной зоной и открытой ванной в мастер-спальне.
+en 2+1 loft with a private entrance, a walk-in wardrobe area and a freestanding bathtub in the master bedroom.
+tr Ayrı girişli, giyinme alanlı ve ebeveyn yatak odasında açık küveti olan 2+1 loft.
+pl Loft 2+1 z własnym wejściem, garderobą i wolnostojącą wanną w sypialni głównej.
+de Loft 2+1 mit eigenem Eingang, Ankleidebereich und frei stehender Badewanne im Hauptschlafzimmer.
+@ 75–85 м² + 34–42 м²
+en 75–85 m² + 34–42 m²
+tr 75–85 m² + 34–42 m²
+pl 75–85 m² + 34–42 m²
+de 75–85 m² + 34–42 m²
+@ Две спальни
+en Two bedrooms
+tr İki yatak odası
+pl Dwie sypialnie
+de Zwei Schlafzimmer
+@ Lotus 2+1, первый уровень
+en Lotus 2+1, lower level
+tr Lotus 2+1, alt kat
+pl Lotus 2+1, dolny poziom
+de Lotus 2+1, untere Ebene
+@ Пентхаус 1+1
+en Penthouse 1+1
+tr Penthouse 1+1
+pl Penthouse 1+1
+de Penthouse 1+1
+@ Пентхаус 1+1 с крышей
+en Penthouse 1+1 with roof terrace
+tr Çatı teraslı Penthouse 1+1
+pl Penthouse 1+1 z tarasem na dachu
+de Penthouse 1+1 mit Dachterrasse
+@ Пентхаус 1+1 с отдельным выходом на террасу на крыше: джакузи, пергола, барбекю.
+en 1+1 penthouse with separate access to the roof terrace: jacuzzi, pergola, barbecue.
+tr Çatı terasına ayrı çıkışı olan 1+1 penthouse: jakuzi, pergola, barbekü.
+pl Penthouse 1+1 z osobnym wyjściem na taras na dachu: jacuzzi, pergola, grill.
+de Penthouse 1+1 mit separatem Zugang zur Dachterrasse: Whirlpool, Pergola, Grill.
+@ Терраса на крыше 45–65 м²
+en 45–65 m² roof terrace
+tr 45–65 m² çatı terası
+pl Taras na dachu 45–65 m²
+de Dachterrasse 45–65 m²
+@ Джакузи, пергола, барбекю
+en Jacuzzi, pergola, barbecue
+tr Jakuzi, pergola, barbekü
+pl Jacuzzi, pergola, grill
+de Whirlpool, Pergola, Grill
+@ Пентхаус Orchid, план
+en Orchid penthouse, plan
+tr Orchid penthouse, plan
+pl Penthouse Orchid, rzut
+de Penthouse Orchid, Grundriss
+@ Пентхаус Lotus, план
+en Lotus penthouse, plan
+tr Lotus penthouse, plan
+pl Penthouse Lotus, rzut
+de Penthouse Lotus, Grundriss
+@ Студия с крышей
+en Studio with roof terrace
+tr Çatı teraslı stüdyo
+pl Studio z tarasem na dachu
+de Studio mit Dachterrasse
+@ Студия с выходом на собственную террасу на крыше с джакузи, перголой и барбекю.
+en Studio with access to a private roof terrace with jacuzzi, pergola and barbecue.
+tr Jakuzi, pergola ve barbekülü özel çatı terasına çıkışı olan stüdyo.
+pl Studio z wyjściem na własny taras na dachu z jacuzzi, pergolą i grillem.
+de Studio mit Zugang zur eigenen Dachterrasse mit Whirlpool, Pergola und Grill.
+@ Терраса на крыше 32–39 м²
+en 32–39 m² roof terrace
+tr 32–39 m² çatı terası
+pl Taras na dachu 32–39 m²
+de Dachterrasse 32–39 m²
+@ Земля + лофт
+en Ground + mezzanine
+tr Zemin + asma kat
+pl Parter + antresola
+de Erdgeschoss + Galerie
+@ восток
+en east
+tr doğu
+pl wschód
+de Osten
+@ общие бассейны
+en shared pools
+tr ortak havuzlar
+pl wspólne baseny
+de Gemeinschaftspools
+@ Свой вход, кабинет, душ и WC при спальне
+en Private entrance, study, en-suite shower and WC
+tr Ayrı giriş, çalışma odası, yatak odasında duş ve WC
+pl Własne wejście, gabinet, prysznic i WC przy sypialni
+de Eigener Eingang, Arbeitszimmer, Dusche und WC am Schlafzimmer
+@ запад
+en west
+tr batı
+pl zachód
+de Westen
+@ Свой вход, душ и WC при спальне
+en Private entrance, en-suite shower and WC
+tr Ayrı giriş, yatak odasında duş ve WC
+pl Własne wejście, prysznic i WC przy sypialni
+de Eigener Eingang, Dusche und WC am Schlafzimmer
+@ Гардеробная зона и открытая ванна в спальне
+en Walk-in wardrobe area and freestanding bathtub in the bedroom
+tr Giyinme alanı ve yatak odasında açık küvet
+pl Garderoba i wolnostojąca wanna w sypialni
+de Ankleidebereich und frei stehende Badewanne im Schlafzimmer
+@ Терраса на крыше: джакузи, пергола, барбекю
+en Roof terrace: jacuzzi, pergola, barbecue
+tr Çatı terası: jakuzi, pergola, barbekü
+pl Taras na dachu: jacuzzi, pergola, grill
+de Dachterrasse: Whirlpool, Pergola, Grill
+@ Бутик-комплекс у Long Beach
+en Boutique complex near Long Beach
+tr Long Beach yakınında butik proje
+pl Butikowe osiedle przy Long Beach
+de Boutique-Anlage am Long Beach
+@ Long Beach, Искеле
+en Long Beach, Iskele
+tr Long Beach, İskele
+pl Long Beach, Iskele
+de Long Beach, Iskele
+@ Распродан · сдача июнь 2026
+en Sold out · completion June 2026
+tr Tükendi · teslim Haziran 2026
+pl Wyprzedane · oddanie czerwiec 2026
+de Ausverkauft · Fertigstellung Juni 2026
+@ 24 лофта и пентхауса в 800 м от моря с тремя бассейнами. Проект распродан: показывайте его клиентам как пример качества EVO.
+en 24 lofts and penthouses 800 m from the sea with three pools. The project is sold out: show it to clients as an example of EVO quality.
+tr Denize 800 m mesafede, üç havuzlu 24 loft ve penthouse. Proje tamamen satıldı: müşterilerinize EVO kalitesinin örneği olarak gösterin.
+pl 24 lofty i penthouse’y 800 m od morza z trzema basenami. Projekt jest wyprzedany: pokazuj go klientom jako przykład jakości EVO.
+de 24 Lofts und Penthouses 800 m vom Meer mit drei Pools. Das Projekt ist ausverkauft: Zeigen Sie es Kunden als Beispiel für die Qualität von EVO.
+@ 24 лофта и пентхауса в 800 м от моря с тремя бассейнами. Проект распродан: показывайте его клиентам как пример качества застройщика.
+en 24 lofts and penthouses 800 m from the sea with three pools. The project is sold out: show it to clients as an example of the developer’s quality.
+tr Denize 800 m mesafede, üç havuzlu 24 loft ve penthouse. Proje tamamen satıldı: müşterilerinize müteahhidin kalitesinin örneği olarak gösterin.
+pl 24 lofty i penthouse’y 800 m od morza z trzema basenami. Projekt jest wyprzedany: pokazuj go klientom jako przykład jakości dewelopera.
+de 24 Lofts und Penthouses 800 m vom Meer mit drei Pools. Das Projekt ist ausverkauft: Zeigen Sie es Kunden als Beispiel für die Qualität des Bauträgers.
+@ Evo Park — бутик-комплекс в районе Long Beach, рядом с двумя отелями-казино и в 800 метрах от моря. Участок 2 400 м², титул Exchange.
+en Evo Park is a boutique complex in the Long Beach area, next to two casino hotels and 800 metres from the sea. Plot 2,400 m², Exchange title.
+tr Evo Park, Long Beach bölgesinde, iki casino otelinin yanında ve denize 800 metre mesafede butik bir proje. Arsa 2.400 m², eşdeğer (Exchange) tapu.
+pl Evo Park to butikowe osiedle w rejonie Long Beach, obok dwóch hoteli z kasynem i 800 metrów od morza. Działka 2 400 m², tytuł Exchange.
+de Evo Park ist eine Boutique-Anlage im Gebiet Long Beach, neben zwei Casinohotels und 800 Meter vom Meer. Grundstück 2.400 m², Exchange-Titel.
+@ 12 лофтов 2+1 (68 + 34 м²) и 12 пентхаусов 1+1 (65 м² + 55 м² крыши) с джакузи, перголой, барбекю и кухней на крыше. Три бассейна, парковка и сад 400 м².
+en 12 2+1 lofts (68 + 34 m²) and 12 1+1 penthouses (65 m² + 55 m² roof) with jacuzzi, pergola, barbecue and kitchen on the roof. Three pools, parking and a 400 m² garden.
+tr 12 adet 2+1 loft (68 + 34 m²) ve çatısında jakuzi, pergola, barbekü ve mutfak bulunan 12 adet 1+1 penthouse (65 m² + 55 m² çatı). Üç havuz, otopark ve 400 m² bahçe.
+pl 12 loftów 2+1 (68 + 34 m²) i 12 penthouse’ów 1+1 (65 m² + 55 m² dachu) z jacuzzi, pergolą, grillem i kuchnią na dachu. Trzy baseny, parking i ogród 400 m².
+de 12 Lofts 2+1 (68 + 34 m²) und 12 Penthouses 1+1 (65 m² + 55 m² Dach) mit Whirlpool, Pergola, Grill und Küche auf dem Dach. Drei Pools, Parkplätze und 400 m² Garten.
+@ Все квартиры проданы, в резерве осталась одна (A-3). Проект хорошо показывает отделку и уровень EVO: в папке на диске есть фото шоурума и ход стройки.
+en All apartments are sold, one is still reserved (A-3). The project shows EVO’s finishes and standards well: the Drive folder has showroom photos and construction progress.
+tr Tüm daireler satıldı, yalnızca bir daire (A-3) rezerve. Proje EVO'nun işçiliğini ve kalitesini iyi gösteriyor: Drive klasöründe showroom fotoğrafları ve inşaat süreci var.
+pl Wszystkie mieszkania sprzedane, jedno pozostaje w rezerwacji (A-3). Projekt dobrze pokazuje wykończenie i standard EVO: w folderze na dysku są zdjęcia showroomu i postęp budowy.
+de Alle Wohnungen sind verkauft, eine ist noch reserviert (A-3). Das Projekt zeigt Ausstattung und Niveau von EVO gut: Im Drive-Ordner gibt es Showroom-Fotos und den Baufortschritt.
+@ Все квартиры проданы, в резерве осталась одна (A-3). Проект хорошо показывает отделку и уровень застройщика: в папке на диске есть фото шоурума и ход стройки.
+en All apartments are sold, one is still reserved (A-3). The project shows the developer’s finishes and standards well: the Drive folder has showroom photos and construction progress.
+tr Tüm daireler satıldı, yalnızca bir daire (A-3) rezerve. Proje müteahhidin işçiliğini ve kalitesini iyi gösteriyor: Drive klasöründe showroom fotoğrafları ve inşaat süreci var.
+pl Wszystkie mieszkania sprzedane, jedno pozostaje w rezerwacji (A-3). Projekt dobrze pokazuje wykończenie i standard dewelopera: w folderze na dysku są zdjęcia showroomu i postęp budowy.
+de Alle Wohnungen sind verkauft, eine ist noch reserviert (A-3). Das Projekt zeigt Ausstattung und Niveau des Bauträgers gut: Im Drive-Ordner gibt es Showroom-Fotos und den Baufortschritt.
+@ квартиры
+en apartments
+tr daire
+pl mieszkania
+de Wohnungen
+@ 800 м
+en 800 m
+tr 800 m
+pl 800 m
+de 800 m
+@ бассейна
+en pools
+tr havuz
+pl baseny
+de Pools
+@ Продано
+en Sold
+tr Satıldı
+pl Sprzedano
+de Verkauft
+@ 23 из 24
+en 23 of 24
+tr 24 daireden 23'ü
+pl 23 z 24
+de 23 von 24
+@ Отели-казино
+en Casino hotels
+tr Casino otelleri
+pl Hotele z kasynem
+de Casinohotels
+@ 3 бассейна
+en 3 pools
+tr 3 havuz
+pl 3 baseny
+de 3 Pools
+@ Сад 400 м²
+en 400 m² garden
+tr 400 m² bahçe
+pl Ogród 400 m²
+de Garten 400 m²
+@ Парковка
+en Parking
+tr Otopark
+pl Parking
+de Parkplätze
+@ Пример качества EVO
+en A showcase of EVO quality
+tr EVO kalitesinin örneği
+pl Przykład jakości EVO
+de Beispiel für EVO-Qualität
+@ Пример качества застройщика
+en A showcase of the developer’s quality
+tr Müteahhit kalitesinin örneği
+pl Przykład jakości dewelopera
+de Beispiel für die Qualität des Bauträgers
+@ реальные фото шоурума и стройки
+en real photos of the showroom and construction
+tr showroom ve inşaatın gerçek fotoğrafları
+pl prawdziwe zdjęcia showroomu i budowy
+de echte Fotos von Showroom und Baustelle
+@ Распродан до сдачи
+en Sold out before completion
+tr Teslimden önce tükendi
+pl Wyprzedany przed oddaniem
+de Vor Fertigstellung ausverkauft
+@ высокий спрос на проекты EVO
+en high demand for EVO projects
+tr EVO projelerine yüksek talep
+pl duży popyt na projekty EVO
+de hohe Nachfrage nach EVO-Projekten
+@ высокий спрос на проекты застройщика
+en high demand for the developer’s projects
+tr müteahhidin projelerine yüksek talep
+pl duży popyt na projekty dewelopera
+de hohe Nachfrage nach Projekten des Bauträgers
+@ Общий вид комплекса Evo Park
+en Overview of the Evo Park complex
+tr Evo Park projesinin genel görünümü
+pl Widok ogólny osiedla Evo Park
+de Gesamtansicht der Anlage Evo Park
+@ Лофт 2+1, 102 м²
+en Loft 2+1, 102 m²
+tr Loft 2+1, 102 m²
+pl Loft 2+1, 102 m²
+de Loft 2+1, 102 m²
+@ Двухуровневый лофт 2+1: 68 м² на земле и 34 м² на антресоли, две ванные, терраса 5 м².
+en Two-level 2+1 loft: 68 m² on the ground floor and 34 m² on the mezzanine, two bathrooms, 5 m² terrace.
+tr İki katlı 2+1 loft: zeminde 68 m², asma katta 34 m², iki banyo, 5 m² teras.
+pl Dwupoziomowy loft 2+1: 68 m² na parterze i 34 m² na antresoli, dwie łazienki, taras 5 m².
+de Zweistöckiges Loft 2+1: 68 m² im Erdgeschoss und 34 m² auf der Galerie, zwei Bäder, 5 m² Terrasse.
+@ 68 + 34 м²
+en 68 + 34 m²
+tr 68 + 34 m²
+pl 68 + 34 m²
+de 68 + 34 m²
+@ 2 ванные
+en 2 bathrooms
+tr 2 banyo
+pl 2 łazienki
+de 2 Bäder
+@ Лофт 2+1, план
+en Loft 2+1, plan
+tr Loft 2+1, plan
+pl Loft 2+1, rzut
+de Loft 2+1, Grundriss
+@ Пентхаус 1+1, 120 м²
+en Penthouse 1+1, 120 m²
+tr Penthouse 1+1, 120 m²
+pl Penthouse 1+1, 120 m²
+de Penthouse 1+1, 120 m²
+@ Пентхаус 1+1 65 м² с отдельным входом на террасу на крыше 55 м²: джакузи, пергола, барбекю и кухня.
+en 65 m² 1+1 penthouse with separate access to a 55 m² roof terrace: jacuzzi, pergola, barbecue and kitchen.
+tr 55 m² çatı terasına ayrı girişi olan 65 m² 1+1 penthouse: jakuzi, pergola, barbekü ve mutfak.
+pl Penthouse 1+1 65 m² z osobnym wejściem na taras na dachu 55 m²: jacuzzi, pergola, grill i kuchnia.
+de Penthouse 1+1 mit 65 m² und separatem Zugang zur 55 m² Dachterrasse: Whirlpool, Pergola, Grill und Küche.
+@ 65 + 55 м²
+en 65 + 55 m²
+tr 65 + 55 m²
+pl 65 + 55 m²
+de 65 + 55 m²
+@ Джакузи, пергола, барбекю, кухня на крыше
+en Jacuzzi, pergola, barbecue, roof kitchen
+tr Çatıda jakuzi, pergola, barbekü, mutfak
+pl Jacuzzi, pergola, grill, kuchnia na dachu
+de Whirlpool, Pergola, Grill, Dachküche
+@ Блок A
+en Block A
+tr A Blok
+pl Blok A
+de Block A
+@ 3 общих бассейна
+en 3 shared pools
+tr 3 ortak havuz
+pl 3 wspólne baseny
+de 3 Gemeinschaftspools
+@ 2 ванные, терраса 5 м²
+en 2 bathrooms, 5 m² terrace
+tr 2 banyo, 5 m² teras
+pl 2 łazienki, taras 5 m²
+de 2 Bäder, 5 m² Terrasse
+@ Терраса на крыше: джакузи, пергола, барбекю, кухня
+en Roof terrace: jacuzzi, pergola, barbecue, kitchen
+tr Çatı terası: jakuzi, pergola, barbekü, mutfak
+pl Taras na dachu: jacuzzi, pergola, grill, kuchnia
+de Dachterrasse: Whirlpool, Pergola, Grill, Küche
+@ Блок B
+en Block B
+tr B Blok
+pl Blok B
+de Block B
+@ Блок C
+en Block C
+tr C Blok
+pl Blok C
+de Block C

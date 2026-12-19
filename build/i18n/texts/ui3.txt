@@ -1,0 +1,700 @@
+@ с {d}
+en from {d}
+tr {d} itibarıyla
+pl od {d}
+de ab {d}
+@ после ключей
+en after handover
+tr teslimden sonra
+pl po odbiorze kluczy
+de nach der Übergabe
+@ последний платёж: {d}
+en last payment: {d}
+tr son ödeme: {d}
+pl ostatnia rata: {d}
+de letzte Zahlung: {d}
+@ Итого по предложению: {sum}
+en Proposal total: {sum}
+tr Teklif toplamı: {sum}
+pl Razem w ofercie: {sum}
+de Angebotssumme: {sum}
+@ Фото, планировки и полный график платежей — в PDF.
+en Photos, floor plans and the full payment schedule are in the PDF.
+tr Fotoğraflar, kat planları ve tam ödeme planı PDF'te.
+pl Zdjęcia, rzuty i pełny harmonogram płatności — w PDF.
+de Fotos, Grundrisse und der vollständige Zahlungsplan stehen im PDF.
+@ Ваш агент: {name}
+en Your agent: {name}
+tr Danışmanınız: {name}
+pl Twój agent: {name}
+de Ihr Makler: {name}
+@ PDF скачан и сохранён в «Мои КП»
+en PDF downloaded and saved to “My proposals”
+tr PDF indirildi ve “Tekliflerim”e kaydedildi
+pl PDF pobrany i zapisany w „Moje oferty”
+de PDF heruntergeladen und in „Meine Angebote“ gespeichert
+@ КП отправлено
+en Proposal sent
+tr Teklif gönderildi
+pl Oferta wysłana
+de Angebot gesendet
+@ Отправка отменена
+en Sending cancelled
+tr Gönderim iptal edildi
+pl Wysyłanie anulowane
+de Senden abgebrochen
+@ КП готово
+en Your proposal is ready
+tr Teklif hazır
+pl Oferta gotowa
+de Das Angebot ist fertig
+@ Нажмите кнопку — откроется меню «Поделиться». Выберите WhatsApp и чат клиента: PDF и краткое описание прикрепятся сами.
+en Tap the button to open the Share menu. Choose WhatsApp and your client’s chat: the PDF and a short summary are attached automatically.
+tr Düğmeye basın, “Paylaş” menüsü açılacak. WhatsApp'ı ve müşterinizin sohbetini seçin: PDF ve kısa açıklama otomatik olarak eklenir.
+pl Naciśnij przycisk — otworzy się menu „Udostępnij”. Wybierz WhatsApp i czat klienta: PDF i krótki opis dołączą się same.
+de Tippen Sie auf die Schaltfläche – das Menü „Teilen“ öffnet sich. Wählen Sie WhatsApp und den Chat Ihres Kunden: PDF und Kurzbeschreibung werden automatisch angehängt.
+@ Отправить PDF в WhatsApp
+en Send the PDF via WhatsApp
+tr PDF'i WhatsApp ile gönder
+pl Wyślij PDF przez WhatsApp
+de PDF per WhatsApp senden
+@ Отправка в WhatsApp
+en Sending via WhatsApp
+tr WhatsApp ile gönderim
+pl Wysyłanie przez WhatsApp
+de Senden per WhatsApp
+@ PDF скачан. Откройте WhatsApp, выберите клиента и прикрепите файл из «Загрузок». Текст с кратким описанием уже подставлен.
+en The PDF has been downloaded. Open WhatsApp, choose your client and attach the file from Downloads. The summary text is already filled in.
+tr PDF indirildi. WhatsApp'ı açın, müşterinizi seçin ve dosyayı “İndirilenler” klasöründen ekleyin. Kısa açıklama metni hazır.
+pl PDF został pobrany. Otwórz WhatsApp, wybierz klienta i dołącz plik z „Pobranych”. Tekst z krótkim opisem jest już wpisany.
+de Das PDF wurde heruntergeladen. Öffnen Sie WhatsApp, wählen Sie den Kunden und hängen Sie die Datei aus „Downloads“ an. Der Text mit der Kurzbeschreibung ist bereits eingefügt.
+@ Открыть WhatsApp
+en Open WhatsApp
+tr WhatsApp'ı aç
+pl Otwórz WhatsApp
+de WhatsApp öffnen
+@ Скопировать текст
+en Copy text
+tr Metni kopyala
+pl Kopiuj tekst
+de Text kopieren
+@ На телефоне PDF прикрепляется к сообщению автоматически.
+en On a phone, the PDF is attached to the message automatically.
+tr Telefonda PDF mesaja otomatik olarak eklenir.
+pl Na telefonie PDF dołącza się do wiadomości automatycznie.
+de Auf dem Handy wird das PDF automatisch an die Nachricht angehängt.
+@ Предпросмотр КП
+en Proposal preview
+tr Teklif önizlemesi
+pl Podgląd oferty
+de Angebotsvorschau
+@ Страницы A4 так, как их увидит клиент
+en A4 pages exactly as your client will see them
+tr A4 sayfalar, müşterinizin göreceği şekilde
+pl Strony A4 tak, jak zobaczy je klient
+de A4-Seiten so, wie Ihr Kunde sie sieht
+@ Ошибка: {e}
+en Error: {e}
+tr Hata: {e}
+pl Błąd: {e}
+de Fehler: {e}
+@ Назад
+en Back
+tr Geri
+pl Wstecz
+de Zurück
+@ Вперёд
+en Next
+tr İleri
+pl Dalej
+de Weiter
+@ Неверный пароль администратора.
+en Wrong administrator password.
+tr Yönetici şifresi hatalı.
+pl Nieprawidłowe hasło administratora.
+de Falsches Administratorpasswort.
+@ Админка
+en Admin
+tr Yönetim
+pl Panel admina
+de Verwaltung
+@ Агенты
+en Agents
+tr Danışmanlar
+pl Agenci
+de Makler
+@ КП
+en Proposals
+tr Teklifler
+pl Oferty
+de Angebote
+@ Объекты
+en Units
+tr Daireler
+pl Lokale
+de Objekte
+@ Обновить
+en Refresh
+tr Yenile
+pl Odśwież
+de Aktualisieren
+@ На сайт
+en To the website
+tr Siteye dön
+pl Na stronę
+de Zur Website
+@ Сервер ещё не подключён
+en The server is not connected yet
+tr Sunucu henüz bağlı değil
+pl Serwer nie jest jeszcze podłączony
+de Der Server ist noch nicht verbunden
+@ Админка работает через Google Таблицу. Подключите её по инструкции
+en The admin panel runs on a Google Sheet. Connect it following the instructions in
+tr Yönetim paneli bir Google E-Tablosu üzerinden çalışır. Bağlantı talimatları:
+pl Panel administracyjny działa przez Arkusz Google. Podłącz go zgodnie z instrukcją
+de Der Admin-Bereich läuft über eine Google-Tabelle. Verbinden Sie sie gemäß der Anleitung
+@ в репозитории и вставьте адрес сервера в
+en in the repository and paste the server address into
+tr (depoda). Sunucu adresini şu dosyaya ekleyin:
+pl w repozytorium i wklej adres serwera do
+de im Repository und fügen Sie die Serveradresse ein in
+@ EVO Construction · портал агента
+en EVO Construction · agent portal
+tr EVO Construction · acente portalı
+pl EVO Construction · portal agenta
+de EVO Construction · Maklerportal
+@ Вход администратора
+en Administrator login
+tr Yönetici girişi
+pl Logowanie administratora
+de Admin-Anmeldung
+@ Пароль администратора
+en Administrator password
+tr Yönetici şifresi
+pl Hasło administratora
+de Administratorpasswort
+@ Проверяю…
+en Checking…
+tr Kontrol ediliyor…
+pl Sprawdzam…
+de Wird geprüft…
+@ агентов
+en agents
+tr danışman
+pl agentów
+de Makler
+@ новых за 7 дней
+en new in 7 days
+tr son 7 günde yeni
+pl nowych w 7 dni
+de neu in 7 Tagen
+@ КП собрано
+en proposals created
+tr hazırlanan teklif
+pl utworzonych ofert
+de erstellte Angebote
+@ свободно · продано {n}
+en available · {n} sold
+tr müsait · {n} satıldı
+pl wolnych · sprzedano {n}
+de verfügbar · {n} verkauft
+@ Поиск: имя, агентство, телефон, email
+en Search: name, agency, phone, email
+tr Ara: ad, acente, telefon, e-posta
+pl Szukaj: imię, agencja, telefon, e-mail
+de Suche: Name, Agentur, Telefon, E-Mail
+@ Скопировать таблицу
+en Copy table
+tr Tabloyu kopyala
+pl Kopiuj tabelę
+de Tabelle kopieren
+@ Агент
+en Agent
+tr Danışman
+pl Agent
+de Makler
+@ Телефон
+en Phone
+tr Telefon
+pl Telefon
+de Telefon
+@ Последний вход
+en Last login
+tr Son giriş
+pl Ostatnie logowanie
+de Letzte Anmeldung
+@ Сбросить пароль
+en Reset password
+tr Şifreyi sıfırla
+pl Zresetuj hasło
+de Passwort zurücksetzen
+@ Разблокировать
+en Unblock
+tr Engeli kaldır
+pl Odblokuj
+de Entsperren
+@ Заблокировать
+en Block
+tr Engelle
+pl Zablokuj
+de Sperren
+@ Удалить агента
+en Delete agent
+tr Danışmanı sil
+pl Usuń agenta
+de Makler löschen
+@ Пока никто не зарегистрировался.
+en Nobody has signed up yet.
+tr Henüz kimse kayıt olmadı.
+pl Nikt się jeszcze nie zarejestrował.
+de Noch hat sich niemand registriert.
+@ Поиск: агент, объект
+en Search: agent, unit
+tr Ara: danışman, daire
+pl Szukaj: agent, lokal
+de Suche: Makler, Objekt
+@ Обновлено
+en Updated
+tr Güncellendi
+pl Zaktualizowano
+de Aktualisiert
+@ КП пока нет.
+en No proposals yet.
+tr Henüz teklif yok.
+pl Nie ma jeszcze ofert.
+de Noch keine Angebote.
+@ Статус сразу меняется на сайте у всех агентов. Прайс-лист: {d}.
+en The status changes on the site for all agents right away. Price list: {d}.
+tr Durum, tüm danışmanlar için sitede hemen değişir. Fiyat listesi: {d}.
+pl Status zmienia się od razu na stronie u wszystkich agentów. Cennik: {d}.
+de Der Status ändert sich sofort für alle Makler auf der Website. Preisliste: {d}.
+@ Юнит
+en Unit
+tr Daire
+pl Lokal
+de Einheit
+@ По прайсу
+en Price list
+tr Fiyat listesi
+pl Wg cennika
+de Laut Preisliste
+@ Статус на сайте
+en Status on the site
+tr Sitedeki durum
+pl Status na stronie
+de Status auf der Website
+@ изменено вручную
+en changed manually
+tr elle değiştirildi
+pl zmieniono ręcznie
+de manuell geändert
+@ Город
+en City
+tr Şehir
+pl Miasto
+de Stadt
+@ Таблица скопирована — вставьте в Excel или Google Таблицу
+en Table copied. Paste it into Excel or Google Sheets
+tr Tablo kopyalandı. Excel'e veya Google E-Tablolar'a yapıştırın
+pl Tabela skopiowana — wklej ją do Excela lub Arkuszy Google
+de Tabelle kopiert – fügen Sie sie in Excel oder Google Tabellen ein
+@ Не удалось скопировать
+en Could not copy
+tr Kopyalanamadı
+pl Nie udało się skopiować
+de Kopieren fehlgeschlagen
+@ Новый пароль
+en New password
+tr Yeni şifre
+pl Nowe hasło
+de Neues Passwort
+@ Для {name}, {phone}. Сообщите агенту новый пароль — он сможет поменять данные в профиле.
+en For {name}, {phone}. Give the agent the new password; they can change their details in the profile.
+tr {name}, {phone} için. Yeni şifreyi danışmana iletin; bilgilerini profilinden değiştirebilir.
+pl Dla {name}, {phone}. Przekaż agentowi nowe hasło — dane może zmienić w profilu.
+de Für {name}, {phone}. Teilen Sie dem Makler das neue Passwort mit – seine Daten kann er im Profil ändern.
+@ Новый пароль (минимум 6 символов)
+en New password (at least 6 characters)
+tr Yeni şifre (en az 6 karakter)
+pl Nowe hasło (minimum 6 znaków)
+de Neues Passwort (mindestens 6 Zeichen)
+@ Сохранить пароль
+en Save password
+tr Şifreyi kaydet
+pl Zapisz hasło
+de Passwort speichern
+@ Агент заблокирован
+en Agent blocked
+tr Danışman engellendi
+pl Agent zablokowany
+de Makler gesperrt
+@ Агент разблокирован
+en Agent unblocked
+tr Danışmanın engeli kaldırıldı
+pl Agent odblokowany
+de Makler entsperrt
+@ Нажмите ещё раз, чтобы удалить агента {name}
+en Click again to delete agent {name}
+tr {name} adlı danışmanı silmek için tekrar tıklayın
+pl Kliknij ponownie, aby usunąć agenta {name}
+de Erneut klicken, um Makler {name} zu löschen
+@ Агент удалён
+en Agent deleted
+tr Danışman silindi
+pl Agent usunięty
+de Makler gelöscht
+@ Админка · EVO
+en Admin · EVO
+tr Yönetim · EVO
+pl Panel admina · EVO
+de Verwaltung · EVO
+@ План обновлён в КП
+en Plan updated in the proposal
+tr Plan teklifte güncellendi
+pl Plan zaktualizowany w ofercie
+de Plan im Angebot aktualisiert
+@ Сохранено в «Мои КП»
+en Saved to “My proposals”
+tr “Tekliflerim”e kaydedildi
+pl Zapisano w „Moje oferty”
+de In „Meine Angebote“ gespeichert
+@ Начато новое КП
+en New proposal started
+tr Yeni teklif başlatıldı
+pl Rozpoczęto nową ofertę
+de Neues Angebot begonnen
+@ {name} (копия)
+en {name} (copy)
+tr {name} (kopya)
+pl {name} (kopia)
+de {name} (Kopie)
+@ Не удалось открыть «Поделиться» — PDF скачан, прикрепите его в WhatsApp
+en Could not open Share. The PDF was downloaded, attach it in WhatsApp
+tr “Paylaş” açılamadı. PDF indirildi, WhatsApp'ta ekleyin
+pl Nie udało się otworzyć „Udostępnij” — PDF pobrano, dołącz go w WhatsApp
+de „Teilen“ ließ sich nicht öffnen – das PDF wurde heruntergeladen, hängen Sie es in WhatsApp an
+@ Текст скопирован
+en Text copied
+tr Metin kopyalandı
+pl Tekst skopiowany
+de Text kopiert
+@ Не удалось скопировать — выделите текст вручную
+en Could not copy. Select the text manually
+tr Kopyalanamadı. Metni elle seçin
+pl Nie udało się skopiować — zaznacz tekst ręcznie
+de Kopieren fehlgeschlagen – markieren Sie den Text manuell
+@ Нажмите ещё раз, чтобы удалить
+en Click again to delete
+tr Silmek için tekrar tıklayın
+pl Kliknij ponownie, aby usunąć
+de Zum Löschen erneut klicken
+@ Нажмите ещё раз, чтобы удалить КП
+en Click again to delete the proposal
+tr Teklifi silmek için tekrar tıklayın
+pl Kliknij ponownie, aby usunąć ofertę
+de Erneut klicken, um das Angebot zu löschen
+@ Ничего не найдено.
+en Nothing found.
+tr Sonuç bulunamadı.
+pl Nic nie znaleziono.
+de Nichts gefunden.
+@ Логотип сохранён
+en Logo saved
+tr Logo kaydedildi
+pl Logo zapisane
+de Logo gespeichert
+@ Минимум 6 символов.
+en At least 6 characters.
+tr En az 6 karakter.
+pl Minimum 6 znaków.
+de Mindestens 6 Zeichen.
+@ Пароль изменён: {p}
+en Password changed: {p}
+tr Şifre değiştirildi: {p}
+pl Hasło zmienione: {p}
+de Passwort geändert: {p}
+@ Профиль сохранён
+en Profile saved
+tr Profil kaydedildi
+pl Profil zapisany
+de Profil gespeichert
+@ Студия-пентхаус
+en Studio penthouse
+tr Stüdyo penthouse
+pl Studio penthouse
+de Studio-Penthouse
+@ Пентхаус
+en Penthouse
+tr Penthouse
+pl Penthouse
+de Penthouse
+@ Лофт
+en Loft
+tr Loft
+pl Loft
+de Loft
+@ В КП нет юнитов
+en The proposal has no units
+tr Teklifte daire yok
+pl W ofercie nie ma lokali
+de Das Angebot enthält keine Einheiten
+@ Искеле · Северный Кипр
+en Iskele · North Cyprus
+tr İskele · Kuzey Kıbrıs
+pl Iskele · Cypr Północny
+de Iskele · Nordzypern
+@ Подборка из {n} {objs}
+en A selection of {n} {objs}
+tr {n} {objs} oluşan seçki
+pl Zestawienie {n} {objs}
+de Auswahl von {n} {objs}
+@ Стоимость
+en Price
+tr Fiyat
+pl Cena
+de Preis
+@ Рассрочка 0%
+en 0% payment plan
+tr %0 taksit
+pl Raty 0%
+de Raten 0 %
+@ Оплата
+en Payment
+tr Ödeme
+pl Płatność
+de Zahlung
+@ Объектов
+en Properties
+tr Daire sayısı
+pl Liczba obiektów
+de Objekte
+@ Цены от
+en Prices from
+tr En düşük fiyat
+pl Ceny od
+de Preise ab
+@ Первый взнос от
+en Down payment from
+tr En düşük peşinat
+pl Wpłata od
+de Anzahlung ab
+@ до {n} мес.
+en up to {n} months
+tr {n} aya kadar
+pl do {n} mies.
+de bis {n} Monate
+@ Подготовил: {who}
+en Prepared by: {who}
+tr Hazırlayan: {who}
+pl Przygotowanie: {who}
+de Erstellt von: {who}
+@ Подготовил
+en Prepared for you
+tr Sizin için hazırlandı
+pl Przygotowano dla Ciebie
+de Für Sie erstellt
+@ Подборка
+en Selection
+tr Seçki
+pl Zestawienie
+de Auswahl
+@ Подборка объектов (продолжение)
+en Selected properties (continued)
+tr Seçilen daireler (devamı)
+pl Wybrane obiekty (ciąg dalszy)
+de Ausgewählte Objekte (Fortsetzung)
+@ Объекты в предложении
+en Properties in this proposal
+tr Teklifteki daireler
+pl Obiekty w ofercie
+de Objekte im Angebot
+@ взнос {sum}
+en down payment {sum}
+tr peşinat {sum}
+pl wpłata {sum}
+de Anzahlung {sum}
+@ Итого по предложению
+en Proposal total
+tr Teklif toplamı
+pl Razem w ofercie
+de Angebotssumme
+@ Расстояния
+en Distances
+tr Mesafeler
+pl Odległości
+de Entfernungen
+@ Реальное фото дома
+en Real photo of the home
+tr Dairenin gerçek fotoğrafı
+pl Prawdziwe zdjęcie domu
+de Echtes Foto
+@ Цена со скидкой
+en Discounted price
+tr İndirimli fiyat
+pl Cena po rabacie
+de Preis nach Rabatt
+@ по прайсу {p}, скидка {d}
+en list price {p}, discount {d}
+tr liste fiyatı {p}, indirim {d}
+pl cena z cennika {p}, rabat {d}
+de Listenpreis {p}, Rabatt {d}
+@ рассрочка 0%: {x}
+en 0% plan: {x}
+tr %0 taksit: {x}
+pl raty 0%: {x}
+de 0 % Raten: {x}
+@ полная оплата
+en full payment
+tr peşin ödeme
+pl płatność w całości
+de Vollzahlung
+@ Ожидаемая аренда ≈ {r}% в год — около {sum} (оценка застройщика)
+en Expected rental yield ≈ {r}% a year, about {sum} (developer’s estimate)
+tr Beklenen kira getirisi ≈ yıllık %{r}, yaklaşık {sum} (müteahhit tahmini)
+pl Oczekiwany zwrot z najmu ≈ {r}% rocznie, około {sum} (szacunek dewelopera)
+de Erwartete Mietrendite ≈ {r} % pro Jahr, etwa {sum} (Schätzung des Bauträgers)
+@ Комментарий агента
+en Agent’s note
+tr Danışman notu
+pl Komentarz agenta
+de Hinweis des Maklers
+@ Готовый дом сегодня
+en The finished home today
+tr Bitmiş daire bugün
+pl Gotowy dom dziś
+de Das fertige Haus heute
+@ Условия оплаты
+en Payment terms
+tr Ödeme koşulları
+pl Warunki płatności
+de Zahlungsbedingungen
+@ Индивидуальный план
+en Custom plan
+tr Özel plan
+pl Plan indywidualny
+de Individueller Plan
+@ , последний платёж {d}
+en , last payment {d}
+tr , son ödeme {d}
+pl , ostatnia rata {d}
+de , letzte Zahlung {d}
+@ вкл. наценку {sum}
+en incl. surcharge {sum}
+tr taksit farkı dahil {sum}
+pl z dopłatą {sum}
+de inkl. Zuschlag {sum}
+@ цена по прайсу
+en list price
+tr liste fiyatı
+pl cena z cennika
+de Listenpreis
+@ при бронировании
+en on reservation
+tr rezervasyonda
+pl przy rezerwacji
+de bei Reservierung
+@ {p}% вместе с депозитом
+en {p}% incl. deposit
+tr kapora dahil %{p}
+pl {p}% z depozytem
+de {p} % inkl. Reservierung
+@ оплачено полностью
+en paid in full
+tr tamamı ödendi
+pl zapłacono w całości
+de vollständig bezahlt
+@ Передача ключей (план): {d}
+en Planned handover: {d}
+tr Planlanan teslim: {d}
+pl Planowany odbiór kluczy: {d}
+de Geplante Übergabe: {d}
+@ Оплачено
+en Paid
+tr Ödenen
+pl Zapłacono
+de Bezahlt
+@ (продолжение)
+en (continued)
+tr (devamı)
+pl (ciąg dalszy)
+de (Fortsetzung)
+@ Ключевые платежи
+en Key payments
+tr Ana ödemeler
+pl Kluczowe płatności
+de Wichtige Zahlungen
+@ Далее {n} {payments} {every} по {sum} до {d}
+en Then {n} {payments} {every} of {sum} until {d}
+tr Ardından {d} tarihine kadar {every} {sum} tutarında {n} {payments}
+pl Następnie {n} {payments} {every} po {sum} do {d}
+de Danach {n} {payments} {every} à {sum} bis {d}
+@ Расчёт предварительный. Цена, наличие и график оплаты фиксируются в договоре с EVO Construction на дату сделки.
+en This calculation is preliminary. Price, availability and the payment schedule are fixed in the contract with EVO Construction on the date of the deal.
+tr Hesaplama ön niteliktedir. Fiyat, müsaitlik ve ödeme planı, satış tarihinde EVO Construction ile yapılan sözleşmede kesinleşir.
+pl Wyliczenie jest wstępne. Cena, dostępność i harmonogram płatności są ustalane w umowie z EVO Construction w dniu transakcji.
+de Die Berechnung ist vorläufig. Preis, Verfügbarkeit und Zahlungsplan werden im Vertrag mit EVO Construction am Tag des Abschlusses festgelegt.
+@ Расчёт предварительный. Цена, наличие и график оплаты фиксируются в договоре на дату сделки.
+en This calculation is preliminary. Price, availability and the payment schedule are fixed in the contract on the date of the deal.
+tr Hesaplama ön niteliktedir. Fiyat, müsaitlik ve ödeme planı satış tarihinde sözleşmede kesinleşir.
+pl Wyliczenie jest wstępne. Cena, dostępność i harmonogram płatności są ustalane w umowie w dniu transakcji.
+de Die Berechnung ist vorläufig. Preis, Verfügbarkeit und Zahlungsplan werden im Vertrag am Tag des Abschlusses festgelegt.
+@ Свяжитесь со мной
+en Contact me
+tr Bana ulaşın
+pl Skontaktuj się ze mną
+de Kontaktieren Sie mich
+@ Покажу объекты вживую или по видео
+en I’ll show you the properties in person or by video
+tr Daireleri yerinde veya video ile gösterebilirim
+pl Pokażę nieruchomości na miejscu lub przez wideo
+de Ich zeige Ihnen die Objekte vor Ort oder per Video
+@ Сайт
+en Website
+tr Web sitesi
+pl Strona
+de Website
+@ Застройщик
+en Developer
+tr Müteahhit
+pl Deweloper
+de Bauträger
+@ 3D-тур {name}
+en {name} 3D tour
+tr {name} 3D tur
+pl Wycieczka 3D {name}
+de 3D-Tour {name}
+@ Предложение носит информационный характер и не является офертой. Цены и наличие — по прайс-листу EVO Construction на {d}, подтверждаются на дату сделки. Изображения — визуализации, кроме отмеченных как реальные фото.
+en This proposal is for information only and is not a binding offer. Prices and availability follow the EVO Construction price list of {d} and are confirmed on the date of the deal. Images are renders unless marked as real photos.
+tr Bu teklif yalnızca bilgilendirme amaçlıdır ve bağlayıcı değildir. Fiyatlar ve müsaitlik EVO Construction'ın {d} tarihli fiyat listesine göredir ve satış tarihinde teyit edilir. Gerçek fotoğraf olarak işaretlenenler dışındaki görseller tasarımdır.
+pl Oferta ma charakter informacyjny i nie stanowi oferty w rozumieniu prawa. Ceny i dostępność według cennika EVO Construction z dnia {d}, potwierdzane w dniu transakcji. Zdjęcia to wizualizacje, z wyjątkiem oznaczonych jako prawdziwe.
+de Dieses Angebot dient nur zur Information und ist rechtlich nicht bindend. Preise und Verfügbarkeit laut Preisliste von EVO Construction vom {d}, Bestätigung am Tag des Abschlusses. Bilder sind Visualisierungen, sofern nicht als echte Fotos gekennzeichnet.
+@ Предложение носит информационный характер и не является офертой. Цены и наличие — по прайс-листу застройщика на {d}, подтверждаются на дату сделки. Изображения — визуализации, кроме отмеченных как реальные фото.
+en This proposal is for information only and is not a binding offer. Prices and availability follow the developer’s price list of {d} and are confirmed on the date of the deal. Images are renders unless marked as real photos.
+tr Bu teklif yalnızca bilgilendirme amaçlıdır ve bağlayıcı değildir. Fiyatlar ve müsaitlik müteahhidin {d} tarihli fiyat listesine göredir ve satış tarihinde teyit edilir. Gerçek fotoğraf olarak işaretlenenler dışındaki görseller tasarımdır.
+pl Oferta ma charakter informacyjny i nie stanowi oferty w rozumieniu prawa. Ceny i dostępność według cennika dewelopera z dnia {d}, potwierdzane w dniu transakcji. Zdjęcia to wizualizacje, z wyjątkiem oznaczonych jako prawdziwe.
+de Dieses Angebot dient nur zur Information und ist rechtlich nicht bindend. Preise und Verfügbarkeit laut Preisliste des Bauträgers vom {d}, Bestätigung am Tag des Abschlusses. Bilder sind Visualisierungen, sofern nicht als echte Fotos gekennzeichnet.
+@ коммерческое предложение
+en property proposal
+tr satış teklifi
+pl oferta handlowa
+de Kaufangebot
+@ застройщика
+en the developer
+tr müteahhidin
+pl dewelopera
+de des Bauträgers
+@ Дата регистрации
+en Signed up
+tr Kayıt tarihi
+pl Data rejestracji
+de Registriert am
+@ № {n}
+en No. {n}
+tr No. {n}
+pl nr {n}
+de Nr. {n}
+@ £169 000
+en £169,000
+tr £169.000
+pl 169 000 £
+de 169.000 £

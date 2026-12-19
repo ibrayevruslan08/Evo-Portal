@@ -1,0 +1,7 @@
+{
+  "name": "evo-portal-i18n",
+  "private": true,
+  "description": "Builds lang.js (EN, TR, PL, DE) from texts/*.txt; Russian source strings are the keys.",
+  "scripts": {"build": "node keys.js && node build_lang.js"},
+  "dependencies": {"acorn": "^8.14.0", "acorn-walk": "^8.3.4"}
+}

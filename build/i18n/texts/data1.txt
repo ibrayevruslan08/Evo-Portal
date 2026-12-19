@@ -1,0 +1,550 @@
+@ Бутиковые жилые комплексы в Искеле, Северный Кипр
+en Boutique residential complexes in Iskele, North Cyprus
+tr İskele, Kuzey Kıbrıs'ta butik konut projeleri
+pl Butikowe osiedla mieszkaniowe w Iskele, Cypr Północny
+de Boutique-Wohnanlagen in Iskele, Nordzypern
+@ офис продаж
+en sales office
+tr satış ofisi
+pl biuro sprzedaży
+de Verkaufsbüro
+@ Hüseyin Doğrultmacı Street No. 32, Искеле, Северный Кипр
+en Hüseyin Doğrultmacı Street No. 32, Iskele, North Cyprus
+tr Hüseyin Doğrultmacı Sokak No. 32, İskele, Kuzey Kıbrıs
+pl Hüseyin Doğrultmacı Street No. 32, Iskele, Cypr Północny
+de Hüseyin Doğrultmacı Street No. 32, Iskele, Nordzypern
+@ 40 / 60 до ключей, ежемесячно
+en 40 / 60 to handover, monthly
+tr Teslime kadar 40 / 60, aylık
+pl 40 / 60 do odbioru kluczy, co miesiąc
+de 40 / 60 bis zur Übergabe, monatlich
+@ 40% первый взнос за 4 месяца (по 10%) · 60% ежемесячно до ключей, июнь 2028
+en 40% down payment over 4 months (10% each) · 60% monthly until handover, June 2028
+tr 4 ayda %40 peşinat (her ay %10) · teslime kadar aylık %60, Haziran 2028
+pl 40% wpłaty początkowej w 4 miesiące (po 10%) · 60% co miesiąc do odbioru kluczy, czerwiec 2028
+de 40 % Anzahlung über 4 Monate (je 10 %) · 60 % monatlich bis zur Übergabe, Juni 2028
+@ 40 / 60, раз в 2 месяца
+en 40 / 60, every 2 months
+tr 40 / 60, 2 ayda bir
+pl 40 / 60, co 2 miesiące
+de 40 / 60, alle 2 Monate
+@ 40% первый взнос за 4 месяца · 60% раз в два месяца до ключей, июнь 2028
+en 40% down payment over 4 months · 60% every two months until handover, June 2028
+tr 4 ayda %40 peşinat · teslime kadar 2 ayda bir %60, Haziran 2028
+pl 40% wpłaty początkowej w 4 miesiące · 60% co dwa miesiące do odbioru kluczy, czerwiec 2028
+de 40 % Anzahlung über 4 Monate · 60 % alle zwei Monate bis zur Übergabe, Juni 2028
+@ 50% + 30 месяцев после ключей
+en 50% + 30 months after handover
+tr %50 + teslimden sonra 30 ay
+pl 50% + 30 miesięcy po odbiorze kluczy
+de 50 % + 30 Monate nach Übergabe
+@ 50% первый взнос · остаток 30 ежемесячными платежами после сдачи (декабрь 2026)
+en 50% down payment · the balance in 30 monthly payments after completion (December 2026)
+tr %50 peşinat · kalan tutar teslimden (Aralık 2026) sonra 30 aylık taksitle
+pl 50% wpłaty początkowej · reszta w 30 miesięcznych ratach po oddaniu (grudzień 2026)
+de 50 % Anzahlung · Rest in 30 Monatsraten nach Fertigstellung (Dezember 2026)
+@ 100% оплата
+en 100% payment
+tr %100 peşin
+pl Płatność 100%
+de 100 % Zahlung
+@ Вся сумма при подписании договора
+en The full amount on signing the contract
+tr Sözleşme imzalanırken tüm tutar
+pl Cała kwota przy podpisaniu umowy
+de Gesamtbetrag bei Vertragsunterzeichnung
+@ Своя рассрочка
+en Custom payment plan
+tr Özel taksit planı
+pl Własny plan ratalny
+de Eigener Ratenplan
+@ Любой первый взнос, срок и периодичность
+en Any down payment, term and frequency
+tr İstediğiniz peşinat, vade ve sıklık
+pl Dowolna wpłata początkowa, okres i częstotliwość
+de Beliebige Anzahlung, Laufzeit und Intervall
+@ НДС (VAT) 5%
+en VAT 5%
+tr KDV %5
+pl VAT 5%
+de MwSt. 5 %
+@ уточнить у EVO
+en confirm with EVO
+tr EVO'ya danışın
+pl do potwierdzenia z EVO
+de bei EVO erfragen
+@ уточнить у застройщика
+en confirm with the developer
+tr müteahhide danışın
+pl do potwierdzenia z deweloperem
+de beim Bauträger erfragen
+@ обычно по графику до передачи ключей
+en usually per the schedule before handover
+tr genellikle teslimden önce plana göre
+pl zwykle według harmonogramu przed odbiorem kluczy
+de meist laut Plan vor der Übergabe
+@ Гербовый сбор (stamp duty) 0,5%
+en Stamp duty 0.5%
+tr Damga vergisi %0,5
+pl Opłata skarbowa (stamp duty) 0,5%
+de Stempelgebühr (stamp duty) 0,5 %
+@ обычно в течение 21 дня после договора
+en usually within 21 days of the contract
+tr genellikle sözleşmeden sonraki 21 gün içinde
+pl zwykle w ciągu 21 dni od umowy
+de meist innerhalb von 21 Tagen nach Vertragsschluss
+@ Пакет на крыше пентхауса E-Volve
+en E-Volve penthouse roof package
+tr E-Volve penthouse çatı paketi
+pl Pakiet na dachu penthouse’u E-Volve
+de Dachpaket für E-Volve-Penthouse
+@ опция: джакузи, барбекю, мини-кухня, мойка
+en option: jacuzzi, barbecue, mini kitchen, sink
+tr opsiyon: jakuzi, barbekü, mini mutfak, evye
+pl opcja: jacuzzi, grill, mini kuchnia, zlew
+de Option: Whirlpool, Grill, Miniküche, Spüle
+@ Переоформление титула (Title deed)
+en Title deed transfer
+tr Tapu devri
+pl Przepisanie tytułu własności (Title deed)
+de Umschreibung des Eigentumstitels (Title deed)
+@ по тарифу ТРСК
+en at TRNC rates
+tr KKTC tarifesine göre
+pl według stawek TRCP
+de nach TRNZ-Tarif
+@ при выдаче титула
+en when the title deed is issued
+tr tapu verilirken
+pl przy wydaniu tytułu
+de bei Ausstellung des Titels
+@ Юрист
+en Lawyer
+tr Avukat
+pl Prawnik
+de Anwalt
+@ по договору
+en as agreed
+tr sözleşmeye göre
+pl według umowy
+de nach Vereinbarung
+@ до подписания договора
+en before signing the contract
+tr sözleşme imzalanmadan önce
+pl przed podpisaniem umowy
+de vor Vertragsunterzeichnung
+@ Бахчелер, Искеле
+en Bahçeler, Iskele
+tr Bahçeler, İskele
+pl Bahçeler, Iskele
+de Bahçeler, Iskele
+@ Ключи: июнь 2028
+en Handover: June 2028
+tr Teslim: Haziran 2028
+pl Klucze: czerwiec 2028
+de Übergabe: Juni 2028
+@ Smart-курорт из 106 лофтов и студий-пентхаусов в 650 м от моря: умный дом в каждой квартире, 3 подогреваемых бассейна, сауна, спортзал и свой E-Volve Center.
+en A smart resort of 106 lofts and studio penthouses 650 m from the sea: a smart home in every apartment, 3 heated pools, a sauna, a gym and its own E-Volve Center.
+tr Denize 650 m mesafede 106 loft ve stüdyo penthouse'tan oluşan akıllı tatil kompleksi: her dairede akıllı ev sistemi, 3 ısıtmalı havuz, sauna, spor salonu ve kendi E-Volve Center'ı.
+pl Smart-resort ze 106 loftami i studiami penthouse 650 m od morza: inteligentny dom w każdym mieszkaniu, 3 podgrzewane baseny, sauna, siłownia i własne E-Volve Center.
+de Ein Smart-Resort mit 106 Lofts und Studio-Penthouses 650 m vom Meer: Smart Home in jeder Wohnung, 3 beheizte Pools, Sauna, Fitnessraum und ein eigenes E-Volve Center.
+@ E-Volve — новый этап EVO: умный дом, энергоэффективность и курортная инфраструктура в одном комплексе. Каждой квартирой управляют с телефона: замок и код доступа, свет, телевизор и кофемашина.
+en E-Volve is a new chapter for EVO: smart home, energy efficiency and resort amenities in one complex. Each apartment is controlled from a phone: lock and access code, lights, TV and coffee machine.
+tr E-Volve, EVO için yeni bir dönem: akıllı ev, enerji verimliliği ve tatil köyü olanakları tek bir kompleks içinde. Her daire telefondan yönetilir: kilit ve erişim kodu, ışıklar, televizyon ve kahve makinesi.
+pl E-Volve to nowy etap EVO: inteligentny dom, efektywność energetyczna i infrastruktura resortu w jednym kompleksie. Każdym mieszkaniem steruje się z telefonu: zamek i kod dostępu, światło, telewizor i ekspres do kawy.
+de E-Volve ist ein neues Kapitel für EVO: Smart Home, Energieeffizienz und Resort-Ausstattung in einer Anlage. Jede Wohnung wird per Handy gesteuert: Schloss und Zugangscode, Licht, Fernseher und Kaffeemaschine.
+@ E-Volve — новый этап застройщика: умный дом, энергоэффективность и курортная инфраструктура в одном комплексе. Каждой квартирой управляют с телефона: замок и код доступа, свет, телевизор и кофемашина.
+en E-Volve is a new chapter for the developer: smart home, energy efficiency and resort amenities in one complex. Each apartment is controlled from a phone: lock and access code, lights, TV and coffee machine.
+tr E-Volve, müteahhit için yeni bir dönem: akıllı ev, enerji verimliliği ve tatil köyü olanakları tek bir kompleks içinde. Her daire telefondan yönetilir: kilit ve erişim kodu, ışıklar, televizyon ve kahve makinesi.
+pl E-Volve to nowy etap dewelopera: inteligentny dom, efektywność energetyczna i infrastruktura resortu w jednym kompleksie. Każdym mieszkaniem steruje się z telefonu: zamek i kod dostępu, światło, telewizor i ekspres do kawy.
+de E-Volve ist ein neues Kapitel für den Bauträger: Smart Home, Energieeffizienz und Resort-Ausstattung in einer Anlage. Jede Wohnung wird per Handy gesteuert: Schloss und Zugangscode, Licht, Fernseher und Kaffeemaschine.
+@ Код доступа интегрирован с Airbnb: после подтверждения брони гость получает доступ автоматически, а собственник видит заселение в реальном времени. Это удобно для сдачи в аренду.
+en The access code is integrated with Airbnb: once a booking is confirmed the guest gets access automatically, and the owner sees check-in in real time. Convenient for renting out.
+tr Erişim kodu Airbnb ile entegre: rezervasyon onaylandığında misafir otomatik olarak erişim alır, ev sahibi girişi anlık olarak görür. Kiraya vermek için çok pratik.
+pl Kod dostępu jest zintegrowany z Airbnb: po potwierdzeniu rezerwacji gość automatycznie otrzymuje dostęp, a właściciel widzi zameldowanie w czasie rzeczywistym. To wygodne przy wynajmie.
+de Der Zugangscode ist mit Airbnb verknüpft: Nach der Buchungsbestätigung erhält der Gast automatisch Zugang, und der Eigentümer sieht den Check-in in Echtzeit. Praktisch für die Vermietung.
+@ Участок 10 234 м², 53 лофта 1+1 с садовой террасой и 53 студии-пентхауса с террасой на крыше 45 м². У каждой квартиры своё парковочное место. На территории генератор и зарядка для электромобилей.
+en A 10,234 m² plot with 53 1+1 lofts with garden terraces and 53 studio penthouses with 45 m² roof terraces. Every apartment has its own parking space. On site: a generator and EV charging.
+tr 10.234 m² arsa üzerinde bahçe teraslı 53 adet 1+1 loft ve 45 m² çatı teraslı 53 stüdyo penthouse. Her dairenin kendi otopark yeri var. Sitede jeneratör ve elektrikli araç şarj istasyonu bulunur.
+pl Działka 10 234 m², 53 lofty 1+1 z tarasem ogrodowym i 53 studia penthouse z tarasem na dachu 45 m². Każde mieszkanie ma własne miejsce parkingowe. Na terenie agregat i ładowarka do aut elektrycznych.
+de Grundstück 10.234 m², 53 Lofts 1+1 mit Gartenterrasse und 53 Studio-Penthouses mit 45 m² Dachterrasse. Jede Wohnung hat einen eigenen Stellplatz. Auf dem Gelände: Generator und E-Ladestation.
+@ квартир: 53 лофта и 53 пентхауса
+en apartments: 53 lofts and 53 penthouses
+tr daire: 53 loft ve 53 penthouse
+pl mieszkań: 53 lofty i 53 penthouse’y
+de Wohnungen: 53 Lofts und 53 Penthouses
+@ до моря
+en to the sea
+tr denize
+pl do morza
+de zum Meer
+@ в каждой квартире
+en in every apartment
+tr her dairede
+pl w każdym mieszkaniu
+de in jeder Wohnung
+@ рассрочка до ключей
+en payment plan to handover
+tr teslime kadar taksit
+pl raty do odbioru kluczy
+de Raten bis zur Übergabe
+@ Море
+en Sea
+tr Deniz
+pl Morze
+de Meer
+@ Long Beach, отели-казино
+en Long Beach, casino hotels
+tr Long Beach, casino otelleri
+pl Long Beach, hotele z kasynem
+de Long Beach, Casinohotels
+@ рядом
+en nearby
+tr yakında
+pl w pobliżu
+de in der Nähe
+@ China Bazaar, аптеки
+en China Bazaar, pharmacies
+tr China Bazaar, eczaneler
+pl China Bazaar, apteki
+de China Bazaar, Apotheken
+@ Центр Бахчелера
+en Bahçeler centre
+tr Bahçeler merkezi
+pl Centrum Bahçeler
+de Zentrum von Bahçeler
+@ Йени Искеле
+en Yeni Iskele
+tr Yeni İskele
+pl Yeni Iskele
+de Yeni Iskele
+@ 3 подогреваемых бассейна по 90 м²
+en 3 heated pools of 90 m² each
+tr Her biri 90 m² olan 3 ısıtmalı havuz
+pl 3 podgrzewane baseny po 90 m²
+de 3 beheizte Pools mit je 90 m²
+@ Сауна и паровая
+en Sauna and steam room
+tr Sauna ve buhar odası
+pl Sauna i łaźnia parowa
+de Sauna und Dampfbad
+@ Спортзал
+en Gym
+tr Spor salonu
+pl Siłownia
+de Fitnessraum
+@ Супермаркет
+en Supermarket
+tr Süpermarket
+pl Supermarket
+de Supermarkt
+@ Снек-бар и кафе
+en Snack bar and café
+tr Snack bar ve kafe
+pl Snack bar i kawiarnia
+de Snackbar und Café
+@ Теннисный корт
+en Tennis court
+tr Tenis kortu
+pl Kort tenisowy
+de Tennisplatz
+@ Баскетбольная площадка
+en Basketball court
+tr Basketbol sahası
+pl Boisko do koszykówki
+de Basketballplatz
+@ Мини-гольф
+en Mini golf
+tr Mini golf
+pl Minigolf
+de Minigolf
+@ Беговая дорожка
+en Running track
+tr Koşu parkuru
+pl Bieżnia
+de Laufstrecke
+@ Детская площадка
+en Playground
+tr Çocuk oyun alanı
+pl Plac zabaw
+de Spielplatz
+@ Зона барбекю
+en Barbecue area
+tr Barbekü alanı
+pl Strefa grillowa
+de Grillbereich
+@ Охрана 24/7
+en 24/7 security
+tr 7/24 güvenlik
+pl Ochrona 24/7
+de Sicherheitsdienst rund um die Uhr
+@ Генератор
+en Generator
+tr Jeneratör
+pl Agregat prądotwórczy
+de Generator
+@ Зарядка для электромобилей
+en EV charging
+tr Elektrikli araç şarjı
+pl Ładowarka do aut elektrycznych
+de Ladestation für E-Autos
+@ Рост стоимости
+en Capital growth
+tr Değer artışı
+pl Wzrost wartości
+de Wertsteigerung
+@ оценка застройщика: +12% в год, +40% к 2028 году
+en developer’s estimate: +12% a year, +40% by 2028
+tr müteahhit tahmini: yıllık +%12, 2028'e kadar +%40
+pl szacunek dewelopera: +12% rocznie, +40% do 2028 roku
+de Schätzung des Bauträgers: +12 % pro Jahr, +40 % bis 2028
+@ Доходная аренда
+en Rental income
+tr Kira getirisi
+pl Dochód z najmu
+de Mietrendite
+@ оценка застройщика: 6,5–11% годовых чистыми
+en developer’s estimate: 6.5–11% net a year
+tr müteahhit tahmini: yıllık net %6,5–11
+pl szacunek dewelopera: 6,5–11% rocznie netto
+de Schätzung des Bauträgers: 6,5–11 % netto pro Jahr
+@ Готово под Airbnb
+en Airbnb-ready
+tr Airbnb'ye hazır
+pl Gotowe pod Airbnb
+de Bereit für Airbnb
+@ умный замок с кодом доступа для гостей
+en smart lock with guest access codes
+tr misafirler için erişim kodlu akıllı kilit
+pl inteligentny zamek z kodem dostępu dla gości
+de Smart Lock mit Zugangscode für Gäste
+@ Цена за м² ниже рынка
+en Price per m² below market
+tr Piyasanın altında m² fiyatı
+pl Cena za m² poniżej rynku
+de Quadratmeterpreis unter Marktniveau
+@ большие лофты и пентхаусы по бутиковой цене
+en large lofts and penthouses at a boutique price
+tr butik fiyatına geniş loft ve penthouse'lar
+pl duże lofty i penthouse’y w butikowej cenie
+de große Lofts und Penthouses zum Boutique-Preis
+@ Генплан комплекса и карта окружения от застройщика
+en Site plan and area map from the developer
+tr Müteahhitten site planı ve çevre haritası
+pl Plan osiedla i mapa okolicy od dewelopera
+de Lageplan der Anlage und Umgebungskarte vom Bauträger
+@ Лофт 1+1
+en Loft 1+1
+tr Loft 1+1
+pl Loft 1+1
+de Loft 1+1
+@ Лофты 1+1 на земле
+en Ground-floor 1+1 lofts
+tr Zemin kat 1+1 loftlar
+pl Lofty 1+1 na parterze
+de 1+1-Lofts im Erdgeschoss
+@ Двухуровневый лофт 1+1: 80 м² внутри, своя терраса в саду 12 м² и входная терраса. Гостиная со вторым светом, спальня на антресоли. Вид на сад, бассейн или prime view.
+en Two-level 1+1 loft: 80 m² inside, a private 12 m² garden terrace and an entrance terrace. Double-height living room, bedroom on the mezzanine. Garden, pool or prime view.
+tr İki katlı 1+1 loft: 80 m² iç alan, 12 m² özel bahçe terası ve giriş terası. Yüksek tavanlı salon, asma katta yatak odası. Bahçe, havuz veya prime manzara.
+pl Dwupoziomowy loft 1+1: 80 m² wewnątrz, własny taras ogrodowy 12 m² i taras wejściowy. Salon z antresolą i podwójną wysokością, sypialnia na antresoli. Widok na ogród, basen lub prime view.
+de Zweistöckiges Loft 1+1: 80 m² innen, eigene 12 m² Gartenterrasse und Eingangsterrasse. Wohnzimmer mit doppelter Raumhöhe, Schlafzimmer auf der Galerie. Blick auf Garten, Pool oder Prime View.
+@ 80 м² + терраса в саду 12 м², 98 м² gross
+en 80 m² + 12 m² garden terrace, 98 m² gross
+tr 80 m² + 12 m² bahçe terası, 98 m² brüt
+pl 80 m² + taras ogrodowy 12 m², 98 m² brutto
+de 80 m² + 12 m² Gartenterrasse, 98 m² brutto
+@ Два уровня, второй свет в гостиной
+en Two levels, double-height living room
+tr İki kat, yüksek tavanlı salon
+pl Dwa poziomy, salon o podwójnej wysokości
+de Zwei Ebenen, Wohnzimmer mit doppelter Raumhöhe
+@ Умный дом: замок, код доступа, свет, ТВ, кофемашина
+en Smart home: lock, access code, lights, TV, coffee machine
+tr Akıllı ev: kilit, erişim kodu, ışıklar, TV, kahve makinesi
+pl Inteligentny dom: zamek, kod dostępu, światło, TV, ekspres do kawy
+de Smart Home: Schloss, Zugangscode, Licht, TV, Kaffeemaschine
+@ Пергола и бамбук на террасе
+en Pergola and bamboo on the terrace
+tr Terasta pergola ve bambu
+pl Pergola i bambus na tarasie
+de Pergola und Bambus auf der Terrasse
+@ Своё парковочное место
+en Private parking space
+tr Özel otopark yeri
+pl Własne miejsce parkingowe
+de Eigener Stellplatz
+@ Вид на сад или бассейн
+en Garden or pool view
+tr Bahçe veya havuz manzarası
+pl Widok na ogród lub basen
+de Blick auf Garten oder Pool
+@ Лофт 1+1, первый уровень
+en Loft 1+1, lower level
+tr Loft 1+1, alt kat
+pl Loft 1+1, dolny poziom
+de Loft 1+1, untere Ebene
+@ Лофт 1+1, второй уровень
+en Loft 1+1, upper level
+tr Loft 1+1, üst kat
+pl Loft 1+1, górny poziom
+de Loft 1+1, obere Ebene
+@ Студии с террасой на крыше
+en Studios with roof terraces
+tr Çatı teraslı stüdyolar
+pl Studia z tarasem na dachu
+de Studios mit Dachterrasse
+@ Студия 40–45 м² на первом этаже, балкон 5 м² и собственная терраса на крыше 45 м². На крышу можно добавить джакузи, барбекю и мини-кухню (опция £7 000).
+en A 40–45 m² studio on the first floor with a 5 m² balcony and a private 45 m² roof terrace. A jacuzzi, barbecue and mini kitchen can be added on the roof (option £7,000).
+tr Birinci katta 40–45 m² stüdyo, 5 m² balkon ve 45 m² özel çatı terası. Çatıya jakuzi, barbekü ve mini mutfak eklenebilir (opsiyon £7.000).
+pl Studio 40–45 m² na pierwszym piętrze, balkon 5 m² i własny taras na dachu 45 m². Na dachu można dodać jacuzzi, grill i mini kuchnię (opcja 7 000 £).
+de Studio mit 40–45 m² im ersten Stock, 5 m² Balkon und eigener 45 m² Dachterrasse. Auf dem Dach sind Whirlpool, Grill und Miniküche möglich (Option 7.000 £).
+@ 40–45 м² + крыша 45 м², 90–95 м² gross
+en 40–45 m² + 45 m² roof, 90–95 m² gross
+tr 40–45 m² + 45 m² çatı, 90–95 m² brüt
+pl 40–45 m² + dach 45 m², 90–95 m² brutto
+de 40–45 m² + 45 m² Dach, 90–95 m² brutto
+@ Своя терраса на крыше 45 м²
+en Private 45 m² roof terrace
+tr 45 m² özel çatı terası
+pl Własny taras na dachu 45 m²
+de Eigene Dachterrasse mit 45 m²
+@ Опция на крыше: джакузи, барбекю, мини-кухня — £7 000
+en Roof option: jacuzzi, barbecue, mini kitchen — £7,000
+tr Çatı opsiyonu: jakuzi, barbekü, mini mutfak — £7.000
+pl Opcja na dachu: jacuzzi, grill, mini kuchnia — 7 000 £
+de Dach-Option: Whirlpool, Grill, Miniküche – 7.000 £
+@ Студия-пентхаус, план
+en Studio penthouse, plan
+tr Stüdyo penthouse, plan
+pl Studio penthouse, rzut
+de Studio-Penthouse, Grundriss
+@ Лофты · Garden view
+en Lofts · Garden view
+tr Loftlar · Bahçe manzarası
+pl Lofty · Garden view
+de Lofts · Garden View
+@ Земля + лофт (2 уровня)
+en Ground + mezzanine (2 levels)
+tr Zemin + asma kat (2 kat)
+pl Parter + antresola (2 poziomy)
+de Erdgeschoss + Galerie (2 Ebenen)
+@ 3 подогреваемых бассейна
+en 3 heated pools
+tr 3 ısıtmalı havuz
+pl 3 podgrzewane baseny
+de 3 beheizte Pools
+@ Терраса в саду 12 м²
+en 12 m² garden terrace
+tr 12 m² bahçe terası
+pl Taras ogrodowy 12 m²
+de Gartenterrasse 12 m²
+@ Лофт 1+1 с садовой террасой
+en 1+1 loft with garden terrace
+tr Bahçe teraslı 1+1 loft
+pl Loft 1+1 z tarasem ogrodowym
+de Loft 1+1 mit Gartenterrasse
+@ Лофты · Pool view
+en Lofts · Pool view
+tr Loftlar · Havuz manzarası
+pl Lofty · Pool view
+de Lofts · Pool View
+@ Лофты · Prime view
+en Lofts · Prime view
+tr Loftlar · Prime manzara
+pl Lofty · Prime view
+de Lofts · Prime View
+@ Пентхаусы · Garden view
+en Penthouses · Garden view
+tr Penthouse'lar · Bahçe manzarası
+pl Penthouse’y · Garden view
+de Penthouses · Garden View
+@ 1-й этаж + крыша
+en 1st floor + roof
+tr 1. kat + çatı
+pl 1. piętro + dach
+de 1. OG + Dach
+@ Терраса на крыше 45 м²
+en 45 m² roof terrace
+tr 45 m² çatı terası
+pl Taras na dachu 45 m²
+de Dachterrasse 45 m²
+@ Студия-пентхаус с террасой на крыше
+en Studio penthouse with roof terrace
+tr Çatı teraslı stüdyo penthouse
+pl Studio penthouse z tarasem na dachu
+de Studio-Penthouse mit Dachterrasse
+@ Пентхаусы · Pool view
+en Penthouses · Pool view
+tr Penthouse'lar · Havuz manzarası
+pl Penthouse’y · Pool view
+de Penthouses · Pool View
+@ Пентхаусы · Prime view
+en Penthouses · Prime view
+tr Penthouse'lar · Prime manzara
+pl Penthouse’y · Prime view
+de Penthouses · Prime View
+@ Алачаты-стиль в Бахчелере
+en Alaçatı style in Bahçeler
+tr Bahçeler'de Alaçatı tarzı
+pl Styl Alaçatı w Bahçeler
+de Alaçatı-Stil in Bahçeler
+@ Сдача: декабрь 2026
+en Completion: December 2026
+tr Teslim: Aralık 2026
+pl Oddanie: grudzień 2026
+de Fertigstellung: Dezember 2026
+@ 42 лофта и пентхауса в духе турецкого Алачаты: богемный дизайн, утопающие в зелени дворы и бассейны. Комплекс сдаётся в декабре 2026.
+en 42 lofts and penthouses in the spirit of Turkey’s Alaçatı: bohemian design, lush green courtyards and pools. Completion in December 2026.
+tr Türkiye'deki Alaçatı ruhunda 42 loft ve penthouse: bohem tasarım, yeşilliklerle dolu avlular ve havuzlar. Proje Aralık 2026'da teslim ediliyor.
+pl 42 lofty i penthouse’y w duchu tureckiego Alaçatı: bohemowy design, zielone dziedzińce i baseny. Oddanie w grudniu 2026.
+de 42 Lofts und Penthouses im Stil des türkischen Alaçatı: Boho-Design, grüne Innenhöfe und Pools. Fertigstellung im Dezember 2026.
+@ Evo Garden вдохновлён Алачаты: белые фасады, синие ставни, бугенвиллея и соломенные зонтики вокруг лагуны-бассейна. Пять блоков носят имена цветов: Amber, Lavender, Lily, Lotus и Orchid.
+en Evo Garden is inspired by Alaçatı: white façades, blue shutters, bougainvillea and straw parasols around a lagoon pool. The five blocks are named after flowers: Amber, Lavender, Lily, Lotus and Orchid.
+tr Evo Garden, Alaçatı'dan ilham alıyor: beyaz cepheler, mavi panjurlar, begonviller ve lagün havuz çevresinde hasır şemsiyeler. Beş blok çiçek isimleri taşıyor: Amber, Lavender, Lily, Lotus ve Orchid.
+pl Evo Garden jest inspirowany Alaçatı: białe fasady, niebieskie okiennice, bugenwille i słomiane parasole wokół basenu-laguny. Pięć bloków nosi nazwy kwiatów: Amber, Lavender, Lily, Lotus i Orchid.
+de Evo Garden ist von Alaçatı inspiriert: weiße Fassaden, blaue Fensterläden, Bougainvillea und Strohschirme rund um einen Lagunenpool. Die fünf Blöcke tragen Blumennamen: Amber, Lavender, Lily, Lotus und Orchid.
+@ На земле — двухуровневые лофты 1+1 и 2+1 со своим входом, наверху — пентхаусы и студии с террасой на крыше, джакузи, перголой и барбекю.
+en On the ground floor: two-level 1+1 and 2+1 lofts with private entrances; upstairs: penthouses and studios with roof terraces, jacuzzi, pergola and barbecue.
+tr Zemin katta ayrı girişli iki katlı 1+1 ve 2+1 loftlar, üst katta jakuzi, pergola ve barbekülü çatı teraslı penthouse ve stüdyolar.
+pl Na parterze dwupoziomowe lofty 1+1 i 2+1 z własnym wejściem, na górze penthouse’y i studia z tarasem na dachu, jacuzzi, pergolą i grillem.
+de Im Erdgeschoss zweistöckige Lofts 1+1 und 2+1 mit eigenem Eingang, oben Penthouses und Studios mit Dachterrasse, Whirlpool, Pergola und Grill.
+@ Комплекс в районе Бахчелер, рядом с отелями-казино Arkın и Grand Sapphire и пляжем Long Beach. Свободные квартиры можно купить с рассрочкой 30 месяцев после сдачи.
+en The complex is in Bahçeler, near the Arkın and Grand Sapphire casino hotels and Long Beach. Available apartments can be bought with a 30-month payment plan after completion.
+tr Proje Bahçeler'de, Arkın ve Grand Sapphire casino otelleri ile Long Beach plajının yakınında. Müsait daireler teslimden sonra 30 ay taksitle alınabilir.
+pl Osiedle w dzielnicy Bahçeler, w pobliżu hoteli z kasynem Arkın i Grand Sapphire oraz plaży Long Beach. Wolne mieszkania można kupić na raty przez 30 miesięcy po oddaniu.
+de Die Anlage liegt in Bahçeler, nahe den Casinohotels Arkın und Grand Sapphire und dem Long Beach. Verfügbare Wohnungen gibt es mit 30 Monaten Ratenzahlung nach Fertigstellung.
+@ квартиры в 5 блоках
+en apartments in 5 blocks
+tr daire, 5 blokta
+pl mieszkania w 5 blokach
+de Wohnungen in 5 Blöcken
+@ Дек 2026
+en Dec 2026
+tr Ara 2026
+pl Gru 2026
+de Dez 2026
+@ сдача
+en completion
+tr teslim
+pl oddanie
+de Fertigstellung
+@ 30 мес.
+en 30 months
+tr 30 ay
+pl 30 mies.
+de 30 Monate
+@ рассрочка после ключей
+en payment plan after handover
+tr teslimden sonra taksit
+pl raty po odbiorze kluczy
+de Raten nach der Übergabe
+@ свободные лофты
+en available lofts
+tr müsait loftlar
+pl wolne lofty
+de verfügbare Lofts
+@ Бассейн-лагуна
+en Lagoon pool
+tr Lagün havuz
+pl Basen-laguna
+de Lagunenpool
