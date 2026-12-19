@@ -13,8 +13,15 @@ const OFFER_COLS = ['id', 'agentId', 'agent', 'phone', 'name', 'units', 'total',
 const UNIT_COLS = ['key', 'status', 'note', 'by', 'updated'];
 const PUBLIC = ['id', 'created', 'fn', 'ln', 'agency', 'role', 'city', 'email', 'phone', 'web', 'token', 'logo'];
 
+/* Works both inside a Google Sheet (Extensions → Apps Script) and as a standalone script: then it creates the sheet "EVO · агенты" itself. */
+function ss_() {
+  const act = SpreadsheetApp.getActiveSpreadsheet(); if (act) return act;
+  const pr = PropertiesService.getScriptProperties(), id = pr.getProperty('SHEET_ID');
+  if (id) return SpreadsheetApp.openById(id);
+  const ss = SpreadsheetApp.create('EVO · агенты'); pr.setProperty('SHEET_ID', ss.getId()); return ss;
+}
 function sheet_(name, cols) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = ss_();
   let sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name); sh.appendRow(cols); sh.setFrozenRows(1);
@@ -135,4 +142,4 @@ function doGet(e) {
   if (p.action === 'status') return out_(handle_({ action: 'status' }));
   return out_({ ok: true, service: 'EVO Construction agent portal' });
 }
-function setup() { sheet_('Agents', AGENT_COLS); sheet_('Offers', OFFER_COLS); sheet_('Units', UNIT_COLS); }
+function setup() { sheet_('Agents', AGENT_COLS); sheet_('Offers', OFFER_COLS); sheet_('Units', UNIT_COLS); Logger.log('Таблица: ' + ss_().getUrl()); }
