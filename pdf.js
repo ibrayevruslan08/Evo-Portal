@@ -263,7 +263,7 @@ async function pages(O, ME, X){
     y += 120;
     /* schedule */
     const ex = S.extras ? X.extrasFor(u.pid, s.net, u.t) : [];
-    const exH = ex.length ? 110 + ex.length * 40 : 0;
+    const exH = ex.length ? 140 + ex.length * 40 : 0;
     if (S.schedule) {
       const cols = [[M, 'left', '№'], [M + 60, 'left', L('Дата')], [M + 220, 'left', L('Платёж')], [W - M - 340, 'right', L('Сумма')], [W - M - 170, 'right', L('Оплачено')], [W - M, 'right', L('Остаток')]];
       const head = yy => {box(ctx, M - 16, yy, W - 2 * M + 32, 48, 10, C.cream); cols.forEach(([x, a, n]) => text(ctx, n.toLocaleUpperCase(LOC), x, yy + 31, {a, s:13, w:600, c:C.goldd, ls:2})); return yy + 48};
@@ -293,7 +293,8 @@ async function pages(O, ME, X){
       box(ctx, M - 16, y, W - 2 * M + 32, exH - 20, 16, C.paper, C.line);
       text(ctx, UP(L('Дополнительные расходы покупателя')), M + 10, y + 46, {s:14, w:600, c:C.goldd, ls:3});
       let ey = y + 92;
-      ex.forEach(e => {text(ctx, T(e.n), M + 10, ey, {s:17, c:C.ink, max:390, fit:14}); text(ctx, e.pct ? I18N.num(e.pct) + '% · ≈ ' + X.money(e.amt) : e.gbp ? X.money(e.gbp) : T(e.text), M + 420, ey, {s:17, w:600, c:C.navy, max:250, fit:14}); text(ctx, T(e.when), W - M - 10, ey, {a:'right', s:15, c:C.mut, max:370, fit:12}); ey += 40});
+      ex.forEach(e => {text(ctx, T(e.n), M + 10, ey, {s:17, c:C.ink, max:390, fit:14}); text(ctx, e.pct ? I18N.num(e.pct) + '% · ≈ ' + X.money(e.amt) : e.gbp ? (e.from ? L('от {sum}', {sum:X.money(e.gbp)}) : X.money(e.gbp)) : T(e.text), M + 420, ey, {s:17, w:600, c:C.navy, max:250, fit:14}); text(ctx, T(e.when), W - M - 10, ey, {a:'right', s:15, c:C.mut, max:370, fit:12}); ey += 40});
+      wrap(ctx, L('Ориентировочно, от цены по договору. Титул: {a}% за первую недвижимость, {b}% за вторую (сниженная ставка до {d}); платится по ставке на дату переоформления.', {a:I18N.num(4), b:I18N.num(5.5), d:'05.01.2027'}), M + 10, ey - 6, W - 2 * M - 20, 20, {s:13, c:C.mut, lines:2});
       y += exH;
     }
     if (y < HH - 190) wrap(ctx, ig ? L('Расчёт предварительный. Цена, наличие и график оплаты фиксируются в договоре с EVO Construction на дату сделки.') : L('Расчёт предварительный. Цена, наличие и график оплаты фиксируются в договоре на дату сделки.'), M, Math.max(y + 10, HH - 200), W - 2 * M, 24, {s:15, c:C.mut, lines:2});
