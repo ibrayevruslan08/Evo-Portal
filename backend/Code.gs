@@ -1,6 +1,6 @@
 /**
  * EVO Construction agent portal · server (Google Apps Script bound to a Google Sheet).
- * Setup: backend/SETUP.md. Sheets "Agents", "Offers", "Units" are created automatically.
+ * Setup: backend/SETUP.md. Sheets "Agents", "Offers", "Units", "Links" (client links to sent offers) are created automatically.
  *
  * 1) Change ADMIN_PASSWORD below before deploying.
  * 2) Passwords of agents never reach the server in plain text: the browser sends a SHA-256 hash.
@@ -11,6 +11,7 @@ const ADMIN_PASSWORD = 'СМЕНИТЕ-ПАРОЛЬ';
 const AGENT_COLS = ['id', 'created', 'fn', 'ln', 'agency', 'role', 'city', 'email', 'phone', 'web', 'hash', 'token', 'lastLogin', 'logins', 'offers', 'blocked', 'logo'];
 const OFFER_COLS = ['id', 'agentId', 'agent', 'phone', 'name', 'units', 'total', 'brand', 'status', 'created', 'updated', 'json'];
 const UNIT_COLS = ['key', 'status', 'note', 'by', 'updated'];
+const LINK_COLS = ['pub', 'agentId', 'agent', 'offerId', 'created', 'json'];
 const PUBLIC = ['id', 'created', 'fn', 'ln', 'agency', 'role', 'city', 'email', 'phone', 'web', 'token', 'logo'];
 
 /* Works both inside a Google Sheet (Extensions → Apps Script) and as a standalone script: then it creates the sheet "EVO · агенты" itself. */
@@ -119,6 +120,13 @@ function handle_(b) {
     me.offers = all.filter(x => x.agentId === me.id).length + (ex ? 0 : 1); write_(ag, AGENT_COLS, me, me._row);
     return { ok: true };
   }
+  if (b.action === 'share') {
+    const pub = String(b.pub || ''), o = b.offer || {};
+    if (!/^[A-Za-z0-9]{8,16}$/.test(pub) || !Array.isArray(o.items) || !o.items.length) return { ok: false, error: 'bad' };
+    const snap = { brand: o.brand === 'agent' ? 'agent' : 'evo', show: o.show || {}, note: String(o.note || '').slice(0, 2000), items: o.items.slice(0, 30), date: String(o.date || now).slice(0, 10) };
+    write_(sheet_('Links', LINK_COLS), LINK_COLS, { pub: pub, agentId: me.id, agent: me.fn + ' ' + me.ln + ' (' + me.agency + ')', offerId: clean_(o.id, 60), created: now, json: JSON.stringify(snap).slice(0, 45000) });
+    return { ok: true };
+  }
   if (b.action === 'deleteOffer') {
     const sh = sheet_('Offers', OFFER_COLS), ex = rows_(sh, OFFER_COLS).find(x => x.id === b.id && x.agentId === me.id);
     if (ex) sh.deleteRow(ex._row);
@@ -137,9 +145,22 @@ function doPost(e) {
     return out_({ ok: false, error: 'server', detail: String(err) });
   } finally { try { lock.releaseLock(); } catch (x) {} }
 }
+/* Client link kp-<lang>.html#<pub>: whoever has the link reads that one sent copy of the offer and the agent's public card.
+   pub is a random 10-letter key made by the portal (action "share"); no token or password data goes out. */
+function kp_(k) {
+  if (!/^[A-Za-z0-9]{8,16}$/.test(String(k || ''))) return { ok: false, error: 'notfound' };
+  const l = rows_(sheet_('Links', LINK_COLS), LINK_COLS).find(x => String(x.pub) === k);
+  if (!l) return { ok: false, error: 'notfound' };
+  let offer; try { offer = JSON.parse(l.json); } catch (e) { return { ok: false, error: 'notfound' }; }
+  const a = rows_(sheet_('Agents', AGENT_COLS), AGENT_COLS).find(x => x.id === l.agentId);
+  if (!a || a.blocked) return { ok: false, error: 'notfound' };
+  const card = {}; ['fn', 'ln', 'agency', 'role', 'city', 'email', 'phone', 'web', 'logo'].forEach(c => card[c] = str_(a[c]));
+  return { ok: true, agent: card, offer: offer };
+}
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action === 'status') return out_(handle_({ action: 'status' }));
+  if (p.action === 'kp') return out_(kp_(p.k));
   return out_({ ok: true, service: 'EVO Construction agent portal' });
 }
-function setup() { sheet_('Agents', AGENT_COLS); sheet_('Offers', OFFER_COLS); sheet_('Units', UNIT_COLS); Logger.log('Таблица: ' + ss_().getUrl()); }
+function setup() { sheet_('Agents', AGENT_COLS); sheet_('Offers', OFFER_COLS); sheet_('Units', UNIT_COLS); sheet_('Links', LINK_COLS); Logger.log('Таблица: ' + ss_().getUrl()); }

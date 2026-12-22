@@ -33,6 +33,7 @@ const IC = {
   pin:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>', back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
   copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  download:'<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
   trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
   play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/>', tour:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
   menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
@@ -562,7 +563,7 @@ function meView(){
 let DL = null; try {if (window.claude && window.claude.use) window.claude.use('downloads').then(x => DL = x).catch(() => {})} catch (e) {}
 const TR = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
 const latin = s => String(s).replace(/[а-яё]/gi, c => {const l = TR[c.toLowerCase()] || ''; return c === c.toLowerCase() ? l : l.charAt(0).toUpperCase() + l.slice(1)}).replace(/[łŁ]/g, 'l').replace(/ß/g, 'ss').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/№\s*/g, 'No ').replace(/[^\w.\- ]+/g, ' ').replace(/\s+/g, ' ').trim();
-const fname = () => (({ru:'KP', en:'Proposal', tr:'Teklif', pl:'Oferta', de:'Angebot'})[I18N.lang] + ' ' + latin(offerName(OFFER)).slice(0, 60) + ' ' + fdate(today())).trim().replace(/ /g, '_') + '.pdf';
+const fname = () => (({ru:'KP', en:'Proposal', tr:'Teklif', pl:'Oferta', de:'Angebot'})[I18N.lang] + ' ' + latin(offerName(OFFER)).slice(0, 60) + ' ' + fdate(today())).trim().replace(/[ \/\\:]/g, m => m === ' ' ? '_' : '-') + '.pdf';
 async function buildPdf(){
   const ctx = {D, PJ, UK, typeOf, kindOf, ulabel, realFor, schedule, money, m2, dmy, extrasFor, specRows, planSummary, everyName, PLANS, img};
   toast(L('Собираю PDF…'), 20000);
@@ -613,11 +614,16 @@ function waText(o = {}){
   return W.join('\n');
 }
 
-/* ---------- client link: the whole offer packed into the address, nothing stored on a server ---------- */
+/* ---------- client link ----------
+   Short: kp-<lang>.html#<pub>. The portal saves a copy of the offer as sent under a random key (backend action "share");
+   the client page reads it back (GET action "kp") with the agent's public card. Later edits of the offer don't change a sent link.
+   Fallback if the server has no "share" yet: the whole offer packed into the address (deflate + base64url). */
 const MOB = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || ''));
 const b64u = u8 => {let s = ''; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode(...u8.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')};
 const unb64u = s => {s = s.replace(/-/g, '+').replace(/_/g, '/'); const b = atob(s + '==='.slice((s.length + 3) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0))};
 const zstream = async (u8, Kind) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new Kind('deflate-raw'))).arrayBuffer());
+const rid = n => {const A = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'; return [...crypto.getRandomValues(new Uint8Array(n))].map(x => A[x % A.length]).join('')};
+const PUBRE = /^[A-Za-z0-9]{8,16}$/;
 async function kpPack(o){
   const d = {v:1, b:o.brand === 'agent' ? 'a' : 'e', s:o.show, n:o.note || '', d:today(), a:[ME.fn, ME.ln, ME.role, ME.agency, ME.city, ME.phone, ME.email].map(x => x || ''), i:o.items.map(i => [i.key, i.price, i.plan])};
   const raw = new TextEncoder().encode(JSON.stringify(d));
@@ -625,47 +631,95 @@ async function kpPack(o){
   return 'j' + b64u(raw);
 }
 async function kpUnpack(h){
+  if (PUBRE.test(h)) {
+    const j = await (await fetch(D.api + '?action=kp&k=' + h, {redirect:'follow'})).json();
+    if (!j || !j.ok) return null;
+    const o = j.offer || {}, a = j.agent || {};
+    return {b:o.brand === 'agent' ? 'a' : 'e', s:o.show, n:o.note, d:o.date, a:[a.fn, a.ln, a.role, a.agency, a.city, a.phone, a.email], logo:a.logo || '', i:(o.items || []).map(i => [i.key, i.price, i.plan])};
+  }
   const t = h.charAt(0), u8 = unb64u(h.slice(1));
   return JSON.parse(new TextDecoder().decode(t === 'z' ? await zstream(u8, DecompressionStream) : u8));
 }
-const kpLink = async o => new URL('kp-' + I18N.lang + '.html', location.href.split('#')[0]).href.split('?')[0] + '#' + await kpPack(o);
+const kpBase = () => new URL('kp-' + I18N.lang + '.html', location.href.split('#')[0]).href.split('?')[0];
+async function kpLink(o){
+  if (D.api && ME && ME.token) {
+    const pub = rid(10), snap = {id:o.id, brand:o.brand, show:o.show, note:o.note || '', items:o.items, date:today()};
+    const r = await api('share', {phone:ME.phone, token:ME.token, pub, offer:snap});
+    if (r && r.ok) return kpBase() + '#' + pub;
+  }
+  return kpBase() + '#' + await kpPack(o);
+}
 
 async function doPdf(){if (!storeOffer()) return; const b = await buildPdf(); if (b && await download(b)) {storeOffer('sent'); toast(L('PDF скачан и сохранён в «Мои КП»'))}}
+/* ---------- sending: "PDF as a file" (default) or "PDF as a link" ----------
+   A site cannot attach a file in WhatsApp Web or Telegram Web: there the PDF is downloaded and the chat opens with the text.
+   Phones (and Windows / macOS with the share menu) attach the PDF itself through navigator.share. */
 let WAFILE = null, SEND = null;
 const canShareFile = f => {try {return !!(navigator.canShare && navigator.share && navigator.canShare({files:[f]}))} catch (e) {return false}};
 async function shareWa(){
   if (!WAFILE) return false;
-  try {await navigator.share({files:[WAFILE], text:SEND ? SEND.t : waText()}); dlgClose(); toast(L('КП отправлено')); return true}
+  try {await navigator.share({files:[WAFILE], text:SEND ? SEND.ft : waText()}); dlgClose(); toast(L('КП отправлено')); return true}
   catch (e) {if (e && e.name === 'AbortError') {toast(L('Отправка отменена')); return true} return false}
+}
+/* WhatsApp: straight to the final host (a redirect through wa.me breaks non-Latin symbols).
+   Telegram: t.me/share opens the app; Telegram Web takes the same share as tg://msg_url in #?tgaddr= and asks for the chat.
+   Without a link the whole text goes in "url": every Telegram app accepts that. */
+function sendUrls(t, tg, link){
+  const enc = encodeURIComponent, q = link ? 'url=' + enc(link) + '&text=' + enc(tg) : 'url=' + enc(tg);
+  return {waWeb:'https://web.whatsapp.com/send?text=' + enc(t), waMob:'https://api.whatsapp.com/send?text=' + enc(t), waApp:'whatsapp://send?text=' + enc(t),
+    tgApp:'https://t.me/share/url?' + q, tgWeb:'https://web.telegram.org/k/#?tgaddr=' + enc('tg://msg_url?' + q)};
+}
+const sA = (cls, href, icon, label, act) => `<a class="btn ${cls}" href="${href}" ${/^whatsapp:/.test(href) ? '' : 'target="_blank" rel="noopener"'}${act ? ` data-act="${act}"` : ''}>${ic(icon)} ${label}</a>`;
+function filePanel(){
+  const ft = SEND.ft, U = sendUrls(ft, waText({plain:true})), share = SEND.share, wait = ' wait';
+  if (share && MOB) return `<p>${L('Нажмите «Отправить PDF» и выберите WhatsApp или Telegram — файл прикрепится к сообщению сам.')}</p>
+    <div class="snd"><button class="btn gold w2" data-act="sharewa" disabled>${ic('pdf')} <span>${L('Готовлю PDF…')}</span></button>
+      <button class="btn line" data-act="copywa">${ic('copy')} ${L('Скопировать текст')}</button><button class="btn line" data-act="fdl">${ic('download')} ${L('Скачать PDF')}</button></div>
+    <pre>${esc(ft)}</pre>`;
+  return `<p>${L('Сначала скачается PDF, затем откроется чат с текстом. Прикрепите файл в чате: скрепка → «Документ».')}</p>
+    <div class="snd">${MOB ? sA('wa' + wait, U.waMob, 'wa', 'WhatsApp', 'fsend') + sA('tg' + wait, U.tgApp, 'send', 'Telegram', 'fsend') : sA('wa' + wait, U.waWeb, 'wa', 'WhatsApp Web', 'fsend') + sA('tg' + wait, U.tgWeb, 'send', 'Telegram Web', 'fsend')}
+      ${share ? `<button class="btn line w2" data-act="sharewa" disabled>${ic('pdf')} <span>${L('Готовлю PDF…')}</span></button>` : ''}
+      <button class="btn line" data-act="copywa">${ic('copy')} ${L('Скопировать текст')}</button><button class="btn line" data-act="fdl">${ic('download')} ${L('Скачать PDF')}</button></div>
+    ${MOB ? '' : `<p class="muted snd-n">${L('Приложение установлено на компьютере?')} <a class="wait" href="${U.waApp}" data-act="fsend">${L('Открыть WhatsApp')}</a> · <a class="wait" href="${U.tgApp}" target="_blank" rel="noopener" data-act="fsend">${L('Открыть Telegram')}</a></p>`}
+    <p class="snd-ok" hidden></p>
+    <pre>${esc(ft)}</pre>`;
+}
+function linkPanel(){
+  const link = SEND.link;
+  if (!link) return `<div class="snd-w"><div class="spin"></div><p>${L('Готовлю ссылку…')}</p></div>`;
+  const lt = SEND.lt = waText({link}), U = sendUrls(lt, waText({link, plain:true, top:true}), link);
+  return `<p>${L('В сообщении будет ссылка: клиент откроет КП в браузере и скачает PDF. Приложение и регистрация ему не нужны.')}</p>
+    <div class="snd">${MOB ? sA('wa', U.waMob, 'wa', 'WhatsApp') + sA('tg', U.tgApp, 'send', 'Telegram') : sA('wa', U.waWeb, 'wa', 'WhatsApp Web') + sA('tg', U.tgWeb, 'send', 'Telegram Web')}
+      <button class="btn line" data-act="copywa">${ic('copy')} ${L('Скопировать текст')}</button><button class="btn line" data-act="copylink">${ic('link')} ${L('Скопировать ссылку')}</button></div>
+    <p class="muted snd-n">${MOB ? '' : L('Приложение установлено на компьютере?') + ` <a href="${U.waApp}">${L('Открыть WhatsApp')}</a> · <a href="${U.tgApp}" target="_blank" rel="noopener">${L('Открыть Telegram')}</a> · `}<a href="${esc(link)}" target="_blank" rel="noopener">${L('Как клиент увидит ссылку')}</a></p>
+    <pre>${esc(lt)}</pre>`;
+}
+function sendMode(m){
+  SEND.mode = m; store.set('evo-sendmode', m);
+  $$('.seg [data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  const box = $('#sndp'); if (!box) return;
+  box.innerHTML = m === 'link' ? linkPanel() : filePanel(); pdfReady();
+  if (m === 'link' && !SEND.link && !SEND.linking) {
+    SEND.linking = true; const id = SEND.id;
+    kpLink(OFFER).catch(e => {console.error(e); return ''}).then(l => {if (!SEND || SEND.id !== id) return; SEND.link = l; SEND.linking = false; if (SEND.mode === 'link' && $('#sndp')) {$('#sndp').innerHTML = l ? linkPanel() : `<p>${L('Не удалось сделать ссылку. Скачайте PDF и прикрепите его к сообщению.')}</p>`}});
+  }
+}
+function pdfReady(){
+  if (!WAFILE) return;
+  $$('#sndp .wait').forEach(a => a.classList.remove('wait'));
+  $$('#sndp [data-act=sharewa]').forEach(b => {b.disabled = false; $('span', b).textContent = MOB ? L('Отправить PDF') : L('Отправить файл через приложение')});
 }
 async function doWa(){
   if (!storeOffer('sent')) return;
-  let link = '';
-  try {link = await kpLink(OFFER)} catch (e) {console.error(e)}
-  const enc = encodeURIComponent, file = canShareFile(new File([''], 'x.pdf', {type:'application/pdf'}));
-  const t = waText({link}), tg = waText({link, plain:true, top:true});
-  SEND = {link, t}; WAFILE = null;
-  /* WhatsApp: links go straight to the final host (a redirect through wa.me breaks non-Latin symbols).
-     Telegram: t.me/share opens the app; Telegram Web takes the same share as tg://msg_url in #?tgaddr= and asks for the chat. */
-  const tgUrl = link || location.href.split('#')[0], tgText = link ? tg : waText({plain:true});
-  const waWeb = 'https://web.whatsapp.com/send?text=' + enc(t), waMob = 'https://api.whatsapp.com/send?text=' + enc(t), waApp = 'whatsapp://send?text=' + enc(t);
-  const tgApp = 'https://t.me/share/url?url=' + enc(tgUrl) + '&text=' + enc(tgText);
-  const tgWeb = 'https://web.telegram.org/k/#?tgaddr=' + enc('tg://msg_url?url=' + enc(tgUrl) + '&text=' + enc(tgText));
-  const A = (cls, href, icon, label) => `<a class="btn ${cls}" href="${href}" target="_blank" rel="noopener">${ic(icon)} ${label}</a>`;
+  const id = OFFER.id + Date.now();
+  SEND = {id, ft:waText(), link:'', share:canShareFile(new File([''], 'x.pdf', {type:'application/pdf'}))}; WAFILE = null;
   showDlg(`<div class="wad sendd"><h3>${L('Отправить КП клиенту')}</h3>
-    <p>${link ? L('В сообщении будет ссылка: клиент откроет КП в браузере и скачает PDF. Приложение и регистрация ему не нужны.') : L('Не удалось сделать ссылку. Скачайте PDF и прикрепите его к сообщению.')}</p>
-    <div class="snd">
-      ${file ? `<button class="btn gold w2" data-act="sharewa" disabled>${ic('pdf')} <span>${L('Готовлю PDF…')}</span></button>` : ''}
-      ${MOB ? A('wa', waMob, 'wa', 'WhatsApp') + A('tg', tgApp, 'send', 'Telegram') : A('wa', waWeb, 'wa', 'WhatsApp Web') + A('tg', tgWeb, 'send', 'Telegram Web')}
-      <button class="btn line" data-act="copywa">${ic('copy')} ${L('Скопировать текст')}</button>
-      ${link ? `<button class="btn line" data-act="copylink">${ic('link')} ${L('Скопировать ссылку')}</button>` : ''}
-    </div>
-    <p class="muted snd-n">${MOB ? '' : L('Приложение установлено на компьютере?') + ` <a href="${waApp}">${L('Открыть WhatsApp')}</a> · <a href="${tgApp}" target="_blank" rel="noopener">${L('Открыть Telegram')}</a><br>`}<a href="#" data-act="pdf">${L('Скачать PDF')}</a>${link ? ` · <a href="${esc(link)}" target="_blank" rel="noopener">${L('Как клиент увидит ссылку')}</a>` : ''}</p>
-    <pre>${esc(t)}</pre></div>`, 'narrow');
-  if (file) {
-    const b = await buildPdf(); const btn = $('[data-act=sharewa]'); if (!btn) return;
-    if (b) {WAFILE = new File([b], fname(), {type:'application/pdf'}); btn.disabled = false; $('span', btn).textContent = L('Отправить файлом PDF')} else btn.remove();
-  }
+    <div class="seg"><button data-act="smode" data-m="file">${ic('pdf')} ${L('PDF файлом')}</button><button data-act="smode" data-m="link">${ic('link')} ${L('PDF ссылкой')}</button></div>
+    <div id="sndp"></div></div>`, 'narrow');
+  sendMode(store.get('evo-sendmode', 'file') === 'link' ? 'link' : 'file');
+  const b = await buildPdf(); if (!SEND || SEND.id !== id) return;
+  if (b) {WAFILE = new File([b], fname(), {type:'application/pdf'}); pdfReady()}
+  else $$('#sndp .wait').forEach(a => a.classList.remove('wait'));
 }
 async function preview(){
   if (!OFFER.items.length) return;
@@ -680,18 +734,19 @@ const VIEW = document.documentElement.dataset.view === 'kp';
 const KPV = {blob:null, urls:[]};
 async function kpViewer(){
   const app = $('#app');
+  app.innerHTML = `<div class="kpv"><div class="kv-load"><div class="spin"></div><p>${L('Готовлю предложение…')}</p></div></div>`;
   let d = null; try {d = await kpUnpack(location.hash.replace(/^#/, ''))} catch (e) {console.error(e)}
   const items = d && Array.isArray(d.i) ? d.i.filter(x => UK[x[0]]).map(([key, price, plan]) => ({key, price, plan})) : [];
   if (!items.length) {document.title = L('Коммерческое предложение'); app.innerHTML = `<div class="kpv"><main class="kv-w kv-main"><h1>${L('Ссылка повреждена')}</h1><p class="kv-sub">${L('Попросите агента прислать предложение ещё раз.')}</p></main></div>`; return}
   const [fn, ln, role, agency, city, phone, email] = d.a || [];
-  ME = {fn, ln, role, agency, city, phone, email};
+  ME = {fn, ln, role, agency, city, phone, email, logo:/^data:image\/(png|jpeg|webp);base64,/.test(d.logo || '') ? d.logo : ''};
   OFFER = {...blankOffer(), brand:d.b === 'a' ? 'agent' : 'evo', show:{...blankOffer().show, ...(d.s || {})}, note:d.n || '', items, date:d.d};
   const ig = OFFER.brand !== 'agent', who = [[fn, ln].filter(Boolean).join(' '), agency].filter(Boolean).join(', ');
   const title = items.length > 1 ? L('Подборка из {n} {objs}', {n:items.length, objs:P(items.length, 'объекта')}) : uname(UK[items[0].key]);
   const digits = String(phone || '').replace(/\D/g, '');
   document.title = L('Коммерческое предложение') + ' · ' + (ig ? 'EVO Construction' : (agency || who));
   app.innerHTML = `<div class="kpv">
-    <header class="kv-top"><div class="kv-w">${ig ? '<img class="kv-logo" src="img/evo-logo.png" alt="EVO Construction">' : `<b class="kv-ag">${esc(agency || who)}</b>`}<span class="kv-sp"></span>${I18N.select('kv')}</div></header>
+    <header class="kv-top"><div class="kv-w">${ig ? '<img class="kv-logo" src="img/evo-logo.png" alt="EVO Construction">' : ME.logo ? `<img class="kv-logo" src="${esc(ME.logo)}" alt="${esc(agency || who)}">` : `<b class="kv-ag">${esc(agency || who)}</b>`}<span class="kv-sp"></span>${I18N.select('kv')}</div></header>
     <main class="kv-w kv-main">
       <div class="eyebrow dk">${L('Коммерческое предложение')}</div>
       <h1>${esc(title)}</h1>
@@ -834,7 +889,10 @@ document.addEventListener('click', async e => {
   if (a === 'open' || a === 'dup') {const o = OFFERS.find(x => x.id === t.dataset.id); if (!o) return; OFFER = JSON.parse(JSON.stringify(o)); if (a === 'dup') {OFFER.id = uid('KP'); OFFER.title = L('{name} (копия)', {name:o.title || offerName(o)}); OFFER.status = 'draft'; OFFER.created = today()} saveDraft(); location.hash = '#/offer'; return}
   if (a === 'sharewa') {if (!(await shareWa())) {await download(WAFILE); toast(L('Не удалось открыть «Поделиться» — PDF скачан, прикрепите его в WhatsApp'))} return}
   if (a === 'eyepass') {const i = t.parentElement.querySelector('input'); i.type = i.type === 'password' ? 'text' : 'password'; return}
-  if (a === 'copywa' || a === 'copylink') {try {await navigator.clipboard.writeText(a === 'copylink' ? SEND.link : (SEND ? SEND.t : waText())); toast(a === 'copylink' ? L('Ссылка скопирована') : L('Текст скопирован'))} catch (x) {toast(L('Не удалось скопировать — выделите текст вручную'))} return}
+  if (a === 'smode') {sendMode(t.dataset.m); return}
+  if (a === 'fdl') {if (WAFILE) download(WAFILE); else doPdf(); return}
+  if (a === 'fsend') {if (t.classList.contains('wait')) {e.preventDefault(); return} if (WAFILE && !SEND.got) {SEND.got = true; download(WAFILE); const ok = $('#sndp .snd-ok'); if (ok) {ok.hidden = false; ok.textContent = L('PDF скачан: {name}. Прикрепите его в чате (скрепка → «Документ») или перетащите из загрузок браузера.', {name:WAFILE.name})}} return}
+  if (a === 'copywa' || a === 'copylink') {try {await navigator.clipboard.writeText(a === 'copylink' ? SEND.link : (SEND ? (SEND.mode === 'link' ? SEND.lt : SEND.ft) : waText())); toast(a === 'copylink' ? L('Ссылка скопирована') : L('Текст скопирован'))} catch (x) {toast(L('Не удалось скопировать — выделите текст вручную'))} return}
   if (a === 'kpdl') {if (KPV.blob) download(KPV.blob); return}
   if (a === 'del') {if (t.classList.contains('sure')) api('deleteOffer', {id:t.dataset.id, phone:ME.phone, token:ME.token}); if (!t.classList.contains('sure')) {t.classList.add('sure'); t.title = L('Нажмите ещё раз, чтобы удалить'); toast(L('Нажмите ещё раз, чтобы удалить КП')); setTimeout(() => t.classList.remove('sure'), 3000); return} OFFERS = OFFERS.filter(x => x.id !== t.dataset.id); saveOffers(); render(); return}
   if (a === 'flt') {F.p = t.dataset.p; F.st = 'a'; store.set('evo-filter', F); return}

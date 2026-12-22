@@ -63,11 +63,6 @@ en What your client will see
 tr Müşterinin göreceği sayfa
 pl Co zobaczy klient
 de So sieht der Kunde den Link
-@ Отправить файлом PDF
-en Send as a PDF file
-tr PDF dosyası olarak gönder
-pl Wyślij jako plik PDF
-de Als PDF-Datei senden
 @ Ссылка повреждена
 en This link is broken
 tr Bu bağlantı bozuk
@@ -98,3 +93,43 @@ en Link copied
 tr Bağlantı kopyalandı
 pl Link skopiowany
 de Link kopiert
+@ PDF файлом
+en PDF as a file
+tr PDF dosya olarak
+pl PDF jako plik
+de PDF als Datei
+@ PDF ссылкой
+en PDF as a link
+tr PDF bağlantı olarak
+pl PDF jako link
+de PDF als Link
+@ Нажмите «Отправить PDF» и выберите WhatsApp или Telegram — файл прикрепится к сообщению сам.
+en Tap “Send PDF” and choose WhatsApp or Telegram: the file is attached to the message automatically.
+tr «PDF gönder»e dokunun ve WhatsApp veya Telegram'ı seçin: dosya mesaja otomatik eklenir.
+pl Naciśnij „Wyślij PDF” i wybierz WhatsApp lub Telegram — plik sam dołączy się do wiadomości.
+de Tippen Sie auf „PDF senden“ und wählen Sie WhatsApp oder Telegram – die Datei wird automatisch angehängt.
+@ Сначала скачается PDF, затем откроется чат с текстом. Прикрепите файл в чате: скрепка → «Документ».
+en The PDF downloads first, then the chat opens with the text. Attach the file in the chat: paperclip → “Document”.
+tr Önce PDF indirilir, ardından metinle birlikte sohbet açılır. Dosyayı sohbette ekleyin: ataç → «Belge».
+pl Najpierw pobierze się PDF, potem otworzy się czat z tekstem. Dołącz plik w czacie: spinacz → „Dokument”.
+de Zuerst wird das PDF heruntergeladen, dann öffnet sich der Chat mit dem Text. Hängen Sie die Datei im Chat an: Büroklammer → „Dokument“.
+@ Отправить PDF
+en Send PDF
+tr PDF gönder
+pl Wyślij PDF
+de PDF senden
+@ Отправить файл через приложение
+en Send the file via an app
+tr Dosyayı uygulamayla gönder
+pl Wyślij plik przez aplikację
+de Datei über eine App senden
+@ PDF скачан: {name}. Прикрепите его в чате (скрепка → «Документ») или перетащите из загрузок браузера.
+en PDF downloaded: {name}. Attach it in the chat (paperclip → “Document”) or drag it in from your browser's downloads.
+tr PDF indirildi: {name}. Sohbette ekleyin (ataç → «Belge») veya tarayıcının indirilenlerinden sürükleyin.
+pl PDF pobrany: {name}. Dołącz go w czacie (spinacz → „Dokument”) albo przeciągnij z pobranych plików przeglądarki.
+de PDF heruntergeladen: {name}. Hängen Sie es im Chat an (Büroklammer → „Dokument“) oder ziehen Sie es aus den Browser-Downloads hinein.
+@ Готовлю ссылку…
+en Preparing the link…
+tr Bağlantı hazırlanıyor…
+pl Przygotowuję link…
+de Link wird erstellt…

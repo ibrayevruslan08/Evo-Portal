@@ -661,3 +661,12 @@ body{font-variant-numeric:lining-nums}
   .kv-p{gap:12px}
   .kv-logo{height:24px}
 }
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--paper);border:1px solid var(--line);margin:6px 0 16px}
+.seg button{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;background:transparent;padding:10px 12px;font:600 14px var(--sans);color:var(--mut);cursor:pointer}
+.seg button svg{width:17px;height:17px}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.snd .btn.wait,.snd-n a.wait{opacity:.55;pointer-events:none}
+.snd-ok{background:#EAF6EE;border:1px solid #BFE3CB;color:#1E6B3A !important;border-radius:12px;padding:10px 14px;font-size:13.5px}
+.snd-w{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 0;color:var(--mut)}
+.snd-w .spin{margin:0;border-color:var(--line);border-top-color:var(--gold)}
+.sendd h3{padding-right:34px}
