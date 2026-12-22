@@ -30,11 +30,11 @@ window.EVO = {
 
   /* Costs on top of the price. Amounts are not in EVO's documents, so they are shown as text to confirm with the developer. */
   extras: [
-    {n:'НДС (VAT) 5%', text:'уточнить у EVO', when:'обычно по графику до передачи ключей'},
-    {n:'Гербовый сбор (stamp duty) 0,5%', text:'уточнить у EVO', when:'обычно в течение 21 дня после договора'},
+    {id:'vat', n:'НДС (VAT)', pct:5, when:'до передачи ключей'},
+    {id:'stamp', n:'Гербовый сбор (stamp duty)', pct:0.5, when:'в течение 21 дня после подписания договора'},
     {n:'Пакет на крыше пентхауса E-Volve', gbp:7000, when:'опция: джакузи, барбекю, мини-кухня, мойка', only:['ev'], types:['ph']},
-    {n:'Переоформление титула (Title deed)', text:'по тарифу ТРСК', when:'при выдаче титула'},
-    {n:'Юрист', text:'по договору', when:'до подписания договора'}
+    {id:'title', n:'Переоформление титула (Title deed)', pct:4, pct2:5.5, when:'при переоформлении, по ставке на эту дату'},
+    {id:'lawyer', n:'Юрист', gbp:2000, from:true, when:'до подписания договора'}
   ],
 
   projects: [

@@ -63,36 +63,6 @@ en Any down payment, term and frequency
 tr İstediğiniz peşinat, vade ve sıklık
 pl Dowolna wpłata początkowa, okres i częstotliwość
 de Beliebige Anzahlung, Laufzeit und Intervall
-@ НДС (VAT) 5%
-en VAT 5%
-tr KDV %5
-pl VAT 5%
-de MwSt. 5 %
-@ уточнить у EVO
-en confirm with EVO
-tr EVO'ya danışın
-pl do potwierdzenia z EVO
-de bei EVO erfragen
-@ уточнить у застройщика
-en confirm with the developer
-tr müteahhide danışın
-pl do potwierdzenia z deweloperem
-de beim Bauträger erfragen
-@ обычно по графику до передачи ключей
-en usually per the schedule before handover
-tr genellikle teslimden önce plana göre
-pl zwykle według harmonogramu przed odbiorem kluczy
-de meist laut Plan vor der Übergabe
-@ Гербовый сбор (stamp duty) 0,5%
-en Stamp duty 0.5%
-tr Damga vergisi %0,5
-pl Opłata skarbowa (stamp duty) 0,5%
-de Stempelgebühr (stamp duty) 0,5 %
-@ обычно в течение 21 дня после договора
-en usually within 21 days of the contract
-tr genellikle sözleşmeden sonraki 21 gün içinde
-pl zwykle w ciągu 21 dni od umowy
-de meist innerhalb von 21 Tagen nach Vertragsschluss
 @ Пакет на крыше пентхауса E-Volve
 en E-Volve penthouse roof package
 tr E-Volve penthouse çatı paketi
@@ -108,26 +78,11 @@ en Title deed transfer
 tr Tapu devri
 pl Przepisanie tytułu własności (Title deed)
 de Umschreibung des Eigentumstitels (Title deed)
-@ по тарифу ТРСК
-en at TRNC rates
-tr KKTC tarifesine göre
-pl według stawek TRCP
-de nach TRNZ-Tarif
-@ при выдаче титула
-en when the title deed is issued
-tr tapu verilirken
-pl przy wydaniu tytułu
-de bei Ausstellung des Titels
 @ Юрист
 en Lawyer
 tr Avukat
 pl Prawnik
 de Anwalt
-@ по договору
-en as agreed
-tr sözleşmeye göre
-pl według umowy
-de nach Vereinbarung
 @ до подписания договора
 en before signing the contract
 tr sözleşme imzalanmadan önce

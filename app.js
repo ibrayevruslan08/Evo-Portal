@@ -428,7 +428,7 @@ function calcHtml(u){
     <div class="kv"><span>${L('Последний платёж')}</span><b>${dmy(s.end)}</b></div>` : ''}
     ${bar(s)}
   </div>
-  <details class="sched"><summary>${L('График платежей')} · ${s.rows.length} ${P(s.rows.length, 'строка')}</summary>${schedTable(s)}</details>
+  <details class="sched" open><summary>${L('График платежей')} · ${s.rows.length} ${P(s.rows.length, 'строка')}</summary>${schedTable(s)}</details>
   <div class="calc-a">${u.st === 'a' ? `<button class="btn gold wide" data-act="addcalc" data-key="${u.key}">${on ? ic('check') + L('Обновить в КП') : ic('plus') + L('Добавить в КП с этим планом')}</button>` : ('<div class="muted">' + L('Юнит не в продаже') + '</div>')}
   ${on ? `<a class="btn line wide" href="#/offer">${L('Открыть конструктор КП')} ${ic('arrow')}</a>` : ''}</div>`;
 }
@@ -439,19 +439,28 @@ function bar(s){
 function schedTable(s){
   return `<div class="stw"><table class="st"><thead><tr><th>${L('Дата')}</th><th>${L('Платёж')}</th><th>${L('Сумма')}</th><th>${L('Остаток')}</th></tr></thead><tbody>${s.rows.map(r => `<tr class="k-${r.k}"><td>${dmy(r.d)}</td><td>${esc(r.l)}</td><td>${money(r.a)}</td><td>${money(r.left)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2">${L('Итого')}</td><td>${money(s.total)}</td><td></td></tr></tfoot></table></div>`;
 }
+/* A new periodicity keeps the term in months, so the last payment stays put:
+   36 monthly payments become 12 quarterly ones (not 36 quarters), 5 quarterly after keys become 15 monthly. */
+function setEvery(P, e){
+  const o = Math.max(1, num(P.every) || 1); e = Math.max(1, e || 1);
+  if (num(P.after) > 0) {P.afterM = P.afterM || num(P.after) * o; P.after = Math.max(1, Math.round(P.afterM / e))}
+  if (num(P.n) > 0) {P.nM = P.nM || num(P.n) * o; P.n = Math.max(1, Math.round(P.nM / e))}
+  P.every = e;
+}
 function calcInput(e){
   const k = e.target.dataset.c; if (!k || !CALC) return;
   const v = e.target.value;
   if (k === 'price') CALC.price = num(v);
   else if (['keysDate', 'start'].includes(k)) CALC.plan[k] = v;
-  else CALC.plan[k] = num(v);
+  else if (k === 'every') setEvery(CALC.plan, num(v));
+  else {CALC.plan[k] = num(v); if (k === 'after') delete CALC.plan.afterM; if (k === 'n') delete CALC.plan.nM}
   if (k === 'down') {const b = $('#downv'); if (b) b.textContent = v + '%'}
   if (e.type === 'change' || k !== 'down') refreshCalc(e.target);
 }
 function refreshCalc(focusEl){
   const box = $('#calc'), u = CALC && UK[CALC.key]; if (!box || !u) return;
   const k = focusEl && focusEl.dataset.c, open = $('.sched', box) && $('.sched', box).open;
-  box.innerHTML = calcHtml(u); if (open) $('.sched', box).open = true;
+  box.innerHTML = calcHtml(u); if (open === false && $('.sched', box)) $('.sched', box).open = false;
   if (k) {const el = $('[data-c="' + k + '"]', box); if (el && el.type !== 'range' && el.tagName !== 'SELECT') {el.focus(); try {const l = el.value.length; el.setSelectionRange && el.type === 'text' && el.setSelectionRange(l, l)} catch (x) {}}}
   if (inOffer(CALC.key)) {const it = OFFER.items.find(i => i.key === CALC.key); it.price = CALC.price; it.plan = {...CALC.plan}; saveDraft()}
 }
@@ -536,7 +545,7 @@ function docsView(){
   return head(L('Материалы застройщика'), L('Презентации, прайс-листы, рендеры, планировки и видео стройки на Google Drive EVO')) + `<div class="docs">${D.projects.map(p => `<article class="card dc"><div class="dc-ph" style="background-image:url(${img(p.gallery[1] || p.hero, 1)})"></div><h3>${esc(p.name)}</h3><p>${esc(p.place)}</p>
   <div class="dc-l"><a href="${p.folder}" target="_blank" rel="noopener">${ic('folder')} ${L('Папка проекта на Drive')}</a>${p.tour ? `<a href="${p.tour}" target="_blank" rel="noopener">${ic('tour')} ${L('3D-тур 360°')}</a>` : ''}${p.video ? `<a href="${p.video}" target="_blank" rel="noopener">${ic('play')} ${L('Видео на YouTube')}</a>` : ''}<a href="#/p/${p.id}">${ic('home')} ${L('Страница проекта')}</a></div></article>`).join('')}
   <article class="card dc"><div class="dc-ph" style="background-image:url(${img('ev-drone', 1)})"></div><h3>${L('Весь диск EVO')}</h3><p>${L('Кампании, прайс-листы, видео хода стройки')}</p><div class="dc-l"><a href="${D.company.drive}" target="_blank" rel="noopener">${ic('folder')} ${L('Открыть Google Drive')}</a><a href="${D.company.site}" target="_blank" rel="noopener">${ic('tour')} ${L('Сайт застройщика')}</a></div></article></div>
-  <section class="card"><h3>${L('Дополнительные расходы покупателя')}</h3><table class="ut"><thead><tr><th>${L('Платёж')}</th><th>${L('Размер')}</th><th>${L('Когда')}</th></tr></thead><tbody>${D.extras.map(e => `<tr><td>${esc(e.n)}${e.only ? ' <small>(' + e.only.map(x => PJ[x] ? PJ[x].name : x).join(', ') + ')</small>' : ''}</td><td>${e.pct ? L('{p}% от цены', {p:fnum(e.pct)}) : e.gbp ? money(e.gbp) : esc(e.text)}</td><td>${esc(e.when)}</td></tr>`).join('')}</tbody></table><p class="muted">${L('В документах EVO на диске размеры налогов и сборов не указаны: уточняйте у отдела продаж перед сделкой.')}</p></section>
+  <section class="card"><h3>${L('Дополнительные расходы покупателя')}</h3><table class="ut"><thead><tr><th>${L('Платёж')}</th><th>${L('Размер')}</th><th>${L('Когда')}</th></tr></thead><tbody>${D.extras.map(e => `<tr><td>${esc(e.n)}${e.only ? ' <small>(' + e.only.map(x => PJ[x] ? PJ[x].name : x).join(', ') + ')</small>' : ''}</td><td>${e.id === 'title' ? L('{a}% за первую недвижимость, {b}% за вторую', {a:fnum(e.pct), b:fnum(e.pct2)}) : e.pct ? L('{p}% от цены', {p:fnum(e.pct)}) : e.gbp ? (e.from ? L('от {sum}', {sum:money(e.gbp)}) : money(e.gbp)) : esc(e.text)}</td><td>${esc(e.when)}</td></tr>`).join('')}</tbody></table><p class="muted">${L('Ориентировочно, от цены по договору. Титул: {a}% за первую недвижимость, {b}% за вторую (сниженная ставка до {d}); платится по ставке на дату переоформления.', {a:fnum(4), b:fnum(5.5), d:'05.01.2027'})}</p></section>
   <section class="card"><h3>${L('Отдел продаж EVO')}</h3><div class="contacts">${D.company.phones.map(([p, l]) => `<a href="https://wa.me/${p.replace(/\D/g, '')}" target="_blank" rel="noopener">${ic('wa')} ${p} <small>${l}</small></a>`).join('')}${D.company.emails.map(e => `<a href="mailto:${e}">${ic('doc')} ${e}</a>`).join('')}</div></section>`;
 }
 function meView(){

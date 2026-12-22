@@ -603,11 +603,6 @@ en {p}% of the price
 tr fiyat üzerinden %{p}
 pl {p}% ceny
 de {p} % des Preises
-@ В документах EVO на диске размеры налогов и сборов не указаны: уточняйте у отдела продаж перед сделкой.
-en EVO’s documents on the Drive do not state the tax and fee amounts. Check them with the sales office before the deal.
-tr EVO'nun Drive'daki belgelerinde vergi ve harç tutarları belirtilmemiş. Satıştan önce satış ofisine danışın.
-pl W dokumentach EVO na dysku nie podano wysokości podatków i opłat: sprawdź je w dziale sprzedaży przed transakcją.
-de In den EVO-Unterlagen auf dem Drive sind Steuern und Gebühren nicht beziffert. Klären Sie sie vor dem Abschluss mit dem Vertrieb.
 @ Эти данные попадают в КП как ваши контакты
 en These details appear in proposals as your contacts
 tr Bu bilgiler tekliflerde iletişim bilgileriniz olarak yer alır

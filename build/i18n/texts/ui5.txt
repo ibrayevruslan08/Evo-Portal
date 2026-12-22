@@ -1,0 +1,35 @@
+@ НДС (VAT)
+en VAT
+tr KDV
+pl VAT
+de MwSt. (VAT)
+@ до передачи ключей
+en before key handover
+tr anahtar tesliminden önce
+pl przed przekazaniem kluczy
+de vor der Schlüsselübergabe
+@ Гербовый сбор (stamp duty)
+en Stamp duty
+tr Damga (pul) vergisi
+pl Opłata skarbowa (stamp duty)
+de Stempelsteuer (stamp duty)
+@ в течение 21 дня после подписания договора
+en within 21 days of signing the contract
+tr sözleşme imzasından sonra 21 gün içinde
+pl w ciągu 21 dni od podpisania umowy
+de innerhalb von 21 Tagen nach Vertragsunterzeichnung
+@ при переоформлении, по ставке на эту дату
+en on transfer, at the rate in force on that date
+tr devirde, o tarihteki oranla
+pl przy przeniesieniu, według stawki z tego dnia
+de bei der Umschreibung, zum dann geltenden Satz
+@ Ориентировочно, от цены по договору. Титул: {a}% за первую недвижимость, {b}% за вторую (сниженная ставка до {d}); платится по ставке на дату переоформления.
+en Approximate, from the contract price. Title deed: {a}% for a first property, {b}% for a second (reduced rate until {d}); paid at the rate in force on the transfer date.
+tr Yaklaşık, sözleşme bedelinden. Tapu: ilk gayrimenkulde %{a}, ikincide %{b} ({d} tarihine kadar indirimli oran); devir tarihindeki oranla ödenir.
+pl Szacunkowo, od ceny z umowy. Tytuł własności: {a}% za pierwszą nieruchomość, {b}% za drugą (obniżona stawka do {d}); płatny według stawki z dnia przeniesienia.
+de Ungefähr, vom Vertragspreis. Title Deed: {a} % für die erste, {b} % für die zweite Immobilie (ermäßigter Satz bis {d}); zahlbar zum Satz am Tag der Umschreibung.
+@ {a}% за первую недвижимость, {b}% за вторую
+en {a}% for a first property, {b}% for a second
+tr ilk gayrimenkulde %{a}, ikincide %{b}
+pl {a}% za pierwszą nieruchomość, {b}% za drugą
+de {a} % für die erste, {b} % für die zweite Immobilie
