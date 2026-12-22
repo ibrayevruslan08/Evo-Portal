@@ -43,46 +43,11 @@ en Sending cancelled
 tr Gönderim iptal edildi
 pl Wysyłanie anulowane
 de Senden abgebrochen
-@ КП готово
-en Your proposal is ready
-tr Teklif hazır
-pl Oferta gotowa
-de Das Angebot ist fertig
-@ Нажмите кнопку — откроется меню «Поделиться». Выберите WhatsApp и чат клиента: PDF и краткое описание прикрепятся сами.
-en Tap the button to open the Share menu. Choose WhatsApp and your client’s chat: the PDF and a short summary are attached automatically.
-tr Düğmeye basın, “Paylaş” menüsü açılacak. WhatsApp'ı ve müşterinizin sohbetini seçin: PDF ve kısa açıklama otomatik olarak eklenir.
-pl Naciśnij przycisk — otworzy się menu „Udostępnij”. Wybierz WhatsApp i czat klienta: PDF i krótki opis dołączą się same.
-de Tippen Sie auf die Schaltfläche – das Menü „Teilen“ öffnet sich. Wählen Sie WhatsApp und den Chat Ihres Kunden: PDF und Kurzbeschreibung werden automatisch angehängt.
-@ Отправить PDF в WhatsApp
-en Send the PDF via WhatsApp
-tr PDF'i WhatsApp ile gönder
-pl Wyślij PDF przez WhatsApp
-de PDF per WhatsApp senden
-@ Отправка в WhatsApp
-en Sending via WhatsApp
-tr WhatsApp ile gönderim
-pl Wysyłanie przez WhatsApp
-de Senden per WhatsApp
-@ PDF скачан. Откройте WhatsApp, выберите клиента и прикрепите файл из «Загрузок». Текст с кратким описанием уже подставлен.
-en The PDF has been downloaded. Open WhatsApp, choose your client and attach the file from Downloads. The summary text is already filled in.
-tr PDF indirildi. WhatsApp'ı açın, müşterinizi seçin ve dosyayı “İndirilenler” klasöründen ekleyin. Kısa açıklama metni hazır.
-pl PDF został pobrany. Otwórz WhatsApp, wybierz klienta i dołącz plik z „Pobranych”. Tekst z krótkim opisem jest już wpisany.
-de Das PDF wurde heruntergeladen. Öffnen Sie WhatsApp, wählen Sie den Kunden und hängen Sie die Datei aus „Downloads“ an. Der Text mit der Kurzbeschreibung ist bereits eingefügt.
-@ Открыть WhatsApp
-en Open WhatsApp
-tr WhatsApp'ı aç
-pl Otwórz WhatsApp
-de WhatsApp öffnen
 @ Скопировать текст
 en Copy text
 tr Metni kopyala
 pl Kopiuj tekst
 de Text kopieren
-@ На телефоне PDF прикрепляется к сообщению автоматически.
-en On a phone, the PDF is attached to the message automatically.
-tr Telefonda PDF mesaja otomatik olarak eklenir.
-pl Na telefonie PDF dołącza się do wiadomości automatycznie.
-de Auf dem Handy wird das PDF automatisch an die Nachricht angehängt.
 @ Предпросмотр КП
 en Proposal preview
 tr Teklif önizlemesi

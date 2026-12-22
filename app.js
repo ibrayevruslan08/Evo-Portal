@@ -35,7 +35,8 @@ const IC = {
   copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
   trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
   play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/>', tour:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
-  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>', sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  send:'<path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l11-10"/>', link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>', phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>', sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>'
 };
 const ic = n => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[n] || '') + '</svg>';
@@ -506,12 +507,12 @@ function offerView(){
       <div class="kptot"><span>${o.items.length} ${P(o.items.length, 'объект')}</span><b>${money(tot)}</b></div>
       <button class="btn gold wide" data-act="pdf">${ic('pdf')} ${L('Скачать PDF')}</button>
       <button class="btn line wide" data-act="preview">${ic('eye')} ${L('Предпросмотр')}</button>
-      <button class="btn wa wide" data-act="wa">${ic('wa')} ${L('Отправить в WhatsApp')}</button>
+      <button class="btn wa wide" data-act="wa">${ic('send')} ${L('Отправить в WhatsApp или Telegram')}</button>
       <button class="btn ghost wide" data-act="savekp">${L('Сохранить в «Мои КП»')}</button>
       <p class="muted">${L('PDF собирается прямо в браузере: {how}.', {how:o.brand !== 'agent' ? L('с логотипом EVO Construction') : L('под брендом {name}', {name:esc(ME.agency || L('агентства'))})})}</p>
     </section></aside>
   </div>
-  <div class="kpbar"><div><span>${o.items.length} ${P(o.items.length, 'объект')}</span><b>${money(tot)}</b></div><button class="btn line" data-act="pdf" aria-label="${L('Скачать PDF')}">${ic('pdf')} PDF</button><button class="btn wa" data-act="wa" aria-label="${L('Отправить в WhatsApp')}">${ic('wa')} WhatsApp</button></div>`;
+  <div class="kpbar"><div><span>${o.items.length} ${P(o.items.length, 'объект')}</span><b>${money(tot)}</b></div><button class="btn line" data-act="pdf" aria-label="${L('Скачать PDF')}">${ic('pdf')} PDF</button><button class="btn wa" data-act="wa">${ic('send')} ${L('Отправить')}</button></div>`;
 }
 function kpItem(it, i){
   const u = UK[it.key]; if (!u) return '';
@@ -564,22 +565,24 @@ async function download(blob){
   if (DL) {try {await DL.save({filename:name, data:blob}); return true} catch (e) {if (e && /declin|cancel|abort/i.test(e.code || e.name || e.message || '')) return false}}
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); return true;
 }
-function waText(){
-  const ig = OFFER.brand !== 'agent', many = OFFER.items.length > 1, W = [];
-  W.push('*' + L('Коммерческое предложение') + '*' + (ig ? '\n' + L('EVO Construction · Искеле, Северный Кипр') : ' · ' + L('Северный Кипр')));
+/* Message for the client. No emoji: WhatsApp links turn them into "�" on some computers.
+   o.link adds the client link; o.plain drops the *bold* marks (Telegram); o.top: the link is sent above the text (t.me share). */
+function waText(o = {}){
+  const ig = OFFER.brand !== 'agent', many = OFFER.items.length > 1, W = [], B = s => o.plain ? s : '*' + s + '*';
+  W.push(B(L('Коммерческое предложение')) + (ig ? '\n' + L('EVO Construction · Искеле, Северный Кипр') : ' · ' + L('Северный Кипр')));
   OFFER.items.forEach((it, i) => {
     const u = UK[it.key]; if (!u) return; const s = schedule(it.price, it.plan), p = PJ[u.pid], t = typeOf(u);
     W.push('');
-    W.push((many ? (i + 1) + '. ' : '🏠 ') + '*' + t.name + ', ' + ulabel(u) + '*');
+    W.push((many ? (i + 1) + '. ' : '') + B(t.name + ', ' + ulabel(u)));
     W.push(p.name + ' · ' + p.place);
     W.push([kindOf(u) !== t.cat && kindOf(u) !== t.name ? kindOf(u) : '', (t.name + ' ' + kindOf(u)).includes(u.rooms) ? '' : u.rooms, m2(u.net), u.land ? L('участок {a}', {a:m2(u.land)}) : '', u.ter ? L('терраса {a}', {a:m2(u.ter)}) : '', u.roof ? L('крыша {a}', {a:m2(u.roof)}) : ''].filter(Boolean).join(' · '));
     W.push('');
-    W.push('💷 ' + L('Цена: {sum}', {sum:'*' + money(s.total) + '*'}) + (s.disc ? ' (' + L('скидка {sum}', {sum:money(s.disc)}) + ')' : ''));
+    W.push(L('Цена: {sum}', {sum:B(money(s.total))}) + (s.disc ? ' (' + L('скидка {sum}', {sum:money(s.disc)}) + ')' : ''));
     if (!s.inst.length) {
       const last = dmy(s.rows[s.rows.length - 1].d);
-      W.push('💳 ' + (s.dep > 0.5 ? L('Оплата: 100% — бронь {dep}, остаток {rest} до {d}', {dep:money(s.dep), rest:money(s.total - s.dep), d:last}) : L('Оплата: 100% — {sum} до {d}', {sum:money(s.total), d:last})));
+      W.push(s.dep > 0.5 ? L('Оплата: 100% — бронь {dep}, остаток {rest} до {d}', {dep:money(s.dep), rest:money(s.total - s.dep), d:last}) : L('Оплата: 100% — {sum} до {d}', {sum:money(s.total), d:last}));
     } else {
-      W.push('💳 ' + (s.markup ? L('Рассрочка:') : L('Рассрочка 0%:')));
+      W.push(s.markup ? L('Рассрочка:') : L('Рассрочка 0%:'));
       if (s.dep > 0.5) W.push('• ' + L('бронь: {sum} — сразу', {sum:money(s.dep)}));
       const dn = s.rows.filter(r => r.k === 'down');
       if (dn.length > 1) W.push('• ' + L('первый взнос {p}%: {n} × {sum} помесячно, {from}–{to}', {p:s.downPct, n:dn.length, sum:money(dn[0].a), from:dmy(dn[0].d).slice(3), to:dmy(dn[dn.length - 1].d).slice(3)}));
@@ -590,33 +593,70 @@ function waText(){
       W.push('• ' + L('последний платёж: {d}', {d:dmy(s.end)}));
     }
   });
-  if (many) {W.push(''); W.push(L('Итого по предложению: {sum}', {sum:'*' + money(offerTotal(OFFER)) + '*'}))}
-  if (OFFER.note) {W.push(''); W.push('💬 ' + OFFER.note)}
-  W.push(''); W.push('📎 ' + L('Фото, планировки и полный график платежей — в PDF.'));
-  W.push(''); W.push(L('Ваш агент: {name}', {name:'*' + [ME.fn, ME.ln].filter(Boolean).join(' ') + '*'}) + (ME.agency ? ', ' + ME.agency : ''));
-  W.push('📞 ' + ME.phone);
+  if (many) {W.push(''); W.push(L('Итого по предложению: {sum}', {sum:B(money(offerTotal(OFFER)))}))}
+  if (OFFER.note) {W.push(''); W.push(OFFER.note)}
+  W.push('');
+  if (o.link && o.top) W.push(L('Фото, планировки и полный график платежей — в PDF по ссылке выше.'));
+  else if (o.link) {W.push(L('Фото, планировки и полный график платежей — в PDF по ссылке:')); W.push(o.link)}
+  else W.push(L('Фото, планировки и полный график платежей — в PDF.'));
+  W.push(''); W.push(L('Ваш агент: {name}', {name:B([ME.fn, ME.ln].filter(Boolean).join(' '))}) + (ME.agency ? ', ' + ME.agency : ''));
+  W.push(ME.phone);
   return W.join('\n');
 }
+
+/* ---------- client link: the whole offer packed into the address, nothing stored on a server ---------- */
+const MOB = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || ''));
+const b64u = u8 => {let s = ''; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode(...u8.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')};
+const unb64u = s => {s = s.replace(/-/g, '+').replace(/_/g, '/'); const b = atob(s + '==='.slice((s.length + 3) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0))};
+const zstream = async (u8, Kind) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new Kind('deflate-raw'))).arrayBuffer());
+async function kpPack(o){
+  const d = {v:1, b:o.brand === 'agent' ? 'a' : 'e', s:o.show, n:o.note || '', d:today(), a:[ME.fn, ME.ln, ME.role, ME.agency, ME.city, ME.phone, ME.email].map(x => x || ''), i:o.items.map(i => [i.key, i.price, i.plan])};
+  const raw = new TextEncoder().encode(JSON.stringify(d));
+  try {if (window.CompressionStream) return 'z' + b64u(await zstream(raw, CompressionStream))} catch (e) {}
+  return 'j' + b64u(raw);
+}
+async function kpUnpack(h){
+  const t = h.charAt(0), u8 = unb64u(h.slice(1));
+  return JSON.parse(new TextDecoder().decode(t === 'z' ? await zstream(u8, DecompressionStream) : u8));
+}
+const kpLink = async o => new URL('kp-' + I18N.lang + '.html', location.href.split('#')[0]).href.split('?')[0] + '#' + await kpPack(o);
+
 async function doPdf(){if (!storeOffer()) return; const b = await buildPdf(); if (b && await download(b)) {storeOffer('sent'); toast(L('PDF скачан и сохранён в «Мои КП»'))}}
-let WAFILE = null;
+let WAFILE = null, SEND = null;
 const canShareFile = f => {try {return !!(navigator.canShare && navigator.share && navigator.canShare({files:[f]}))} catch (e) {return false}};
 async function shareWa(){
   if (!WAFILE) return false;
-  try {await navigator.share({files:[WAFILE], text:waText()}); dlgClose(); toast(L('КП отправлено')); return true}
+  try {await navigator.share({files:[WAFILE], text:SEND ? SEND.t : waText()}); dlgClose(); toast(L('КП отправлено')); return true}
   catch (e) {if (e && e.name === 'AbortError') {toast(L('Отправка отменена')); return true} return false}
 }
 async function doWa(){
   if (!storeOffer('sent')) return;
-  const b = await buildPdf(); if (!b) return;
-  WAFILE = new File([b], fname(), {type:'application/pdf'});
-  const url = 'https://wa.me/?text=' + encodeURIComponent(waText());
-  if (canShareFile(WAFILE)) {
-    if (await shareWa()) return;
-    showDlg(`<div class="wad"><h3>${L('КП готово')}</h3><p>${L('Нажмите кнопку — откроется меню «Поделиться». Выберите WhatsApp и чат клиента: PDF и краткое описание прикрепятся сами.')}</p><div class="wad-a"><button class="btn wa big" data-act="sharewa">${ic('wa')} ${L('Отправить PDF в WhatsApp')}</button></div></div>`);
-    return;
+  let link = '';
+  try {link = await kpLink(OFFER)} catch (e) {console.error(e)}
+  const enc = encodeURIComponent, file = canShareFile(new File([''], 'x.pdf', {type:'application/pdf'}));
+  const t = waText({link}), tg = waText({link, plain:true, top:true});
+  SEND = {link, t}; WAFILE = null;
+  /* WhatsApp: links go straight to the final host (a redirect through wa.me breaks non-Latin symbols).
+     Telegram: t.me/share opens the app; Telegram Web takes the same share as tg://msg_url in #?tgaddr= and asks for the chat. */
+  const tgUrl = link || location.href.split('#')[0], tgText = link ? tg : waText({plain:true});
+  const waWeb = 'https://web.whatsapp.com/send?text=' + enc(t), waMob = 'https://api.whatsapp.com/send?text=' + enc(t), waApp = 'whatsapp://send?text=' + enc(t);
+  const tgApp = 'https://t.me/share/url?url=' + enc(tgUrl) + '&text=' + enc(tgText);
+  const tgWeb = 'https://web.telegram.org/k/#?tgaddr=' + enc('tg://msg_url?url=' + enc(tgUrl) + '&text=' + enc(tgText));
+  const A = (cls, href, icon, label) => `<a class="btn ${cls}" href="${href}" target="_blank" rel="noopener">${ic(icon)} ${label}</a>`;
+  showDlg(`<div class="wad sendd"><h3>${L('Отправить КП клиенту')}</h3>
+    <p>${link ? L('В сообщении будет ссылка: клиент откроет КП в браузере и скачает PDF. Приложение и регистрация ему не нужны.') : L('Не удалось сделать ссылку. Скачайте PDF и прикрепите его к сообщению.')}</p>
+    <div class="snd">
+      ${file ? `<button class="btn gold w2" data-act="sharewa" disabled>${ic('pdf')} <span>${L('Готовлю PDF…')}</span></button>` : ''}
+      ${MOB ? A('wa', waMob, 'wa', 'WhatsApp') + A('tg', tgApp, 'send', 'Telegram') : A('wa', waWeb, 'wa', 'WhatsApp Web') + A('tg', tgWeb, 'send', 'Telegram Web')}
+      <button class="btn line" data-act="copywa">${ic('copy')} ${L('Скопировать текст')}</button>
+      ${link ? `<button class="btn line" data-act="copylink">${ic('link')} ${L('Скопировать ссылку')}</button>` : ''}
+    </div>
+    <p class="muted snd-n">${MOB ? '' : L('Приложение установлено на компьютере?') + ` <a href="${waApp}">${L('Открыть WhatsApp')}</a> · <a href="${tgApp}" target="_blank" rel="noopener">${L('Открыть Telegram')}</a><br>`}<a href="#" data-act="pdf">${L('Скачать PDF')}</a>${link ? ` · <a href="${esc(link)}" target="_blank" rel="noopener">${L('Как клиент увидит ссылку')}</a>` : ''}</p>
+    <pre>${esc(t)}</pre></div>`, 'narrow');
+  if (file) {
+    const b = await buildPdf(); const btn = $('[data-act=sharewa]'); if (!btn) return;
+    if (b) {WAFILE = new File([b], fname(), {type:'application/pdf'}); btn.disabled = false; $('span', btn).textContent = L('Отправить файлом PDF')} else btn.remove();
   }
-  await download(b);
-  showDlg(`<div class="wad"><h3>${L('Отправка в WhatsApp')}</h3><p>${L('PDF скачан. Откройте WhatsApp, выберите клиента и прикрепите файл из «Загрузок». Текст с кратким описанием уже подставлен.')}</p><pre>${esc(waText())}</pre><div class="wad-a"><a class="btn wa" href="${url}" target="_blank" rel="noopener">${ic('wa')} ${L('Открыть WhatsApp')}</a><button class="btn line" data-act="copywa">${ic('copy')} ${L('Скопировать текст')}</button></div><p class="muted">${L('На телефоне PDF прикрепляется к сообщению автоматически.')}</p></div>`);
 }
 async function preview(){
   if (!OFFER.items.length) return;
@@ -624,6 +664,42 @@ async function preview(){
   showDlg(('<div class="pv"><div class="pv-h"><b>' + L('Предпросмотр КП') + '</b><span>' + L('Страницы A4 так, как их увидит клиент') + '</span></div><div class="pv-p" id="pvp"><div class="spin"></div></div></div>'), 'wide');
   try {const cs = await window.EVOPDF.pages(OFFER, ME, ctx); const box = $('#pvp'); box.innerHTML = ''; cs.forEach(c => {const i = new Image(); i.src = c.toDataURL('image/jpeg', .8); box.appendChild(i)})}
   catch (e) {console.error(e); $('#pvp').textContent = L('Ошибка: {e}', {e:e.message})}
+}
+
+/* ---------- client view: kp-xx.html#<packed offer> renders the proposal and its PDF in the client's browser ---------- */
+const VIEW = document.documentElement.dataset.view === 'kp';
+const KPV = {blob:null, urls:[]};
+async function kpViewer(){
+  const app = $('#app');
+  let d = null; try {d = await kpUnpack(location.hash.replace(/^#/, ''))} catch (e) {console.error(e)}
+  const items = d && Array.isArray(d.i) ? d.i.filter(x => UK[x[0]]).map(([key, price, plan]) => ({key, price, plan})) : [];
+  if (!items.length) {document.title = L('Коммерческое предложение'); app.innerHTML = `<div class="kpv"><main class="kv-w kv-main"><h1>${L('Ссылка повреждена')}</h1><p class="kv-sub">${L('Попросите агента прислать предложение ещё раз.')}</p></main></div>`; return}
+  const [fn, ln, role, agency, city, phone, email] = d.a || [];
+  ME = {fn, ln, role, agency, city, phone, email};
+  OFFER = {...blankOffer(), brand:d.b === 'a' ? 'agent' : 'evo', show:{...blankOffer().show, ...(d.s || {})}, note:d.n || '', items, date:d.d};
+  const ig = OFFER.brand !== 'agent', who = [[fn, ln].filter(Boolean).join(' '), agency].filter(Boolean).join(', ');
+  const title = items.length > 1 ? L('Подборка из {n} {objs}', {n:items.length, objs:P(items.length, 'объекта')}) : uname(UK[items[0].key]);
+  const digits = String(phone || '').replace(/\D/g, '');
+  document.title = L('Коммерческое предложение') + ' · ' + (ig ? 'EVO Construction' : (agency || who));
+  app.innerHTML = `<div class="kpv">
+    <header class="kv-top"><div class="kv-w">${ig ? '<img class="kv-logo" src="img/evo-logo.png" alt="EVO Construction">' : `<b class="kv-ag">${esc(agency || who)}</b>`}<span class="kv-sp"></span>${I18N.select('kv')}</div></header>
+    <main class="kv-w kv-main">
+      <div class="eyebrow dk">${L('Коммерческое предложение')}</div>
+      <h1>${esc(title)}</h1>
+      <p class="kv-sub">${who ? esc(L('Подготовил: {who}', {who})) + ' · ' : ''}${d.d ? dmy(new Date(d.d + 'T12:00:00')) : ''}</p>
+      <div class="kv-a">
+        <button class="btn gold" data-act="kpdl" disabled>${ic('pdf')} <span>${L('Готовлю PDF…')}</span></button>
+        ${digits ? `<a class="btn wa" href="https://api.whatsapp.com/send?phone=${digits}" target="_blank" rel="noopener">${ic('wa')} ${L('Написать агенту')}</a><a class="btn line" href="tel:+${digits}">${ic('phone')} ${L('Позвонить')}</a>` : ''}
+      </div>
+      <div class="kv-p" id="kvp"><div class="kv-load"><div class="spin"></div><p>${L('Готовлю предложение…')}</p></div></div>
+    </main></div>`;
+  const ctx = {D, PJ, UK, typeOf, kindOf, ulabel, realFor, schedule, money, m2, dmy, extrasFor, specRows, planSummary, everyName, PLANS, img};
+  try {
+    const r = await window.EVOPDF.make(OFFER, ME, ctx);
+    KPV.blob = r.blob; KPV.urls.forEach(u => URL.revokeObjectURL(u)); KPV.urls = r.imgs.map(x => URL.createObjectURL(new Blob([x.jpg], {type:'image/jpeg'})));
+    $('#kvp').innerHTML = KPV.urls.map((u, i) => `<img src="${u}" alt="${i + 1} / ${KPV.urls.length}" loading="lazy">`).join('');
+    const b = $('[data-act=kpdl]'); b.disabled = false; $('span', b).textContent = L('Скачать PDF');
+  } catch (e) {console.error(e); $('#kvp').innerHTML = `<p class="kv-sub">${esc(L('Не удалось собрать PDF: {e}', {e:e.message}))}</p>`}
 }
 
 /* ---------- dialogs & lightbox ---------- */
@@ -721,7 +797,7 @@ function render(){
   window.scrollTo(0, 0);
 }
 function bindNav(){const n = $('#nav'); if (!n) return; const f = () => n.classList.toggle('solid', scrollY > 40); f(); window.onscroll = f}
-window.addEventListener('hashchange', render);
+window.addEventListener('hashchange', () => VIEW ? kpViewer() : render());
 
 /* ---------- events ---------- */
 document.addEventListener('click', async e => {
@@ -741,7 +817,7 @@ document.addEventListener('click', async e => {
   if (a === 'lb') {lightbox(t.dataset.list.split(','), +t.dataset.i); return}
   if (a === 'lbp') {dlg._lb(dlg._i() - 1); return}
   if (a === 'lbn') {dlg._lb(dlg._i() + 1); return}
-  if (a === 'pdf') return doPdf();
+  if (a === 'pdf') {e.preventDefault(); return doPdf()}
   if (a === 'wa') return doWa();
   if (a === 'preview') return preview();
   if (a === 'savekp') {if (storeOffer()) toast(L('Сохранено в «Мои КП»')); return}
@@ -749,7 +825,8 @@ document.addEventListener('click', async e => {
   if (a === 'open' || a === 'dup') {const o = OFFERS.find(x => x.id === t.dataset.id); if (!o) return; OFFER = JSON.parse(JSON.stringify(o)); if (a === 'dup') {OFFER.id = uid('KP'); OFFER.title = L('{name} (копия)', {name:o.title || offerName(o)}); OFFER.status = 'draft'; OFFER.created = today()} saveDraft(); location.hash = '#/offer'; return}
   if (a === 'sharewa') {if (!(await shareWa())) {await download(WAFILE); toast(L('Не удалось открыть «Поделиться» — PDF скачан, прикрепите его в WhatsApp'))} return}
   if (a === 'eyepass') {const i = t.parentElement.querySelector('input'); i.type = i.type === 'password' ? 'text' : 'password'; return}
-  if (a === 'copywa') {try {await navigator.clipboard.writeText(waText()); toast(L('Текст скопирован'))} catch (x) {toast(L('Не удалось скопировать — выделите текст вручную'))} return}
+  if (a === 'copywa' || a === 'copylink') {try {await navigator.clipboard.writeText(a === 'copylink' ? SEND.link : (SEND ? SEND.t : waText())); toast(a === 'copylink' ? L('Ссылка скопирована') : L('Текст скопирован'))} catch (x) {toast(L('Не удалось скопировать — выделите текст вручную'))} return}
+  if (a === 'kpdl') {if (KPV.blob) download(KPV.blob); return}
   if (a === 'del') {if (t.classList.contains('sure')) api('deleteOffer', {id:t.dataset.id, phone:ME.phone, token:ME.token}); if (!t.classList.contains('sure')) {t.classList.add('sure'); t.title = L('Нажмите ещё раз, чтобы удалить'); toast(L('Нажмите ещё раз, чтобы удалить КП')); setTimeout(() => t.classList.remove('sure'), 3000); return} OFFERS = OFFERS.filter(x => x.id !== t.dataset.id); saveOffers(); render(); return}
   if (a === 'flt') {F.p = t.dataset.p; F.st = 'a'; store.set('evo-filter', F); return}
   if (a === 'rmlogo') {saveProfile({logo:''}); render(); return}
@@ -786,8 +863,7 @@ dlg.addEventListener('close', () => {if (/^#\/(login|register)/.test(location.ha
 document.addEventListener('keydown', e => {if (dlg.open && dlg._lb && dlg.classList.contains('lbd')) {if (e.key === 'ArrowLeft') dlg._lb(dlg._i() - 1); if (e.key === 'ArrowRight') dlg._lb(dlg._i() + 1)}});
 
 applyStatus(STATUS);
-if (ME) loadMine(); else OFFER = blankOffer();
-render();
-syncServer();
+if (VIEW) kpViewer();
+else {if (ME) loadMine(); else OFFER = blankOffer(); render(); syncServer()}
 window.EVOAPP = {schedule, defPlan, UNITS, UK};
 })();

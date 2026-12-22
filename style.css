@@ -610,3 +610,42 @@ body{font-variant-numeric:lining-nums}
   body:has(.kpbar) .toast{bottom:86px}
 }
 @media (max-width:360px){.kpbar .btn{padding:10px 10px;font-size:13px}}
+/* send dialog: WhatsApp Web / app, Telegram, PDF file, copy */
+.btn.tg{background:#229ED9;color:#fff}
+.btn.tg:hover{background:#1b8cc2}
+.dlg.narrow{max-width:min(640px,calc(100vw - 24px))}
+.snd{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 10px}
+.snd .btn{width:100%;padding:12px 14px}
+.snd .w2{grid-column:1/-1}
+.snd .btn[disabled]{opacity:.6;cursor:progress}
+.snd-n{font-size:13px}
+.snd-n a{color:var(--navy);font-weight:600}
+.sendd pre{max-height:200px}
+@media (max-width:480px){.snd{grid-template-columns:1fr}.wad{padding:24px 18px}}
+/* client view of a proposal (kp-xx.html) */
+.kvb{background:#F4F2EE}
+.kpv{min-height:100vh;background:#F4F2EE}
+.kv-w{max-width:960px;margin:0 auto;padding:0 20px}
+.kv-top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.kv-top .kv-w{display:flex;align-items:center;gap:14px;min-height:62px}
+.kv-logo{height:30px;width:auto}
+.kv-ag{font:600 21px/1.1 var(--serif);color:var(--navy)}
+.kv-sp{flex:1}
+.kv-main{padding-top:32px;padding-bottom:60px}
+.kv-main h1{font:600 42px/1.1 var(--serif);color:var(--navy);margin:8px 0}
+.kv-sub{color:var(--mut);margin:0 0 20px}
+.kv-a{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.kv-a .btn[disabled]{opacity:.65;cursor:progress}
+.kv-p{display:grid;gap:18px}
+.kv-p img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 10px 30px rgba(42,31,11,.12);background:#fff}
+.kv-load{display:grid;justify-items:center;color:var(--mut);padding:20px 0 60px}
+.kv-load .spin{border-color:#E6E1D8;border-top-color:var(--gold);margin:30px auto 14px}
+@media (max-width:640px){
+  .kv-w{padding:0 14px}
+  .kv-main{padding-top:22px}
+  .kv-main h1{font-size:30px}
+  .kv-a .btn{flex:1 1 auto;padding:12px 14px}
+  .kv-a .btn.gold{flex-basis:100%}
+  .kv-p{gap:12px}
+  .kv-logo{height:24px}
+}

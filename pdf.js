@@ -66,7 +66,7 @@ async function pages(O, ME, X){
   const out = [], links = [];
   const page = (bg = '#fff') => {const c = document.createElement('canvas'); c.width = W; c.height = HH; const ctx = c.getContext('2d'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, HH); out.push(c); return ctx};
   const link = (x, y, w, h, url) => links.push({pg:out.length - 1, x, y, w, h, url});
-  const today = X.dmy(new Date());
+  const today = X.dmy(O.date ? new Date(O.date + 'T12:00:00') : new Date());
   const agencyName = (ME && ME.agency) || L('Коммерческое предложение');
   const coverOf = u => {const t = X.typeOf(u); return (X.realFor(u) && t.real && t.real.length && u.st === 'a') ? t.real[0] : (t.ext[0] || X.PJ[u.pid].hero)};
   const extOf = u => {const t = X.typeOf(u); return [...(X.realFor(u) && t.real ? t.real : []), ...t.ext, ...t.int].filter((v, i, a) => a.indexOf(v) === i)};
@@ -365,8 +365,8 @@ function pdf(canvases, links = []){
   const sx = PW / W, sy = PH / HH;
   objs.forEach(({pid, iid, cid, cv, lk}) => {
     obj(pid, () => push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW + ' ' + PH + '] /Resources << /XObject << /Im0 ' + iid + ' 0 R >> >> /Contents ' + cid + ' 0 R' + (lk.length ? ' /Annots [' + lk.map(a => a.aid + ' 0 R').join(' ') + ']' : '') + ' >>'));
-    const jpg = b64bytes(cv.toDataURL('image/jpeg', .86));
-    obj(iid, () => {push('<< /Type /XObject /Subtype /Image /Width ' + cv.width + ' /Height ' + cv.height + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpg.length + ' >>\nstream\n'); push(jpg); push('\nendstream')});
+    const jpg = cv.jpg || b64bytes(cv.toDataURL('image/jpeg', .86));
+    obj(iid, () => {push('<< /Type /XObject /Subtype /Image /Width ' + (cv.w || cv.width) + ' /Height ' + (cv.h || cv.height) + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpg.length + ' >>\nstream\n'); push(jpg); push('\nendstream')});
     const cs = 'q ' + PW + ' 0 0 ' + PH + ' 0 0 cm /Im0 Do Q';
     obj(cid, () => push('<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream'));
     lk.forEach(({x, aid}) => {const r = [x.x * sx, PH - (x.y + x.h) * sy, (x.x + x.w) * sx, PH - x.y * sy].map(v => v.toFixed(2)).join(' '); obj(aid, () => push('<< /Type /Annot /Subtype /Link /Rect [' + r + '] /Border [0 0 0] /A << /S /URI /URI (' + esc(x.url) + ') >> >>'))});
@@ -378,6 +378,12 @@ function pdf(canvases, links = []){
 }
 window.EVOPDF = {
   async pages(O, ME, X){return (await pages(O, ME, X)).canvases},
-  async build(O, ME, X){const r = await pages(O, ME, X); return pdf(r.canvases, r.links)}
+  async build(O, ME, X){const r = await pages(O, ME, X); return pdf(r.canvases, r.links)},
+  /* pages as JPEG bytes + the PDF made from them; canvases are released right away (client view on phones) */
+  async make(O, ME, X){
+    const r = await pages(O, ME, X);
+    const imgs = r.canvases.map(cv => {const o = {jpg:b64bytes(cv.toDataURL('image/jpeg', .86)), w:cv.width, h:cv.height}; cv.width = cv.height = 0; return o});
+    return {blob:pdf(imgs, r.links), imgs};
+  }
 };
 }

@@ -6,7 +6,9 @@
 const LANGS = [['ru', 'Русский', 'RU'], ['en', 'English', 'EN'], ['tr', 'Türkçe', 'TR'], ['pl', 'Polski', 'PL'], ['de', 'Deutsch', 'DE']];
 const LOCALE = {ru:'ru-RU', en:'en-GB', tr:'tr-TR', pl:'pl-PL', de:'de-DE'};
 const RU_LIKE = ['ru', 'uk', 'be', 'kk', 'ky', 'uz', 'az', 'hy', 'ka', 'tg', 'tk'];
+const FIX = document.documentElement.dataset.fixlang || '';
 function pick(){
+  if (LOCALE[FIX]) return FIX;
   let l = '';
   try {
     const q = new URLSearchParams(location.search).get('lang');
@@ -72,7 +74,7 @@ const scrub = s => SCRUB[s] || s.replace(/EVO( Construction)?/g, L('застро
 function select(cls = '', full){
   return '<select class="langsel' + (cls ? ' ls-' + cls : '') + '" aria-label="Language">' + LANGS.map(([k, n, c]) => '<option value="' + k + '"' + (k === LANG ? ' selected' : '') + '>' + (full ? n : c) + '</option>').join('') + '</select>';
 }
-function set(l){if (!LOCALE[l] || l === LANG) return; try {localStorage.setItem('evo-lang', l)} catch (e) {} location.reload()}
+function set(l){if (!LOCALE[l] || l === LANG) return; if (FIX) {location.href = location.pathname.replace(/kp-\w+\.html$/, 'kp-' + l + '.html') + location.hash; return} try {localStorage.setItem('evo-lang', l)} catch (e) {} location.reload()}
 document.addEventListener('change', e => {if (e.target.classList && e.target.classList.contains('langsel')) set(e.target.value)});
 document.documentElement.lang = LANG;
 

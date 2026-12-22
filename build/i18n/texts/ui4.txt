@@ -1,0 +1,100 @@
+@ Отправить в WhatsApp или Telegram
+en Send via WhatsApp or Telegram
+tr WhatsApp veya Telegram ile gönder
+pl Wyślij przez WhatsApp lub Telegram
+de Per WhatsApp oder Telegram senden
+@ Отправить
+en Send
+tr Gönder
+pl Wyślij
+de Senden
+@ Фото, планировки и полный график платежей — в PDF по ссылке выше.
+en Photos, floor plans and the full payment schedule are in the PDF at the link above.
+tr Fotoğraflar, kat planları ve ödeme planının tamamı yukarıdaki bağlantıdaki PDF'te.
+pl Zdjęcia, rzuty i pełny harmonogram płatności — w PDF pod linkiem powyżej.
+de Fotos, Grundrisse und der vollständige Zahlungsplan stehen im PDF unter dem Link oben.
+@ Фото, планировки и полный график платежей — в PDF по ссылке:
+en Photos, floor plans and the full payment schedule are in the PDF:
+tr Fotoğraflar, kat planları ve ödeme planının tamamı PDF'te:
+pl Zdjęcia, rzuty i pełny harmonogram płatności — w PDF pod linkiem:
+de Fotos, Grundrisse und der vollständige Zahlungsplan im PDF:
+@ Отправить КП клиенту
+en Send the proposal to your client
+tr Teklifi müşteriye gönderin
+pl Wyślij ofertę klientowi
+de Angebot an den Kunden senden
+@ В сообщении будет ссылка: клиент откроет КП в браузере и скачает PDF. Приложение и регистрация ему не нужны.
+en The message includes a link: your client opens the proposal in a browser and downloads the PDF. No app or sign-up needed.
+tr Mesajda bir bağlantı olacak: müşteri teklifi tarayıcıda açar ve PDF'i indirir. Uygulama veya kayıt gerekmez.
+pl Wiadomość będzie zawierać link: klient otworzy ofertę w przeglądarce i pobierze PDF. Nie potrzebuje aplikacji ani rejestracji.
+de Die Nachricht enthält einen Link: Der Kunde öffnet das Angebot im Browser und lädt das PDF herunter. Ohne App und ohne Registrierung.
+@ Не удалось сделать ссылку. Скачайте PDF и прикрепите его к сообщению.
+en Could not create the link. Download the PDF and attach it to your message.
+tr Bağlantı oluşturulamadı. PDF'i indirip mesaja ekleyin.
+pl Nie udało się utworzyć linku. Pobierz PDF i dołącz go do wiadomości.
+de Der Link konnte nicht erstellt werden. Laden Sie das PDF herunter und hängen Sie es an die Nachricht an.
+@ Готовлю PDF…
+en Preparing PDF…
+tr PDF hazırlanıyor…
+pl Przygotowuję PDF…
+de PDF wird erstellt…
+@ Скопировать ссылку
+en Copy link
+tr Bağlantıyı kopyala
+pl Kopiuj link
+de Link kopieren
+@ Приложение установлено на компьютере?
+en Have the app on this computer?
+tr Uygulama bilgisayarınızda yüklü mü?
+pl Masz aplikację na komputerze?
+de App auf dem Computer installiert?
+@ Открыть WhatsApp
+en Open WhatsApp
+tr WhatsApp'ı aç
+pl Otwórz WhatsApp
+de WhatsApp öffnen
+@ Открыть Telegram
+en Open Telegram
+tr Telegram'ı aç
+pl Otwórz Telegram
+de Telegram öffnen
+@ Как клиент увидит ссылку
+en What your client will see
+tr Müşterinin göreceği sayfa
+pl Co zobaczy klient
+de So sieht der Kunde den Link
+@ Отправить файлом PDF
+en Send as a PDF file
+tr PDF dosyası olarak gönder
+pl Wyślij jako plik PDF
+de Als PDF-Datei senden
+@ Ссылка повреждена
+en This link is broken
+tr Bu bağlantı bozuk
+pl Link jest uszkodzony
+de Dieser Link ist beschädigt
+@ Попросите агента прислать предложение ещё раз.
+en Ask your agent to send the proposal again.
+tr Danışmanınızdan teklifi tekrar göndermesini isteyin.
+pl Poproś agenta o ponowne przesłanie oferty.
+de Bitten Sie Ihren Makler, das Angebot erneut zu senden.
+@ Написать агенту
+en Message the agent
+tr Danışmana yaz
+pl Napisz do agenta
+de Makler schreiben
+@ Позвонить
+en Call
+tr Ara
+pl Zadzwoń
+de Anrufen
+@ Готовлю предложение…
+en Preparing the proposal…
+tr Teklif hazırlanıyor…
+pl Przygotowuję ofertę…
+de Angebot wird vorbereitet…
+@ Ссылка скопирована
+en Link copied
+tr Bağlantı kopyalandı
+pl Link skopiowany
+de Link kopiert
