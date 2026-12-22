@@ -661,12 +661,23 @@ body{font-variant-numeric:lining-nums}
   .kv-p{gap:12px}
   .kv-logo{height:24px}
 }
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--paper);border:1px solid var(--line);margin:6px 0 16px}
-.seg button{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;background:transparent;padding:10px 12px;font:600 14px var(--sans);color:var(--mut);cursor:pointer}
-.seg button svg{width:17px;height:17px}
-.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.sendd .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--paper);border:1px solid var(--line);margin:6px 0 16px}
+.sendd .seg button{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;background:transparent;padding:10px 12px;font:600 14px var(--sans);color:var(--mut);cursor:pointer}
+.sendd .seg button svg{width:17px;height:17px}
+.sendd .seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .snd .btn.wait,.snd-n a.wait{opacity:.55;pointer-events:none}
 .snd-ok{background:#EAF6EE;border:1px solid #BFE3CB;color:#1E6B3A !important;border-radius:12px;padding:10px 14px;font-size:13.5px}
 .snd-w{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 0;color:var(--mut)}
 .snd-w .spin{margin:0;border-color:var(--line);border-top-color:var(--gold)}
 .sendd h3{padding-right:34px}
+
+/* dropdowns: one rounded frame; the browser's own control box and arrow are off */
+.sel select,.fl select,.ast{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238F6B26' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;cursor:pointer;text-overflow:ellipsis}
+.sel{gap:2px;padding:0 0 0 14px;max-width:100%;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.sel select{flex:1 1 auto;min-width:0;border:0;border-radius:999px;box-shadow:none;padding:9px 31px 9px 6px}
+.sel select option,.fl select option{color:var(--ink);background:#fff}
+.sel:hover,.srch:hover,.sel:focus-within,.srch:focus-within{border-color:var(--gold)}
+.sel:has(select:focus-visible){box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 20%,transparent)}
+.srch input{-webkit-appearance:none;appearance:none;box-shadow:none}
+.fl select,.fl.sm select{padding-right:34px}
+.ast{padding-right:28px;background-position:right 10px center}
