@@ -5,6 +5,8 @@ const D = window.EVO;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const num = v => {const n = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.')); return isFinite(n) ? n : 0};
+/* currency of the offer: fx.js */
+const FX = window.KPFX || {init(){}, box:() => '', attr:() => '', wa:s => s, on:() => false};
 const money = I18N.money, m2 = I18N.m2, fnum = I18N.num;
 const pad = n => String(n).padStart(2, '0');
 const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -496,7 +498,7 @@ function offerView(){
   if (!o.items.length) return head(L('Конструктор КП'), L('Соберите коммерческое предложение для клиента')) + `<div class="emptybig">${ic('calc')}<h3>${L('В КП пока нет юнитов')}</h3><p>${L('Откройте подбор, выберите юнит и настройте рассрочку — он появится здесь.')}</p><a class="btn gold" href="#/units">${L('Перейти к подбору')} ${ic('arrow')}</a></div>`;
   const tot = offerTotal(o);
   return head(L('Конструктор КП'), L('Без персональных данных клиента: в КП только объекты, цены и график оплаты'), `<div class="vh-a"><button class="btn line" data-act="newkp">${L('Новое КП')}</button></div>`) + `
-  <div class="kp">
+  <div class="kp"${FX.attr(o)}>
     <div class="kp-l">
       <section class="card"><h3>${L('Оформление')}</h3>
         <div class="brandpick">
@@ -505,6 +507,7 @@ function offerView(){
         </div>
         ${o.brand === 'agent' && !ME.logo ? `<p class="hint">${L('Загрузите логотип агентства в {link} — он появится на обложке. Без него на обложке будет название агентства.', {link:'<a href="#/me">' + L('профиле') + '</a>'})}</p>` : ''}
         <label class="fl"><span>${L('Язык КП и портала')}</span>${I18N.select('fs', true)}</label>
+        ${FX.box(o)}
         <label class="fl"><span>${L('Название КП (видите только вы)')}</span><input data-o="title" value="${esc(o.title)}" placeholder="${L('Например: лофты E-Volve до £170 000')}"></label>
         <label class="fl"><span>${L('Комментарий для клиента (необязательно)')}</span><textarea data-o="note" rows="3" placeholder="${L('Например: умный дом и код доступа для Airbnb — удобно сдавать в аренду.')}">${esc(o.note)}</textarea></label>
         <div class="checks">${[['project', L('Страница о проекте')], ['plans', L('Планировки')], ['schedule', L('Полный график платежей')], ['extras', L('Дополнительные расходы (НДС, сборы)')]].map(([k, n]) => `<label><input type="checkbox" data-show="${k}" ${o.show[k] ? 'checked' : ''}> ${n}</label>`).join('')}</div>
@@ -522,7 +525,7 @@ function offerView(){
       <p class="muted">${L('PDF собирается прямо в браузере: {how}.', {how:o.brand !== 'agent' ? L('с логотипом EVO Construction') : L('под брендом {name}', {name:esc(ME.agency || L('агентства'))})})}</p>
     </section></aside>
   </div>
-  <div class="kpbar"><div><span>${o.items.length} ${P(o.items.length, 'объект')}</span><b>${money(tot)}</b></div><button class="btn line" data-act="pdf" aria-label="${L('Скачать PDF')}">${ic('pdf')} PDF</button><button class="btn wa" data-act="wa">${ic('send')} ${L('Отправить')}</button></div>`;
+  <div class="kpbar"${FX.attr(o)}><div><span>${o.items.length} ${P(o.items.length, 'объект')}</span><b>${money(tot)}</b></div><button class="btn line" data-act="pdf" aria-label="${L('Скачать PDF')}">${ic('pdf')} PDF</button><button class="btn wa" data-act="wa">${ic('send')} ${L('Отправить')}</button></div>`;
 }
 function kpItem(it, i){
   const u = UK[it.key]; if (!u) return '';
@@ -536,7 +539,7 @@ function kpItem(it, i){
 /* ---------- my offers ---------- */
 function offersView(){
   return head(L('Мои КП'), OFFERS.length ? OFFERS.length + ' ' + P(OFFERS.length, 'предложение') : L('Сохранённые предложения появятся здесь')) +
-  (OFFERS.length ? `<div class="olist">${OFFERS.map(o => `<article class="oc"><div class="oc-ph" style="background-image:url(${img(UK[o.items[0] && o.items[0].key] ? cover(UK[o.items[0].key]) : 'ev-hero', 1)})"></div><div class="oc-b"><b>${esc(offerName(o))}</b><span>${o.items.length} ${P(o.items.length, 'объект')} · ${money(offerTotal(o))} · ${o.brand !== 'agent' ? L('с логотипом') : L('без логотипа')}</span><small>${fdate(o.updated)} · ${o.status === 'sent' ? L('отправлено') : L('черновик')}</small></div>
+  (OFFERS.length ? `<div class="olist">${OFFERS.map(o => `<article class="oc"><div class="oc-ph" style="background-image:url(${img(UK[o.items[0] && o.items[0].key] ? cover(UK[o.items[0].key]) : 'ev-hero', 1)})"></div><div class="oc-b"><b>${esc(offerName(o))}</b><span${FX.attr(o)}>${o.items.length} ${P(o.items.length, 'объект')} · ${money(offerTotal(o))} · ${o.brand !== 'agent' ? L('с логотипом') : L('без логотипа')}</span><small>${fdate(o.updated)} · ${o.status === 'sent' ? L('отправлено') : L('черновик')}</small></div>
   <div class="oc-a"><button class="btn sm line" data-act="open" data-id="${o.id}">${ic('edit')} ${L('Открыть')}</button><button class="btn sm line" data-act="dup" data-id="${o.id}">${ic('copy')} ${L('Копия')}</button><button class="mini" data-act="del" data-id="${o.id}" title="${L('Удалить')}">${ic('trash')}</button></div></article>`).join('')}</div>`
   : `<div class="emptybig">${ic('doc')}<h3>${L('Пока нет сохранённых КП')}</h3><p>${L('Соберите первое предложение в конструкторе.')}</p><a class="btn gold" href="#/units">${L('Начать подбор')}</a></div>`);
 }
@@ -611,7 +614,8 @@ function waText(o = {}){
   else W.push(L('Фото, планировки и полный график платежей — в PDF.'));
   W.push(''); W.push(L('Ваш агент: {name}', {name:B([ME.fn, ME.ln].filter(Boolean).join(' '))}) + (ME.agency ? ', ' + ME.agency : ''));
   W.push(ME.phone);
-  return W.join('\n');
+  const main = [L('Цена: {sum}'), L('Итого по предложению: {sum}')].map(x => x.split('{sum}')[0]);
+  return FX.wa(W.join('\n'), OFFER, {plain:true, main:x => main.some(m => x.startsWith(m))});
 }
 
 /* ---------- client link ----------
@@ -624,8 +628,11 @@ const unb64u = s => {s = s.replace(/-/g, '+').replace(/_/g, '/'); const b = atob
 const zstream = async (u8, Kind) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new Kind('deflate-raw'))).arrayBuffer());
 const rid = n => {const A = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'; return [...crypto.getRandomValues(new Uint8Array(n))].map(x => A[x % A.length]).join('')};
 const PUBRE = /^[A-Za-z0-9]{8,16}$/;
+/* the client sees the offer in the agent's currency at the agent's rate; it travels inside "show", the part the server keeps as is */
+const kpShow = o => FX.on(o) ? {...o.show, fx:[o.cur, o.fx, o.fxd]} : o.show;
+const kpCur = s => s && Array.isArray(s.fx) && +s.fx[1] > 0 ? {cur:String(s.fx[0]), fx:+s.fx[1], fxd:String(s.fx[2] || '')} : {};
 async function kpPack(o){
-  const d = {v:1, b:o.brand === 'agent' ? 'a' : 'e', s:o.show, n:o.note || '', d:today(), a:[ME.fn, ME.ln, ME.role, ME.agency, ME.city, ME.phone, ME.email].map(x => x || ''), i:o.items.map(i => [i.key, i.price, i.plan])};
+  const d = {v:1, b:o.brand === 'agent' ? 'a' : 'e', s:kpShow(o), n:o.note || '', d:today(), a:[ME.fn, ME.ln, ME.role, ME.agency, ME.city, ME.phone, ME.email].map(x => x || ''), i:o.items.map(i => [i.key, i.price, i.plan])};
   const raw = new TextEncoder().encode(JSON.stringify(d));
   try {if (window.CompressionStream) return 'z' + b64u(await zstream(raw, CompressionStream))} catch (e) {}
   return 'j' + b64u(raw);
@@ -643,7 +650,7 @@ async function kpUnpack(h){
 const kpBase = () => new URL('kp-' + I18N.lang + '.html', location.href.split('#')[0]).href.split('?')[0];
 async function kpLink(o){
   if (D.api && ME && ME.token) {
-    const pub = rid(10), snap = {id:o.id, brand:o.brand, show:o.show, note:o.note || '', items:o.items, date:today()};
+    const pub = rid(10), snap = {id:o.id, brand:o.brand, show:kpShow(o), note:o.note || '', items:o.items, date:today()};
     const r = await api('share', {phone:ME.phone, token:ME.token, pub, offer:snap});
     if (r && r.ok) return kpBase() + '#' + pub;
   }
@@ -740,7 +747,7 @@ async function kpViewer(){
   if (!items.length) {document.title = L('Коммерческое предложение'); app.innerHTML = `<div class="kpv"><main class="kv-w kv-main"><h1>${L('Ссылка повреждена')}</h1><p class="kv-sub">${L('Попросите агента прислать предложение ещё раз.')}</p></main></div>`; return}
   const [fn, ln, role, agency, city, phone, email] = d.a || [];
   ME = {fn, ln, role, agency, city, phone, email, logo:/^data:image\/(png|jpeg|webp);base64,/.test(d.logo || '') ? d.logo : ''};
-  OFFER = {...blankOffer(), brand:d.b === 'a' ? 'agent' : 'evo', show:{...blankOffer().show, ...(d.s || {})}, note:d.n || '', items, date:d.d};
+  OFFER = {...blankOffer(), brand:d.b === 'a' ? 'agent' : 'evo', show:{...blankOffer().show, ...(d.s || {})}, note:d.n || '', items, date:d.d, ...kpCur(d.s)};
   const ig = OFFER.brand !== 'agent', who = [[fn, ln].filter(Boolean).join(' '), agency].filter(Boolean).join(', ');
   const title = items.length > 1 ? L('Подборка из {n} {objs}', {n:items.length, objs:P(items.length, 'объекта')}) : uname(UK[items[0].key]);
   const digits = String(phone || '').replace(/\D/g, '');
@@ -930,6 +937,7 @@ dlg.addEventListener('close', () => {if (/^#\/(login|register)/.test(location.ha
 document.addEventListener('keydown', e => {if (dlg.open && dlg._lb && dlg.classList.contains('lbd')) {if (e.key === 'ArrowLeft') dlg._lb(dlg._i() - 1); if (e.key === 'ArrowRight') dlg._lb(dlg._i() + 1)}});
 
 applyStatus(STATUS);
+FX.init({offer:() => OFFER, save:() => saveDraft(), render(){const y = window.scrollY; render(); window.scrollTo(0, y)}, lang:() => I18N.lang, sep:() => (money(1234567).match(/1(\D)234/) || [])[1] || '\u00a0', after:() => /^\d/.test(money(5)), toast});
 if (VIEW) kpViewer();
 else {if (ME) loadMine(); else OFFER = blankOffer(); render(); syncServer()}
 window.EVOAPP = {schedule, defPlan, UNITS, UK};
