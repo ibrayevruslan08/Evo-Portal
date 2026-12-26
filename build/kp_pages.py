@@ -5,7 +5,7 @@ import pathlib, re
 root = pathlib.Path(__file__).resolve().parent.parent
 index = (root / 'index.html').read_text(encoding='utf-8')
 head_links = '\n'.join(l for l in index.splitlines() if 'fonts.g' in l or 'style.css' in l)
-scripts = '\n'.join(l for l in index.splitlines() if l.startswith('<script src='))
+scripts = '\n'.join(l for l in index.splitlines() if l.startswith('<script src=') and 'i18n/' not in l and '"kp.js' not in l)  # the client page has no offer panel
 T = {
   'ru': ('Коммерческое предложение', 'Откройте, чтобы посмотреть подборку и скачать PDF.'),
   'en': ('Property proposal', 'Open to view the selection and download the PDF.'),

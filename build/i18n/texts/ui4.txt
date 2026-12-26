@@ -1,13 +1,3 @@
-@ Отправить в WhatsApp или Telegram
-en Send via WhatsApp or Telegram
-tr WhatsApp veya Telegram ile gönder
-pl Wyślij przez WhatsApp lub Telegram
-de Per WhatsApp oder Telegram senden
-@ Отправить
-en Send
-tr Gönder
-pl Wyślij
-de Senden
 @ Фото, планировки и полный график платежей — в PDF по ссылке выше.
 en Photos, floor plans and the full payment schedule are in the PDF at the link above.
 tr Fotoğraflar, kat planları ve ödeme planının tamamı yukarıdaki bağlantıdaki PDF'te.
@@ -18,51 +8,11 @@ en Photos, floor plans and the full payment schedule are in the PDF:
 tr Fotoğraflar, kat planları ve ödeme planının tamamı PDF'te:
 pl Zdjęcia, rzuty i pełny harmonogram płatności — w PDF pod linkiem:
 de Fotos, Grundrisse und der vollständige Zahlungsplan im PDF:
-@ Отправить КП клиенту
-en Send the proposal to your client
-tr Teklifi müşteriye gönderin
-pl Wyślij ofertę klientowi
-de Angebot an den Kunden senden
-@ В сообщении будет ссылка: клиент откроет КП в браузере и скачает PDF. Приложение и регистрация ему не нужны.
-en The message includes a link: your client opens the proposal in a browser and downloads the PDF. No app or sign-up needed.
-tr Mesajda bir bağlantı olacak: müşteri teklifi tarayıcıda açar ve PDF'i indirir. Uygulama veya kayıt gerekmez.
-pl Wiadomość będzie zawierać link: klient otworzy ofertę w przeglądarce i pobierze PDF. Nie potrzebuje aplikacji ani rejestracji.
-de Die Nachricht enthält einen Link: Der Kunde öffnet das Angebot im Browser und lädt das PDF herunter. Ohne App und ohne Registrierung.
-@ Не удалось сделать ссылку. Скачайте PDF и прикрепите его к сообщению.
-en Could not create the link. Download the PDF and attach it to your message.
-tr Bağlantı oluşturulamadı. PDF'i indirip mesaja ekleyin.
-pl Nie udało się utworzyć linku. Pobierz PDF i dołącz go do wiadomości.
-de Der Link konnte nicht erstellt werden. Laden Sie das PDF herunter und hängen Sie es an die Nachricht an.
 @ Готовлю PDF…
 en Preparing PDF…
 tr PDF hazırlanıyor…
 pl Przygotowuję PDF…
 de PDF wird erstellt…
-@ Скопировать ссылку
-en Copy link
-tr Bağlantıyı kopyala
-pl Kopiuj link
-de Link kopieren
-@ Приложение установлено на компьютере?
-en Have the app on this computer?
-tr Uygulama bilgisayarınızda yüklü mü?
-pl Masz aplikację na komputerze?
-de App auf dem Computer installiert?
-@ Открыть WhatsApp
-en Open WhatsApp
-tr WhatsApp'ı aç
-pl Otwórz WhatsApp
-de WhatsApp öffnen
-@ Открыть Telegram
-en Open Telegram
-tr Telegram'ı aç
-pl Otwórz Telegram
-de Telegram öffnen
-@ Как клиент увидит ссылку
-en What your client will see
-tr Müşterinin göreceği sayfa
-pl Co zobaczy klient
-de So sieht der Kunde den Link
 @ Ссылка повреждена
 en This link is broken
 tr Bu bağlantı bozuk
@@ -88,48 +38,3 @@ en Preparing the proposal…
 tr Teklif hazırlanıyor…
 pl Przygotowuję ofertę…
 de Angebot wird vorbereitet…
-@ Ссылка скопирована
-en Link copied
-tr Bağlantı kopyalandı
-pl Link skopiowany
-de Link kopiert
-@ PDF файлом
-en PDF as a file
-tr PDF dosya olarak
-pl PDF jako plik
-de PDF als Datei
-@ PDF ссылкой
-en PDF as a link
-tr PDF bağlantı olarak
-pl PDF jako link
-de PDF als Link
-@ Нажмите «Отправить PDF» и выберите WhatsApp или Telegram — файл прикрепится к сообщению сам.
-en Tap “Send PDF” and choose WhatsApp or Telegram: the file is attached to the message automatically.
-tr «PDF gönder»e dokunun ve WhatsApp veya Telegram'ı seçin: dosya mesaja otomatik eklenir.
-pl Naciśnij „Wyślij PDF” i wybierz WhatsApp lub Telegram — plik sam dołączy się do wiadomości.
-de Tippen Sie auf „PDF senden“ und wählen Sie WhatsApp oder Telegram – die Datei wird automatisch angehängt.
-@ Сначала скачается PDF, затем откроется чат с текстом. Прикрепите файл в чате: скрепка → «Документ».
-en The PDF downloads first, then the chat opens with the text. Attach the file in the chat: paperclip → “Document”.
-tr Önce PDF indirilir, ardından metinle birlikte sohbet açılır. Dosyayı sohbette ekleyin: ataç → «Belge».
-pl Najpierw pobierze się PDF, potem otworzy się czat z tekstem. Dołącz plik w czacie: spinacz → „Dokument”.
-de Zuerst wird das PDF heruntergeladen, dann öffnet sich der Chat mit dem Text. Hängen Sie die Datei im Chat an: Büroklammer → „Dokument“.
-@ Отправить PDF
-en Send PDF
-tr PDF gönder
-pl Wyślij PDF
-de PDF senden
-@ Отправить файл через приложение
-en Send the file via an app
-tr Dosyayı uygulamayla gönder
-pl Wyślij plik przez aplikację
-de Datei über eine App senden
-@ PDF скачан: {name}. Прикрепите его в чате (скрепка → «Документ») или перетащите из загрузок браузера.
-en PDF downloaded: {name}. Attach it in the chat (paperclip → “Document”) or drag it in from your browser's downloads.
-tr PDF indirildi: {name}. Sohbette ekleyin (ataç → «Belge») veya tarayıcının indirilenlerinden sürükleyin.
-pl PDF pobrany: {name}. Dołącz go w czacie (spinacz → „Dokument”) albo przeciągnij z pobranych plików przeglądarki.
-de PDF heruntergeladen: {name}. Hängen Sie es im Chat an (Büroklammer → „Dokument“) oder ziehen Sie es aus den Browser-Downloads hinein.
-@ Готовлю ссылку…
-en Preparing the link…
-tr Bağlantı hazırlanıyor…
-pl Przygotowuję link…
-de Link wird erstellt…
