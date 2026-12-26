@@ -6,7 +6,10 @@
    What it does:
    - every change goes at once to the draft, to «Мои КП» and, a few seconds later, to the server;
    - the PDF is drawn while the agent chooses, so a tap on a messenger opens the phone's «Share» menu at once;
-   - every send is written to the register on the server ("logSend"). Without a connection it waits in the browser and goes later. */
+   - every send is written to the register on the server ("logSend"). Without a connection it waits in the browser and goes later.
+
+   What a portal may add (all optional): link, links, apps, setLang (sending a link, own messenger addresses, language of the whole portal),
+   unitPlan (payment plan inside the unit's card), fields and sig (own fields, and what of them changes the PDF), toServer (the offer without what must stay in the browser). */
 window.KPPanel = function(a){
 'use strict';
 const {D, UK, PJ, I18, FX, cfg, store, api, esc, ic, img, money, plural, today, toast, showDlg, dlgClose, typeOf, ulabel, cover, schedule, offerName, offerTotal, kpLang, fdt} = a;
@@ -16,6 +19,9 @@ const W = t => (cfg.words || {})[t] || t; // a portal may have its own word for 
 const key = k => `${cfg.key}-${k}-${ME() ? ME().phone : ''}`;
 const units = n => n + ' ' + plural(n, ...(cfg.unit || ['юнит', 'юнита', 'юнитов']));
 const clone = o => JSON.parse(JSON.stringify(o));
+/* the page with the catalogue of units */
+const CAT = cfg.catalog || '#/units', inCat = () => location.hash.startsWith(CAT);
+const toCat = () => {if (!inCat()) location.hash = CAT};
 const isTouch = () => matchMedia('(pointer:coarse)').matches;
 
 /* ---------- what the agent chose last time: logo, contacts, what to show, currency ---------- */
@@ -72,7 +78,7 @@ async function push(){
     for (const [id, v] of Object.entries(queue().offers)) {
       const o = a.offers().find(x => x.id === id);
       const r = v === 'del' ? await api('deleteOffer', {id, ...who})
-        : o ? await api('saveOffer', {agentId:ME().id, ...who, offer:o, summary:{name:offerName(o), total:offerTotal(o), units:o.items.map(x => x.key).join(', ')}}) : {ok:true};
+        : o ? await api('saveOffer', {agentId:ME().id, ...who, offer:a.toServer ? a.toServer(o) : o, summary:{name:offerName(o), total:offerTotal(o), units:o.items.map(x => x.key).join(', ')}}) : {ok:true};
       if (!same()) return;
       if (!r || !r.ok) {if (r && (r.error === 'auth' || r.error === 'blocked')) a.signOut(r); return}
       const q = store.get(k, null); if (q && q.offers[id] === v) {delete q.offers[id]; store.set(k, q)}
@@ -113,11 +119,11 @@ const SW = [
   ['real', 'Реальные фото', 'Фото построенных домов'],
   ['schedule', 'Полный график платежей', 'Все даты и суммы'],
   ['extras', 'Дополнительные расходы', 'НДС, сборы, титул, юрист']
-].filter(([k]) => k !== 'real' || (cfg.sw || {}).real).map(([k, t, h]) => [k, ...((cfg.sw || {})[k] || [t, h])]);
+].filter(([k]) => k !== 'real' || (cfg.sw || {}).real).map(([k, t, h]) => [k, ...((cfg.sw || {})[k] || [t, h])]).concat(cfg.more || []);
 const swRow = (k, t, h, on, own) => `<label class="sw"><span><b>${t}</b><small${own ? ' data-notr' : ''}>${h}</small></span><input type="checkbox" role="switch" data-kp="${k}"${on ? ' checked' : ''}><i aria-hidden="true"></i></label>`;
 function unitsBox(){
-  return `<div class="kus">${O().items.map(it => {const u = UK[it.key]; if (!u) return ''; const s = schedule(it.price, it.plan);
-    return `<div class="ku"><img src="${img(cover(u), 1)}" alt=""><div><b>${esc(typeOf(u).name)} ${esc(ulabel(u))}</b><small>${esc(PJ[u.pid].name)}</small>${u.price ? '' : `<label class="kpr"><span>Цена, £</span><input type="number" min="0" step="1000" inputmode="numeric" data-kprice="${esc(u.key)}" value="${+it.price || ''}" placeholder="впишите цену"></label>`}${+it.price > 0 ? `<small><span class="nw">${money(s.total)}</span> · <span class="nw">взнос ${money(s.downTotal)}</span></small>` : ''}<a class="lnk" href="#/u/${u.pid}/${encodeURIComponent(u.id)}">Изменить рассрочку</a></div><button type="button" class="mini" data-act="kp-rm" data-key="${esc(u.key)}" title="Убрать из КП" aria-label="Убрать из КП">${ic('trash')}</button></div>`}).join('')}
+  return `<div class="kus">${O().items.map(it => {const u = UK[it.key]; if (!u) return ''; const s = a.unitPlan ? null : schedule(it.price, it.plan);
+    return `<div class="ku"><img src="${img(cover(u), 1)}" alt=""><div><b>${esc(typeOf(u).name)} ${esc(ulabel(u))}</b><small>${esc(PJ[u.pid].name)}</small>${u.price ? '' : `<label class="kpr"><span>Цена, £</span><input type="number" min="0" step="1000" inputmode="numeric" data-kprice="${esc(u.key)}" value="${+it.price || ''}" placeholder="впишите цену"></label>`}${a.unitPlan ? a.unitPlan(it, u) : (+it.price > 0 ? `<small><span class="nw">${money(s.total)}</span> · <span class="nw">взнос ${money(s.downTotal)}</span></small>` : '') + `<a class="lnk" href="#/u/${u.pid}/${encodeURIComponent(u.id)}">Изменить рассрочку</a>`}</div><button type="button" class="mini" data-act="kp-rm" data-key="${esc(u.key)}" title="Убрать из КП" aria-label="Убрать из КП">${ic('trash')}</button></div>`}).join('')}
     <button type="button" class="kadd" data-act="kp-more">${ic('plus')} ${W('Добавить ещё юнит')}</button></div>`;
 }
 let EDIT = false;
@@ -152,6 +158,7 @@ function draw(){
     <h4>Что показать клиенту</h4><div class="sws">${SW.map(([k, t, h]) => swRow(k, t, h, o.show[k])).join('')}</div>${o.show.extras && a.extras ? a.extras(o) : ''}
     <h4>Язык, валюта, комментарий</h4>${langBox()}
     <label class="fl note"><span>Комментарий для клиента, если нужен</span><textarea data-o="note" rows="3" placeholder="${esc(cfg.note || '')}">${esc(o.note)}</textarea></label>
+    ${a.fields ? a.fields(o) : ''}
     ${a.link ? `<h4>Как отправить</h4><div class="sws one">${swRow('link', 'Ссылка вместо файла', 'Клиент откроет КП в браузере и сам скачает PDF', linkOn())}</div>` : ''}
     <button type="button" class="lnk" data-act="newkp">${ic('plus')} Начать новое КП</button></div>
     <footer><div class="ktot"><span>${units(o.items.length)}</span><b>${money(offerTotal(o))}</b></div>
@@ -166,7 +173,7 @@ function draw(){
 /* «Back» on the phone closes the panel instead of leaving the page */
 const mine = () => !!(history.state && history.state.kp);
 function open(){
-  if (!O().items.length) {toast(W('В КП пока нет юнитов. Нажмите «В КП» на любой карточке'), 4000); if (!/^#\/units/.test(location.hash)) location.hash = '#/units'; return}
+  if (!O().items.length) {toast(W('В КП пока нет юнитов. Нажмите «В КП» на любой карточке'), 4000); toCat(); return}
   const s = $('#side'); if (s) s.classList.remove('open');
   if (!mine()) history.pushState({kp:1}, '');
   ON = true; draw();
@@ -203,7 +210,7 @@ function add(k, calc){
 
 /* ---------- live PDF ---------- */
 let PV = {sig:'', thumbs:[], pages:[], blob:null, run:0, id:0, busy:false, np:false, wait:[]};
-const pvSig = () => {const o = O(), m = ME(); return JSON.stringify([o.id, o.items, o.brand, o.lang, o.cur, o.fx, o.show, o.mine, o.note, o.tfirst, o.lawyer, today(), m.fn, m.ln, m.agency, m.role, m.logo, m.email, m.web, m.city, phone()])};
+const pvSig = () => {const o = O(), m = ME(); return JSON.stringify([o.id, o.items, o.brand, o.lang, o.cur, o.fx, o.show, o.mine, o.note, o.tfirst, o.lawyer, a.sig ? a.sig(o) : '', today(), m.fn, m.ln, m.agency, m.role, m.logo, m.email, m.web, m.city, phone()])};
 const url = b => URL.createObjectURL(b);
 function pvPaint(){
   $$('[data-pv]').forEach(b => {
@@ -331,7 +338,7 @@ async function pdfOnly(){
 /* ---------- the register for the manager ---------- */
 let RG = {d:30, p:'all', q:'', n:40, m:12};
 const list = s => String(s || '').split(/,\s*/).filter(Boolean);
-const pids = r => [...new Set(list(r.units).map(k => k.split(':')[0]))].filter(p => PJ[p]);
+const pids = r => [...new Set(list(r.units).map(k => UK[k] ? UK[k].pid : k.split(':')[0]))].filter(p => PJ[p]);
 const count = (rows, f) => {const m = {}; rows.forEach(r => [].concat(f(r)).forEach(k => m[k] = (m[k] || 0) + 1)); return Object.entries(m).sort((x, y) => y[1] - x[1])};
 const ago = at => {const t = Date.parse(at); if (!t) return '—'; const d = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5); return d <= 0 ? 'сегодня' : d === 1 ? 'вчера' : d + ' ' + plural(d, 'день', 'дня', 'дней') + ' назад'};
 function regRows(d){
@@ -375,14 +382,14 @@ const table = d => [['Дата', 'Агент', 'Агентство', 'Телеф
 function click(act, t, e){
   if (act === 'add') {add(t.dataset.key); return true}
   if (act === 'addcalc') {add(t.dataset.key, 1); return true}
-  if (act === 'newkp') {if (O().items.length) touch(); a.setOffer(fresh()); a.saveDraft(); dlgClose(); close(true); toast(W('Начато новое КП: выберите юнит')); if (/^#\/units/.test(location.hash)) a.redraw(); else location.hash = '#/units'; return true}
+  if (act === 'newkp') {if (O().items.length) touch(); a.setOffer(fresh()); a.saveDraft(); dlgClose(); close(true); toast(W('Начато новое КП: выберите юнит')); if (inCat()) a.redraw(); else toCat(); return true}
   if (act === 'open') {const o = a.offers().find(x => x.id === t.dataset.id); if (o) {a.setOffer({...clone(o), reopen:1}); a.saveDraft(); a.badge(); open()} return true}
   if (act === 'dup') {const o = a.offers().find(x => x.id === t.dataset.id); if (o) {const c = {...clone(o), id:a.blank().id, title:'', status:'draft', created:today()}; delete c.sent; delete c.reopen; a.setOffer(c); touch(); open(); a.redraw()} return true}
   if (act === 'kplang') {const l = t.dataset.l; if (a.setLang && l === kpLang()) return true; O().lang = l; touch(); if (a.setLang) a.setLang(l); else refresh(); return true}
   if (!/^kp-/.test(act)) return false;
   if (act === 'kp-open') {e.preventDefault(); open()}
   else if (act === 'kp-close') close();
-  else if (act === 'kp-more') {close(true); if (!/^#\/units/.test(location.hash)) location.hash = '#/units'}
+  else if (act === 'kp-more') {close(true); toCat()}
   else if (act === 'kp-rm') {a.setItems(O().items.filter(i => i.key !== t.dataset.key)); const last = !O().items.length; touch(); if (last) close(); a.redraw()}
   else if (act === 'kp-brand') {O().brand = t.dataset.v; touch(); draw()}
   else if (act === 'kp-edit') {EDIT = !EDIT; draw(); if (EDIT) $('[data-kpme]', BOX).focus()}

@@ -14,6 +14,5 @@
 ["Текст скопирован", "Text copied", "Metin kopyalandı", "Tekst skopiowany", "Text kopiert"],
 ["Собираю PDF…", "Building PDF…", "PDF hazırlanıyor…", "Tworzę PDF…", "PDF wird erstellt…"],
 ["отправлено", "sent", "gönderildi", "wysłano", "gesendet"],
-["КП отправлено", "Offer sent", "Teklif gönderildi", "Oferta wysłana", "Angebot gesendet"],
 ["из", "of", "/", "z", "von"]
 );

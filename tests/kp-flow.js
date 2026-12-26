@@ -11,7 +11,7 @@ let fails = 0;
 async function run(b, T){
   const phone = T === 'phone', errs = [], ok = (c, m) => {if (!c) fails++; console.log((c ? 'OK  ' : 'FAIL') + ' ' + T + ': ' + m)};
   const c = await b.newContext({viewport:phone ? {width:390, height:844} : {width:1440, height:900}, isMobile:phone, hasTouch:phone, acceptDownloads:true, locale:'ru-RU'}); await c.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await c.route('**/data.js*', r => r.fulfill({body:data, contentType:'application/javascript'})); await c.route(/currency-api/, r => r.fulfill({json:{date:'2026-12-23', gbp:{eur:1.19, usd:1.27, try:65, kzt:590}}}));
+  await c.route('**/data.js*', r => r.fulfill({body:data, contentType:'application/javascript'})); await c.route(/accounts\.google/, r => r.abort()); await c.route(/currency-api/, r => r.fulfill({json:{date:'2026-12-23', gbp:{eur:1.19, usd:1.27, try:65, kzt:590}}}));
   await c.route(/wa\.me|t\.me|whatsapp\.com|web\.telegram|mail\.google/, r => r.fulfill({body:'app', contentType:'text/html'}));
   /* a phone with the «Share» menu: window.__menu says what the person does in it */
   if (phone) await c.addInitScript(() => {navigator.canShare = d => !!(d && d.files); navigator.share = d => {if (window.__menu === 'cancel') return Promise.reject(new DOMException('x', 'AbortError')); if (window.__menu === 'late') {window.__menu = ''; return Promise.reject(new DOMException('x', 'NotAllowedError'))} if (window.__menu === 'broken') return Promise.reject(new DOMException('x', 'DataError')); window.__shared = {name:d.files[0].name, size:d.files[0].size, text:d.text, title:d.title}; return Promise.resolve()}});

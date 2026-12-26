@@ -865,7 +865,9 @@ dlg.addEventListener('close', () => {if (!dlg.open) GOOG = null; if (/^#\/(login
 document.addEventListener('keydown', e => {if (dlg.open && dlg._lb && dlg.classList.contains('lbd')) {if (e.key === 'ArrowLeft') dlg._lb(dlg._i() - 1); if (e.key === 'ArrowRight') dlg._lb(dlg._i() + 1)}});
 
 applyStatus(STATUS);
-/* the client page (kp-xx.html) shows one offer and has no panel */
+/* translates the panel. In English this portal says «proposal»; its own dictionary (lang.js) wins. The client page (kp-xx.html) has no panel */
+window.KPTR = VIEW ? null : window.KPLIVE({langs:I18N.langs, lang:() => I18N.lang, own:l => (window.EVO_DICT || {})[l] || {},
+  word:s => s.replace(/\b([Aa])n offer\b/g, '$1 proposal').replace(/\boffer(s?)\b/g, 'proposal$1').replace(/\bOffer(s?)\b/g, 'Proposal$1')});
 const KP = VIEW ? null : window.KPPanel({D, UK, PJ, I18:{LANGS:I18N.langs, tr:window.KPTR.tr}, FX, store, api, esc, ic, img, money, plural, today, toast, showDlg, dlgClose, typeOf, ulabel, cover, schedule, offerName, offerTotal, kpLang:() => I18N.lang, fdt, fname, waText, pdfCtx, download, redraw, saveProfile, saveDraft, saveOffers,
   cfg:{key:'evo', brand:'evo', name:'EVO Construction', logo:'img/evo-logo-w.png', phone:D.company.phones[0][0], note:L('Например: умный дом и код доступа для Airbnb — удобно сдавать в аренду.'), server:!!D.api, pdf:window.EVOPDF, linkOn:store.get('evo-sendmode', '') === 'link'},
   me:() => ME, offer:() => OFFER, setOffer:o => {OFFER = o; navBadge()}, setItems:l => {OFFER.items = l}, offers:() => OFFERS, setOffers:l => {OFFERS = l},

@@ -1,22 +1,24 @@
-/* EVO portal · texts of the offer panel (kp.js) and of the register.
-   They are written in Russian, and the same files serve every developer portal, so they are translated on the page:
-   every Russian text is turned into a template where numbers become {0}, {1}…, looked up in i18n/dict.js and i18n/kp.js and filled back.
-   Everything else on this portal is translated by i18n.js and lang.js before it gets to the page. */
-(function(){
-  const LANGS = I18N.langs, lang = I18N.lang;
+/* Translator for the offer panel (kp.js) on a portal that has its own i18n.
+   The panel is written in Russian and the same file serves every developer portal, so its texts are translated on the page:
+   every Russian text is turned into a template where numbers become {0}, {1}…, looked up in the dictionaries and filled back.
+   Everything else on the portal is translated by the portal itself before it gets to the page.
+
+   window.KPLIVE({langs, lang, own, word}) → {tr, watch, missing}
+   langs: [[code, name], …] with Russian first and then en, tr, pl, de, as in i18n/kp.js and i18n/dict.js;
+   lang: () => the language of the page now; own: language => {Russian: translation}, wins over the files; word: changes English texts to the portal's own words. */
+window.KPLIVE = function({langs:LANGS, lang, own = () => ({}), word = s => s}){
   const CYR = /[А-Яа-яЁё]/;
   const NUM = /\d+(?:[.,]\d+| \d{3}(?!\d))*/g;
   const LOC = {ru:'ru', en:'en', tr:'tr', pl:'pl', de:'de'};
   const NO = {en:'No. ', tr:'No. ', pl:'nr ', de:'Nr. '};
   const norm = s => String(s).replace(/[\u00a0\u202f\u2009]/g, ' ');
   const DICT = {}, LOW = {};
-  /* window.CCD = [[ru, en, tr, pl, de], …] from i18n/dict.js and i18n/kp.js. In English this portal says «proposal»; its own dictionary (lang.js) wins */
-  const word = s => s.replace(/\b([Aa])n offer\b/g, '$1 proposal').replace(/\boffer(s?)\b/g, 'proposal$1').replace(/\bOffer(s?)\b/g, 'Proposal$1');
+  /* window.CCD = [[ru, en, tr, pl, de], …] from i18n/kp.js and i18n/dict.js */
   function dict(L){
     if (DICT[L]) return DICT[L];
     const i = LANGS.findIndex(x => x[0] === L), D = {}, lo = {};
     (window.CCD || []).forEach(r => {if (r[i] == null || r[i] === '') return; const k = norm(r[0]), v = L === 'en' ? word(r[i]) : r[i]; D[k] = v; lo[k.toLowerCase()] = v});
-    Object.entries((window.EVO_DICT || {})[L] || {}).forEach(([k, v]) => {k = norm(k); D[k] = v; lo[k.toLowerCase()] = v});
+    Object.entries(own(L)).forEach(([k, v]) => {k = norm(k); D[k] = v; lo[k.toLowerCase()] = v});
     LOW[L] = lo; return DICT[L] = D;
   }
   const MISS = new Set();
@@ -57,7 +59,7 @@
     return null;
   }
   function tr(s, L){
-    L = L || lang;
+    L = L || lang();
     if (L === 'ru' || s == null) return s;
     s = String(s).replace(/№\s*/g, NO[L] || 'No. ');
     if (!CYR.test(s)) return s;
@@ -73,7 +75,7 @@
   const ATTRS = ['placeholder', 'title', 'aria-label', 'alt', 'data-tip'];
   const SKIP = {SCRIPT:1, STYLE:1, TEXTAREA:1, CODE:1};
   function dom(root){
-    if (lang === 'ru' || !root) return;
+    if (lang() === 'ru' || !root) return;
     if (root.nodeType === 3) {if (CYR.test(root.nodeValue) && !(root.parentNode && (SKIP[root.parentNode.nodeName] || root.parentNode.closest && root.parentNode.closest('[data-notr]')))) root.nodeValue = tr(root.nodeValue); return}
     if (root.nodeType !== 1 || SKIP[root.nodeName] || (root.closest && root.closest('[data-notr]'))) return;
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode:n => SKIP[n.parentNode.nodeName] || !CYR.test(n.nodeValue) || n.parentNode.closest('[data-notr]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
@@ -87,10 +89,10 @@
   let obs = null;
   function watch(){
     if (obs) obs.disconnect();
-    if (lang === 'ru') return;
+    if (lang() === 'ru') return;
     dom(document.body); if (CYR.test(document.title)) document.title = tr(document.title);
     obs = new MutationObserver(ms => {obs.disconnect(); ms.forEach(m => {if (m.type === 'characterData') dom(m.target); else m.addedNodes.forEach(dom)}); if (CYR.test(document.title)) document.title = tr(document.title); obs.observe(document.body, {childList:true, subtree:true, characterData:true})});
     obs.observe(document.body, {childList:true, subtree:true, characterData:true});
   }
-  window.KPTR = {tr, watch, missing:() => [...MISS]};
-})();
+  return {tr, watch, missing:() => [...MISS]};
+};
