@@ -123,26 +123,11 @@ en Payment schedule
 tr Ödeme planı
 pl Harmonogram płatności
 de Zahlungsplan
-@ Обновить в КП
-en Update in proposal
-tr Teklifte güncelle
-pl Zaktualizuj w ofercie
-de Im Angebot aktualisieren
-@ Добавить в КП с этим планом
-en Add to proposal with this plan
-tr Bu planla teklife ekle
-pl Dodaj do oferty z tym planem
-de Mit diesem Plan ins Angebot
 @ Юнит не в продаже
 en This unit is not for sale
 tr Bu daire satışta değil
 pl Lokal nie jest w sprzedaży
 de Diese Einheit steht nicht zum Verkauf
-@ Открыть конструктор КП
-en Open proposal builder
-tr Teklifi aç
-pl Otwórz kreator oferty
-de Angebot öffnen
 @ Депозит
 en Deposit
 tr Kapora
@@ -303,186 +288,26 @@ en Gallery
 tr Galeri
 pl Galeria
 de Galerie
-@ Соберите коммерческое предложение для клиента
-en Put together a proposal for your client
-tr Müşteriniz için bir teklif hazırlayın
-pl Przygotuj ofertę dla klienta
-de Stellen Sie ein Angebot für Ihren Kunden zusammen
-@ В КП пока нет юнитов
-en The proposal has no units yet
-tr Teklifte henüz daire yok
-pl W ofercie nie ma jeszcze lokali
-de Das Angebot enthält noch keine Einheiten
-@ Откройте подбор, выберите юнит и настройте рассрочку — он появится здесь.
-en Open the unit search, pick a unit and set up the payment plan. It will appear here.
-tr Daire listesini açın, bir daire seçin ve taksit planını ayarlayın. Burada görünecektir.
-pl Otwórz wyszukiwarkę, wybierz lokal i ustaw raty — pojawi się tutaj.
-de Öffnen Sie die Auswahl, wählen Sie eine Einheit und legen Sie den Zahlungsplan fest – sie erscheint dann hier.
-@ Перейти к подбору
-en Go to unit search
-tr Daire listesine git
-pl Przejdź do wyszukiwarki
-de Zur Auswahl
-@ Без персональных данных клиента: в КП только объекты, цены и график оплаты
-en No client personal data: the proposal only contains properties, prices and the payment schedule
-tr Müşterinin kişisel verileri yok: teklifte yalnızca daireler, fiyatlar ve ödeme planı yer alır
-pl Bez danych osobowych klienta: w ofercie tylko nieruchomości, ceny i harmonogram płatności
-de Ohne persönliche Kundendaten: Das Angebot enthält nur Objekte, Preise und den Zahlungsplan
-@ Новое КП
-en New proposal
-tr Yeni teklif
-pl Nowa oferta
-de Neues Angebot
 @ Оформление
 en Design
 tr Tasarım
 pl Wygląd
 de Gestaltung
-@ С логотипом EVO
-en With the EVO logo
-tr EVO logolu
-pl Z logo EVO
-de Mit EVO-Logo
-@ Логотип и контакты отдела продаж застройщика + ваши контакты
-en Developer logo and sales office contacts plus your own contacts
-tr Müteahhidin logosu ve satış ofisi iletişim bilgileri ile sizin iletişim bilgileriniz
-pl Logo i kontakty działu sprzedaży dewelopera oraz Twoje dane kontaktowe
-de Logo und Vertriebskontakte des Bauträgers plus Ihre Kontaktdaten
-@ Ваше агентство
-en Your agency
-tr Acenteniz
-pl Twoja agencja
-de Ihre Agentur
-@ Без логотипа застройщика
-en Without the developer logo
-tr Müteahhit logosu olmadan
-pl Bez logo dewelopera
-de Ohne Logo des Bauträgers
-@ Под брендом вашего агентства, без контактов EVO
-en Under your agency’s brand, without EVO contacts
-tr Acentenizin markasıyla, EVO iletişim bilgileri olmadan
-pl Pod marką Twojej agencji, bez kontaktów EVO
-de Unter der Marke Ihrer Agentur, ohne EVO-Kontakte
-@ профиле
-en profile
-tr profilinize
-pl profilu
-de Profil
-@ Загрузите логотип агентства в {link} — он появится на обложке. Без него на обложке будет название агентства.
-en Upload your agency logo in your {link} and it will appear on the cover. Without it, the cover shows your agency name.
-tr Acente logonuzu {link} yükleyin, kapakta görünecektir. Logo yoksa kapakta acente adı yer alır.
-pl Wgraj logo agencji w {link} — pojawi się na okładce. Bez logo na okładce będzie nazwa agencji.
-de Laden Sie Ihr Agenturlogo im {link} hoch – es erscheint auf dem Titelblatt. Ohne Logo steht dort der Name Ihrer Agentur.
-@ Язык КП и портала
-en Proposal and portal language
-tr Teklif ve portal dili
-pl Język oferty i portalu
-de Sprache von Angebot und Portal
-@ Название КП (видите только вы)
-en Proposal name (only you can see it)
-tr Teklif adı (yalnızca siz görürsünüz)
-pl Nazwa oferty (widzisz ją tylko Ty)
-de Name des Angebots (nur für Sie sichtbar)
-@ Например: лофты E-Volve до £170 000
-en E.g. E-Volve lofts under £170,000
-tr Örneğin: E-Volve loftları, en fazla £170.000
-pl Np. lofty E-Volve do 170 000 £
-de Z. B. E-Volve-Lofts bis 170.000 £
-@ Комментарий для клиента (необязательно)
-en Note for the client (optional)
-tr Müşteriye not (isteğe bağlı)
-pl Komentarz dla klienta (opcjonalnie)
-de Hinweis für den Kunden (optional)
 @ Например: умный дом и код доступа для Airbnb — удобно сдавать в аренду.
 en E.g. smart home and Airbnb access codes make it easy to rent out.
 tr Örneğin: akıllı ev ve Airbnb erişim kodu sayesinde kiraya vermek kolay.
 pl Np. inteligentny dom i kod dostępu dla Airbnb — łatwo wynająć.
 de Z. B. Smart Home und Airbnb-Zugangscode – einfach zu vermieten.
-@ Страница о проекте
-en Project page
-tr Proje sayfası
-pl Strona o projekcie
-de Projektseite
-@ Полный график платежей
-en Full payment schedule
-tr Tam ödeme planı
-pl Pełny harmonogram płatności
-de Vollständiger Zahlungsplan
-@ Дополнительные расходы (НДС, сборы)
-en Additional costs (VAT, fees)
-tr Ek masraflar (KDV, harçlar)
-pl Dodatkowe koszty (VAT, opłaty)
-de Nebenkosten (MwSt., Gebühren)
-@ Итого по КП
-en Proposal total
-tr Teklif toplamı
-pl Suma oferty
-de Angebotssumme
 @ Скачать PDF
 en Download PDF
 tr PDF indir
 pl Pobierz PDF
 de PDF herunterladen
-@ Предпросмотр
-en Preview
-tr Önizleme
-pl Podgląd
-de Vorschau
-@ Сохранить в «Мои КП»
-en Save to “My proposals”
-tr “Tekliflerim”e kaydet
-pl Zapisz w „Moje oferty”
-de In „Meine Angebote“ speichern
-@ с логотипом EVO Construction
-en with the EVO Construction logo
-tr EVO Construction logosuyla
-pl z logo EVO Construction
-de mit dem Logo von EVO Construction
-@ агентства
-en your agency
-tr acentenizin
-pl agencji
-de Ihrer Agentur
-@ под брендом {name}
-en under the brand of {name}
-tr {name} markasıyla
-pl pod marką {name}
-de unter der Marke {name}
-@ PDF собирается прямо в браузере: {how}.
-en The PDF is built right in your browser: {how}.
-tr PDF doğrudan tarayıcınızda hazırlanır: {how}.
-pl PDF powstaje bezpośrednio w przeglądarce: {how}.
-de Das PDF wird direkt im Browser erstellt: {how}.
-@ Убрать из КП
-en Remove from proposal
-tr Tekliften çıkar
-pl Usuń z oferty
-de Aus dem Angebot entfernen
-@ Скидка
-en Discount
-tr İndirim
-pl Rabat
-de Rabatt
-@ План
-en Plan
-tr Plan
-pl Plan
-de Plan
-@ Свой
-en Custom
-tr Özel
-pl Własny
-de Eigener
 @ Платежи
 en Payments
 tr Ödemeler
 pl Raty
 de Zahlungen
-@ , до {d}
-en , until {d}
-tr , {d} tarihine kadar
-pl , do {d}
-de , bis {d}
 @ Сохранённые предложения появятся здесь
 en Saved proposals will appear here
 tr Kaydedilen teklifler burada görünecek
@@ -498,16 +323,6 @@ en without logo
 tr logosuz
 pl bez logo
 de ohne Logo
-@ отправлено
-en sent
-tr gönderildi
-pl wysłano
-de gesendet
-@ черновик
-en draft
-tr taslak
-pl szkic
-de Entwurf
 @ Открыть
 en Open
 tr Aç
@@ -528,11 +343,6 @@ en No saved proposals yet
 tr Henüz kaydedilmiş teklif yok
 pl Nie ma jeszcze zapisanych ofert
 de Noch keine gespeicherten Angebote
-@ Соберите первое предложение в конструкторе.
-en Create your first proposal in the builder.
-tr İlk teklifinizi hazırlayın.
-pl Przygotuj pierwszą ofertę w kreatorze.
-de Erstellen Sie Ihr erstes Angebot.
 @ Начать подбор
 en Start searching
 tr Daire seçmeye başla
@@ -658,11 +468,6 @@ en Save
 tr Kaydet
 pl Zapisz
 de Speichern
-@ Собираю PDF…
-en Building the PDF…
-tr PDF hazırlanıyor…
-pl Tworzę PDF…
-de PDF wird erstellt…
 @ Не удалось собрать PDF: {e}
 en Could not build the PDF: {e}
 tr PDF oluşturulamadı: {e}

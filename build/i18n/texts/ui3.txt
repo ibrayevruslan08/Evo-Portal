@@ -28,41 +28,6 @@ en Your agent: {name}
 tr Danışmanınız: {name}
 pl Twój agent: {name}
 de Ihr Makler: {name}
-@ PDF скачан и сохранён в «Мои КП»
-en PDF downloaded and saved to “My proposals”
-tr PDF indirildi ve “Tekliflerim”e kaydedildi
-pl PDF pobrany i zapisany w „Moje oferty”
-de PDF heruntergeladen und in „Meine Angebote“ gespeichert
-@ КП отправлено
-en Proposal sent
-tr Teklif gönderildi
-pl Oferta wysłana
-de Angebot gesendet
-@ Отправка отменена
-en Sending cancelled
-tr Gönderim iptal edildi
-pl Wysyłanie anulowane
-de Senden abgebrochen
-@ Скопировать текст
-en Copy text
-tr Metni kopyala
-pl Kopiuj tekst
-de Text kopieren
-@ Предпросмотр КП
-en Proposal preview
-tr Teklif önizlemesi
-pl Podgląd oferty
-de Angebotsvorschau
-@ Страницы A4 так, как их увидит клиент
-en A4 pages exactly as your client will see them
-tr A4 sayfalar, müşterinizin göreceği şekilde
-pl Strony A4 tak, jak zobaczy je klient
-de A4-Seiten so, wie Ihr Kunde sie sieht
-@ Ошибка: {e}
-en Error: {e}
-tr Hata: {e}
-pl Błąd: {e}
-de Fehler: {e}
 @ Назад
 en Back
 tr Geri
@@ -313,41 +278,6 @@ en Admin · EVO
 tr Yönetim · EVO
 pl Panel admina · EVO
 de Verwaltung · EVO
-@ План обновлён в КП
-en Plan updated in the proposal
-tr Plan teklifte güncellendi
-pl Plan zaktualizowany w ofercie
-de Plan im Angebot aktualisiert
-@ Сохранено в «Мои КП»
-en Saved to “My proposals”
-tr “Tekliflerim”e kaydedildi
-pl Zapisano w „Moje oferty”
-de In „Meine Angebote“ gespeichert
-@ Начато новое КП
-en New proposal started
-tr Yeni teklif başlatıldı
-pl Rozpoczęto nową ofertę
-de Neues Angebot begonnen
-@ {name} (копия)
-en {name} (copy)
-tr {name} (kopya)
-pl {name} (kopia)
-de {name} (Kopie)
-@ Не удалось открыть «Поделиться» — PDF скачан, прикрепите его в WhatsApp
-en Could not open Share. The PDF was downloaded, attach it in WhatsApp
-tr “Paylaş” açılamadı. PDF indirildi, WhatsApp'ta ekleyin
-pl Nie udało się otworzyć „Udostępnij” — PDF pobrano, dołącz go w WhatsApp
-de „Teilen“ ließ sich nicht öffnen – das PDF wurde heruntergeladen, hängen Sie es in WhatsApp an
-@ Текст скопирован
-en Text copied
-tr Metin kopyalandı
-pl Tekst skopiowany
-de Text kopiert
-@ Не удалось скопировать — выделите текст вручную
-en Could not copy. Select the text manually
-tr Kopyalanamadı. Metni elle seçin
-pl Nie udało się skopiować — zaznacz tekst ręcznie
-de Kopieren fehlgeschlagen – markieren Sie den Text manuell
 @ Нажмите ещё раз, чтобы удалить
 en Click again to delete
 tr Silmek için tekrar tıklayın
@@ -453,11 +383,6 @@ en Prepared by: {who}
 tr Hazırlayan: {who}
 pl Przygotowanie: {who}
 de Erstellt von: {who}
-@ Подготовил
-en Prepared for you
-tr Sizin için hazırlandı
-pl Przygotowano dla Ciebie
-de Für Sie erstellt
 @ Подборка
 en Selection
 tr Seçki

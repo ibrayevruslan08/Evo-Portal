@@ -1,0 +1,115 @@
+@ Google не подтвердил вход. Нажмите кнопку Google ещё раз.
+en Google did not confirm the sign-in. Press the Google button again.
+tr Google girişi onaylamadı. Google düğmesine tekrar basın.
+pl Google nie potwierdził logowania. Naciśnij przycisk Google jeszcze raz.
+de Google hat die Anmeldung nicht bestätigt. Drücken Sie die Google-Schaltfläche noch einmal.
+@ Вход через Google сейчас выключен. Войдите по номеру и паролю.
+en Google sign-in is off right now. Log in with your phone number and password.
+tr Google ile giriş şu anda kapalı. Telefon ve şifreyle giriş yapın.
+pl Logowanie przez Google jest teraz wyłączone. Zaloguj się numerem i hasłem.
+de Die Google-Anmeldung ist gerade ausgeschaltet. Melden Sie sich mit Nummer und Passwort an.
+@ У этого кабинета нет пароля. Войдите через Google.
+en This account has no password. Sign in with Google.
+tr Bu hesabın şifresi yok. Google ile giriş yapın.
+pl To konto nie ma hasła. Zaloguj się przez Google.
+de Dieses Konto hat kein Passwort. Melden Sie sich mit Google an.
+@ Этот номер уже зарегистрирован. Введите пароль от кабинета.
+en This number is already registered. Enter the account password.
+tr Bu numara zaten kayıtlı. Hesabın şifresini girin.
+pl Ten numer jest już zarejestrowany. Wpisz hasło do konta.
+de Diese Nummer ist bereits registriert. Geben Sie das Passwort des Kontos ein.
+@ Вход через Google
+en Google sign-in
+tr Google ile giriş
+pl Logowanie przez Google
+de Anmeldung mit Google
+@ Осталось чуть-чуть
+en Almost done
+tr Az kaldı
+pl Jeszcze chwila
+de Fast geschafft
+@ Подключите Google к кабинету
+en Connect Google to your account
+tr Google'ı hesabınıza bağlayın
+pl Połącz Google z kontem
+de Google mit Ihrem Konto verbinden
+@ Заполните данные один раз. Дальше вход будет в одно нажатие, без пароля.
+en Fill this in once. After that you sign in with one tap, no password.
+tr Bilgileri bir kez doldurun. Sonra tek dokunuşla, şifresiz girersiniz.
+pl Uzupełnij dane jeden raz. Potem logujesz się jednym kliknięciem, bez hasła.
+de Einmal ausfüllen. Danach melden Sie sich mit einem Klick an, ohne Passwort.
+@ Кабинет с этой почтой уже есть. Введите его телефон и пароль один раз, дальше входите через Google.
+en There is already an account with this email. Enter its phone number and password once, then sign in with Google.
+tr Bu e-postayla bir hesap zaten var. Telefonunu ve şifresini bir kez girin, sonra Google ile giriş yapın.
+pl Konto z tym adresem e-mail już istnieje. Wpisz raz jego telefon i hasło, a potem loguj się przez Google.
+de Mit dieser E-Mail gibt es schon ein Konto. Geben Sie einmal Telefonnummer und Passwort ein, danach melden Sie sich mit Google an.
+@ Введите телефон и пароль от кабинета один раз, дальше входите через Google.
+en Enter your account's phone number and password once, then sign in with Google.
+tr Hesabınızın telefonunu ve şifresini bir kez girin, sonra Google ile giriş yapın.
+pl Wpisz raz telefon i hasło do konta, a potem loguj się przez Google.
+de Geben Sie einmal Telefonnummer und Passwort Ihres Kontos ein, danach melden Sie sich mit Google an.
+@ или по номеру телефона
+en or with your phone number
+tr veya telefon numarasıyla
+pl lub numerem telefonu
+de oder mit Telefonnummer
+@ Уже есть кабинет?
+en Already have an account?
+tr Hesabınız var mı?
+pl Masz już konto?
+de Schon ein Konto?
+@ Подключить его
+en Connect it
+tr Bağlayın
+pl Połącz je
+de Verbinden
+@ Нет кабинета?
+en No account?
+tr Hesabınız yok mu?
+pl Nie masz konta?
+de Noch kein Konto?
+@ Создать новый
+en Create a new one
+tr Yeni hesap oluşturun
+pl Załóż nowe
+de Neues erstellen
+@ Подключить и войти
+en Connect and log in
+tr Bağla ve giriş yap
+pl Połącz i zaloguj się
+de Verbinden und anmelden
+@ Собрать КП
+en Create a proposal
+tr Teklif hazırla
+pl Przygotuj ofertę
+de Angebot erstellen
+@ Расходы покупателя ≈
+en Buyer's costs ≈
+tr Alıcı masrafları ≈
+pl Koszty kupującego ≈
+de Nebenkosten des Käufers ≈
+@ Нажмите «В КП» на карточке юнита, и предложение сохранится само.
+en Press “Proposal” on a unit card and it is saved automatically.
+tr Konut kartında “Teklif” düğmesine basın, teklif kendiliğinden kaydedilir.
+pl Naciśnij „Oferta” na karcie lokalu, a oferta zapisze się sama.
+de Drücken Sie „Angebot“ auf einer Karte, es wird automatisch gespeichert.
+@ Реестр
+en Register
+tr Kayıtlar
+pl Rejestr
+de Register
+@ вход через Google
+en signs in with Google
+tr Google ile giriş yapıyor
+pl loguje się przez Google
+de meldet sich mit Google an
+@ Свяжитесь с нами
+en Contact us
+tr Bize ulaşın
+pl Skontaktuj się z nami
+de Kontaktieren Sie uns
+@ Покажем объекты вживую или по видео
+en We will show you the properties in person or by video
+tr Konutları yerinde veya görüntülü gösterelim
+pl Pokażemy nieruchomości na miejscu lub przez wideo
+de Wir zeigen die Objekte vor Ort oder per Video

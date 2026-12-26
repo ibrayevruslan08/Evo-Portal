@@ -178,21 +178,11 @@ en Wrong password.
 tr Şifre hatalı.
 pl Nieprawidłowe hasło.
 de Falsches Passwort.
-@ {name} добавлен в КП
-en {name} added to the proposal
-tr {name} teklife eklendi
-pl Dodano do oferty: {name}
-de {name} zum Angebot hinzugefügt
 @ Без названия
 en Untitled
 tr Adsız
 pl Bez nazwy
 de Ohne Titel
-@ Добавьте в КП хотя бы один юнит
-en Add at least one unit to the proposal
-tr Teklife en az bir daire ekleyin
-pl Dodaj do oferty co najmniej jeden lokal
-de Fügen Sie dem Angebot mindestens eine Einheit hinzu
 @ Портал <br>агента
 en Agent <br>portal
 tr Acente <br>portalı
@@ -533,11 +523,6 @@ en Units
 tr Daireler
 pl Lokale
 de Objekte
-@ Конструктор КП
-en Proposal builder
-tr Teklif hazırla
-pl Kreator oferty
-de Angebot erstellen
 @ Мои КП
 en My proposals
 tr Tekliflerim
