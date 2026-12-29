@@ -38,11 +38,11 @@ en Next
 tr İleri
 pl Dalej
 de Weiter
-@ Неверный пароль администратора.
-en Wrong administrator password.
-tr Yönetici şifresi hatalı.
-pl Nieprawidłowe hasło administratora.
-de Falsches Administratorpasswort.
+@ Неверный логин или пароль.
+en Wrong login or password.
+tr Kullanıcı adı veya şifre hatalı.
+pl Nieprawidłowy login lub hasło.
+de Falscher Login oder falsches Passwort.
 @ Админка
 en Admin
 tr Yönetim
@@ -98,11 +98,11 @@ en Administrator login
 tr Yönetici girişi
 pl Logowanie administratora
 de Admin-Anmeldung
-@ Пароль администратора
-en Administrator password
-tr Yönetici şifresi
-pl Hasło administratora
-de Administratorpasswort
+@ Логин
+en Login
+tr Kullanıcı adı
+pl Login
+de Login
 @ Проверяю…
 en Checking…
 tr Kontrol ediliyor…
